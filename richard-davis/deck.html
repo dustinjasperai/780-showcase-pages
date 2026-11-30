@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the Evidence. Understand What Happened. — 13Cubed Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --panel:#121823;
+    --rule:#2a3344;
+    --accent:#2f81f7;
+    --ink:#e8edf5;
+    --muted:#9aa7bd;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+  .deck{max-width:960px;margin:0 auto;padding:40px 20px}
+  .slide{background:var(--panel);border:1px solid var(--rule);border-radius:14px;
+    padding:52px 56px;margin:0 0 26px;min-height:420px;display:flex;flex-direction:column;
+    justify-content:center;position:relative;overflow:hidden}
+  .slide::before{content:attr(data-sn);position:absolute;top:20px;right:26px;
+    font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
+  .kicker{font-family:var(--mono);font-size:13px;color:var(--accent);
+    letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:46px;line-height:1.08;font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
+  h2{font-size:34px;line-height:1.14;font-weight:600;letter-spacing:-.01em;margin-bottom:16px}
+  .sub{font-size:20px;color:var(--muted);line-height:1.5;max-width:70ch}
+  p{font-size:19px;line-height:1.6;color:var(--ink);max-width:68ch;margin-bottom:14px}
+  .big{font-size:28px;line-height:1.3;font-weight:500}
+  ul{list-style:none;margin-top:10px}
+  li{font-size:19px;line-height:1.55;padding:12px 0 12px 34px;position:relative;
+    border-bottom:1px solid var(--rule);max-width:70ch}
+  li:last-child{border-bottom:0}
+  li::before{content:'';position:absolute;left:0;top:20px;width:12px;height:12px;
+    border:2px solid var(--accent);border-radius:2px}
+  .tag{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--accent);
+    border:1px solid var(--accent);border-radius:4px;padding:3px 9px;margin:10px 8px 0 0;
+    letter-spacing:.05em}
+  .lead{color:var(--accent);font-weight:600}
+  .credit{font-family:var(--mono);font-size:15px;color:var(--muted);margin-top:26px}
+  .title-slide{background:
+    radial-gradient(900px 400px at 15% 0%, rgba(47,129,247,.14), transparent 60%),
+    var(--panel)}
+  .cta h2{color:var(--accent)}
+  .disc{font-size:13px;color:var(--muted);line-height:1.5;margin-top:28px;
+    font-family:var(--mono);max-width:72ch}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const S=[
+  {t:'title', kick:'13Cubed Masterclass',
+    h1:'Find the Evidence.<br>Understand What Happened.',
+    sub:'The Windows forensic investigation method: how to turn a pile of artifacts into a clear account of what an intruder actually did.',
+    credit:'Richard Davis &middot; 13Cubed'},
+
+  {t:'copy', kick:'What you will walk away with',
+    h:'A repeatable way to work any Windows case',
+    p:['By the end of this session you will know the handful of artifacts that answer the questions on every investigation, and the order to read them in so the evidence tells one coherent story.'],
+    big:'Not more tools. A method.'},
+
+  {t:'list', kick:'Who this is for',
+    h:'You are closer than you think',
+    li:['SOC analysts who keep getting handed "figure out what happened"',
+        'IT and security pros moving into digital forensics and incident response',
+        'Anyone who has watched the YouTube deep-dives and wants the full, hands-on path']},
+
+  {t:'copy', kick:'The trap',
+    h:'You know the tools. The case still freezes you.',
+    p:['You can run the parser. You can open the hive. But in front of a real image, with an alert and a deadline, the screen fills with data and none of it points anywhere.',
+       'That is not a tool problem. Another tool will not fix it.']},
+
+  {t:'copy', kick:'The reframe',
+    h:'Tools surface artifacts. Only a method closes a case.',
+    hlead:true,
+    p:['The analysts who move fast are not running secret software. They are asking the same ordered questions every time, and they know exactly which artifact answers each one.']},
+
+  {t:'part', kick:'Part One', h:'Why most investigations stall'},
+
+  {t:'copy', kick:'The core problem',
+    h:'Artifacts without context are just noise',
+    p:['Most training teaches you to extract an artifact. Almost none teaches you what it means next to the other twelve, or which one to trust when they disagree.',
+       'So you end up with output you cannot defend and a timeline full of holes.']},
+
+  {t:'part', kick:'Part Two', h:'The artifact-level investigation method'},
+
+  {t:'copy', kick:'Pillar 1', h:'Program execution evidence',
+    p:['Prefetch, ShimCache and Amcache answer the first question of every case: what ran, and when. Learn to read them together so a single execution artifact becomes a timeline, not a guess.']},
+
+  {t:'copy', kick:'Pillar 2', h:'The registry as a witness',
+    p:['Hives record the users, the devices that were plugged in, and the mechanisms an intruder uses to stay. The registry is not configuration data. It is testimony, if you know where to look.']},
+
+  {t:'copy', kick:'Pillar 3', h:'Windows event logs',
+    p:['Logons, service installs, and process creation events are the spine of the timeline. You will learn which log, which event ID, and which field actually moves a case forward.']},
+
+  {t:'copy', kick:'Pillar 4', h:'Memory, in three tiers',
+    p:['Start high-level with MemProcFS, go deeper with Volatility, and reach for WinDbg when the answer is buried in a structure. The same question, answered at the depth the case needs.']},
+
+  {t:'copy', kick:'Pillar 5', h:'Persistence and lateral movement',
+    p:['How attackers survive a reboot and move host to host. Once you can spot the pattern, the scattered artifacts collapse into a single story of what the intruder did.']},
+
+  {t:'tags', kick:'The method in one line',
+    h:'Collect. Correlate. Reconstruct.',
+    p:['Every pillar feeds the same loop: pull the artifact, line it up against the timeline you already have, and let each new piece sharpen the account of what happened.'],
+    tags:['COLLECT','CORRELATE','RECONSTRUCT']},
+
+  {t:'part', kick:'Part Three', h:'Walking a real intrusion end to end'},
+
+  {t:'list', kick:'From alert to answer',
+    h:'One alert, walked all the way through',
+    li:['Execution evidence shows an unexpected binary ran at 02:14',
+        'The registry ties it to a USB device and a new run key',
+        'Event logs place a remote logon on the same host, same minute',
+        'Memory confirms the injected process and its network beacon'],
+    foot:'Five artifacts. One story. Something you can hand to the lead with confidence.'},
+
+  {t:'copy', kick:'The method travels',
+    h:'The same discipline on Linux and macOS',
+    p:['Windows is where most analysts start, but the investigation method does not change when the operating system does. The cross-platform track carries the same collect, correlate, reconstruct loop into Linux and macOS endpoints.']},
+
+  {t:'list', kick:'Why learn this from me',
+    h:'Richard Davis',
+    li:['Forensic investigator at Microsoft, working real cases now',
+        'Former SANS instructor for FOR500 and FOR508',
+        'Founder of 13Cubed, the DFIR channel trusted by analysts worldwide'],
+    foot:'Every lesson is the way I actually work a case, not theory written for a slide.'},
+
+  {t:'copy', kick:'Prove it',
+    h:'Certifications that mean something',
+    p:['Each course ends in a Knowledge Assessment with real practical questions, graded Gold, Silver or Bronze. Earn all four forensics certifications and you hold the XPlat Forensic Investigator credential.',
+       'Learn at your own pace, with 365-day access and hands-on lab images for every module.']},
+
+  {t:'cta', kick:'Your next step',
+    h:'Start investigating like a practitioner',
+    p:['Begin with Investigating Windows Endpoints, or take the full cross-platform path. Hands-on labs, real images, and a method you will use on your very next case.'],
+    big:'Explore the courses at training.13cubed.com',
+    disc:'For educational purposes only. No income or specific result is guaranteed. Results vary and depend on your own effort and experience.'}
+];
+
+function esc(x){return x;}
+function render(){
+  const deck=document.getElementById('deck');
+  S.forEach((s,i)=>{
+    const el=document.createElement('section');
+    el.className='slide'+(s.t==='title'?' title-slide':'')+(s.t==='cta'?' cta':'');
+    el.setAttribute('data-sn',String(i+1).padStart(2,'0'));
+    let h='';
+    if(s.kick) h+=`<div class="kicker">${s.kick}</div>`;
+    if(s.h1) h+=`<h1>${s.h1}</h1>`;
+    if(s.sub) h+=`<div class="sub">${s.sub}</div>`;
+    if(s.h) h+=`<h2${s.hlead?' class="lead"':''}>${s.h}</h2>`;
+    if(s.p) s.p.forEach(x=>h+=`<p>${x}</p>`);
+    if(s.li){h+='<ul>';s.li.forEach(x=>h+=`<li>${x}</li>`);h+='</ul>';}
+    if(s.tags){h+='<div>';s.tags.forEach(x=>h+=`<span class="tag">${x}</span>`);h+='</div>';}
+    if(s.big) h+=`<p class="big lead">${s.big}</p>`;
+    if(s.foot) h+=`<p class="lead">${s.foot}</p>`;
+    if(s.credit) h+=`<div class="credit">${s.credit}</div>`;
+    if(s.disc) h+=`<div class="disc">${s.disc}</div>`;
+    el.innerHTML=h;
+    deck.appendChild(el);
+  });
+}
+render();
+</script>
+</body>
+</html>
