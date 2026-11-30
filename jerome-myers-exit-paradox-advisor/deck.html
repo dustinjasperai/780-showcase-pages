@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Founder's Exit Paradox | Jerome Myers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0f141e;
+    --panel:#1b2432;
+    --rule:rgba(255,255,255,.12);
+    --accent:#0874e8;
+    --chalk:#f4f6fa;
+    --dim:#9aa4b2;
+  }
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--chalk);font-family:'Spectral',Georgia,serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .slide{display:none;width:min(1000px,92vw);padding:56px 60px}
+  .slide.on{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kick{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+  h1{font-family:'Montserrat',sans-serif;font-weight:700;font-size:54px;line-height:1.08;letter-spacing:-.01em;color:var(--chalk)}
+  h2{font-family:'Montserrat',sans-serif;font-weight:700;font-size:40px;line-height:1.12;color:var(--chalk)}
+  .sub{font-size:25px;line-height:1.5;color:var(--dim);margin-top:22px;max-width:46ch}
+  .lead{font-size:30px;line-height:1.45;color:var(--chalk);max-width:40ch}
+  .lead .a{color:var(--accent)}
+  .body{font-size:23px;line-height:1.6;color:var(--dim);margin-top:22px;max-width:50ch}
+  .present{font-family:'Montserrat',sans-serif;font-size:17px;letter-spacing:.04em;color:var(--dim);margin-top:40px}
+  ul{list-style:none;margin-top:28px;display:grid;gap:14px;max-width:60ch}
+  li{position:relative;padding-left:34px;font-size:23px;line-height:1.4;color:var(--chalk)}
+  li::before{content:'';position:absolute;left:0;top:11px;width:13px;height:13px;border-radius:3px;background:var(--accent)}
+  .grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .cell{border:1px solid var(--rule);border-radius:12px;padding:18px 16px;font-family:'Montserrat',sans-serif;font-size:17px;font-weight:600;color:var(--chalk);background:var(--panel)}
+  .cell.hot{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cell small{display:block;font-weight:500;font-size:13px;color:var(--dim);margin-top:6px}
+  .cell.hot small{color:#dce9ff}
+  .stat{display:flex;gap:40px;margin-top:34px;flex-wrap:wrap}
+  .stat div{font-family:'Montserrat',sans-serif}
+  .stat b{display:block;font-size:40px;color:var(--accent);font-weight:700}
+  .stat span{font-size:15px;color:var(--dim);letter-spacing:.03em}
+  .disc{font-family:'Montserrat',sans-serif;font-size:13px;line-height:1.5;color:var(--dim);margin-top:30px;max-width:56ch}
+  .cta-step{font-family:'Montserrat',sans-serif;font-size:21px;font-weight:600;color:var(--accent);margin-top:24px}
+  .nav{position:fixed;bottom:22px;right:28px;font-family:'Montserrat',sans-serif;font-size:13px;color:var(--dim);letter-spacing:.05em}
+  .bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);transition:width .3s}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div id="stage"></div>
+<div class="nav"><span id="pnum">1</span> / <span id="tot"></span> &nbsp; use arrow keys</div>
+<script>
+const S=[
+ {t:'title',kick:'A live masterclass with Jerome Myers',h:"The Founder's Exit Paradox",sub:'How to exit to something, not just from something.',present:'Exit to Excellence'},
+ {t:'audience',kick:'Who this is for',h:'The founder 12 to 36 months from a sale',body:'You built a company worth real money and a team that can run it. The deal is coming into view. You are preparing the business. The question is whether anyone is preparing you.'},
+ {t:'reframe',kick:'The trap',lead:'You spent years making the business not need you. <span class="a">Nobody made you not need it.</span>'},
+ {t:'part',kick:'Part one',h:'The dangerous part of the exit is the part no one talks about'},
+ {t:'content',kick:'The paradox',h:'Relief and loss, at the same time',body:'The day the wire clears you feel the freedom you worked for and the quiet of losing the thing that told you who you were. Holding both at once is the Founder\'s Exit Paradox, and it is why so many founders stall right after the win.'},
+ {t:'content',kick:'Why it matters',h:'Getting the number is not the same as being ready',body:'Founders routinely report regret after a sale even when the price was everything they wanted. The money was never the missing piece. The preparation of the person was.'},
+ {t:'part',kick:'Part two',h:'Your exit is eight transitions, not one'},
+ {t:'framework',kick:'The 8 Exits',h:'One of these is the liquidity event',cells:[
+   {l:'Leaving Corporate'},{l:'CEO 1.0'},{l:'Thought Leader'},{l:'CEO 2.0'},
+   {l:'Board Chair'},{l:'Liquidity Event',hot:true},{l:'The Portfolio'},{l:'Legacy'}]},
+ {t:'content',kick:'The point',h:'Plan for one, get stranded at the others',body:'Almost all exit advice crowds around the single box in accent. The eight transitions before and after it are where founders actually get lost. The map is what keeps you oriented through all of them.'},
+ {t:'part',kick:'Part three',h:'The 6 Centers of Doubt'},
+ {t:'pillars',kick:'Where identity wobbles',h:'The six places the exit tests you',list:['Self-image, when the title goes away','Relationships, when the shared mission ends','Work, when the calendar empties','Health, when the adrenaline stops','Prosperity, when net worth replaces cash flow','Significance, when you ask what it was all for']},
+ {t:'content',kick:'How to use it',h:'Score yourself before the deal, not after',body:'Each center that is shaky going in becomes a crisis coming out. Naming the weak ones early is how you build the support the sale will demand of you.'},
+ {t:'part',kick:'Part four',h:'The descent, and the climb back'},
+ {t:'content',kick:'The D.E.S.C.E.N.T.',h:'The drop is predictable, so you can plan for it',body:'There is a recognizable fall after a liquidity event and a sequence back up to purpose. Founders who expect the descent move through it in months. Founders who are blindsided can lose years.'},
+ {t:'content',kick:'The outcome',h:'What a prepared exit looks like',body:'You step back on your terms, with the next chapter already drafted, the six centers steady, and a reason to get up that does not depend on the company you just sold. You exit to something.'},
+ {t:'credibility',kick:'Why Jerome',h:'He has sat where you are about to',stat:[
+   {b:'$2.5B+',s:'in exit value advised'},{b:'3,500+',s:'founder conversations'},{b:'$20M+',s:'division built and exited'}],body:'Jerome Myers founded Exit to Excellence and the Founder Observatory after building and exiting a division inside a Fortune 550 company. CEPA certified. His work is the human side of the exit the deal team does not cover.'},
+ {t:'recap',kick:'The whole idea',h:'Prepare the founder, not just the business',list:['The paradox: relief and loss together','The 8 Exits: one of them is the sale','The 6 Centers of Doubt: steady them first','The descent: plan the climb back']},
+ {t:'cta',kick:'Your next step',h:'Have the exit conversation while there is still time to prepare',cta:'Book your Exit Readiness conversation at exittoexcellence.com',disc:'This masterclass is educational. No specific financial result or outcome is guaranteed. Results vary by founder, business, and situation.'}
+];
+const stage=document.getElementById('stage');
+S.forEach((s,i)=>{
+ const d=document.createElement('div');d.className='slide'+(i===0?' on':'');
+ let h='';
+ if(s.kick)h+=`<div class="kick">${s.kick}</div>`;
+ if(s.t==='title'){h+=`<h1>${s.h}</h1>`;if(s.sub)h+=`<div class="sub">${s.sub}</div>`;if(s.present)h+=`<div class="present">${s.present}</div>`;}
+ else if(s.t==='reframe'){h+=`<div class="lead">${s.lead}</div>`;}
+ else if(s.t==='part'){h+=`<h1>${s.h}</h1>`;}
+ else{h+=`<h2>${s.h}</h2>`;}
+ if(s.framework&&false){}
+ if(s.cells){h+='<div class="grid8">'+s.cells.map(c=>`<div class="cell${c.hot?' hot':''}">${c.l}${c.small?`<small>${c.small}</small>`:''}</div>`).join('')+'</div>';}
+ if(s.stat){h+='<div class="stat">'+s.stat.map(x=>`<div><b>${x.b}</b><span>${x.s}</span></div>`).join('')+'</div>';}
+ if(s.list){h+='<ul>'+s.list.map(x=>`<li>${x}</li>`).join('')+'</ul>';}
+ if(s.body)h+=`<div class="body">${s.body}</div>`;
+ if(s.cta)h+=`<div class="cta-step">${s.cta}</div>`;
+ if(s.disc)h+=`<div class="disc">${s.disc}</div>`;
+ d.innerHTML=h;stage.appendChild(d);
+});
+let i=0;const slides=document.querySelectorAll('.slide');
+document.getElementById('tot').textContent=S.length;
+function go(n){slides[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));slides[i].classList.add('on');
+ document.getElementById('pnum').textContent=i+1;
+ document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';}
+go(0);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();go(i+1);}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(i-1);}});
+document.addEventListener('click',e=>{if(e.clientX<window.innerWidth*0.3)go(i-1);else go(i+1);});
+</script>
+</body>
+</html>
