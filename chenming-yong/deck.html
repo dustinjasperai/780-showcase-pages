@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The One-Term A: Cambridge 9618 Computer Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2fb;
+    --panel:#fbfcfe;
+    --rule:#e3e7ee;
+    --ink:#1a2330;
+    --accent:#0051c3;
+    --secondary:#404040;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  #stage{height:100vh;width:100vw;position:relative}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:6vh 9vw;
+    opacity:0;visibility:hidden;
+    transition:opacity .45s ease;
+    overflow:auto;
+  }
+  .slide.on{opacity:1;visibility:visible}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:500;margin-bottom:1.1rem;
+    display:flex;align-items:center;gap:.6rem;
+  }
+  .kicker::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block}
+  h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(2rem,5.2vw,4rem);line-height:1.03;letter-spacing:-.02em;
+    max-width:18ch;
+  }
+  h2{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;
+    font-size:clamp(1.5rem,3.6vw,2.7rem);line-height:1.08;letter-spacing:-.015em;
+    max-width:20ch;
+  }
+  .lede{
+    font-size:clamp(1.05rem,1.7vw,1.4rem);line-height:1.5;color:var(--secondary);
+    max-width:46ch;margin-top:1.4rem;font-weight:400;
+  }
+  .lede strong{color:var(--ink);font-weight:600}
+  .accent{color:var(--accent)}
+  .promise{
+    margin-top:1.8rem;padding:1.1rem 1.4rem;background:var(--panel);
+    border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:6px;
+    max-width:48ch;font-size:1.05rem;line-height:1.5;
+  }
+  ul.points{list-style:none;margin-top:1.8rem;max-width:52ch;display:grid;gap:.9rem}
+  ul.points li{
+    position:relative;padding-left:2rem;font-size:1.05rem;line-height:1.45;color:var(--secondary);
+  }
+  ul.points li strong{color:var(--ink);font-weight:600}
+  ul.points li::before{
+    content:"\2713";position:absolute;left:0;top:.05rem;
+    font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;
+  }
+  .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.8rem;max-width:62ch}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.2rem}
+  .card .n{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.8rem;font-weight:700}
+  .card h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin:.35rem 0 .45rem;font-weight:600}
+  .card p{font-size:.92rem;line-height:1.4;color:var(--secondary)}
+  pre{
+    margin-top:1.6rem;background:#0f1722;border:1px solid var(--rule);border-radius:8px;
+    padding:1.2rem 1.4rem;overflow:auto;max-width:60ch;
+    font-family:'JetBrains Mono',monospace;font-size:.92rem;line-height:1.6;color:#d7e0ee;
+  }
+  pre .k{color:#7fb0ff}
+  pre .s{color:#8fd6a0}
+  pre .c{color:#7a8aa0;font-style:italic}
+  pre .m{color:#e2b56b}
+  .steps{margin-top:1.8rem;max-width:56ch;display:grid;gap:.75rem}
+  .step{display:flex;gap:1rem;align-items:baseline;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1.1rem}
+  .step .mo{font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;font-size:.85rem;white-space:nowrap}
+  .step p{font-size:.98rem;line-height:1.4;color:var(--secondary)}
+  .step p strong{color:var(--ink);font-weight:600}
+  .big{font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,9vw,7rem);font-weight:700;color:var(--accent);line-height:1;letter-spacing:-.03em}
+  .disc{margin-top:1.8rem;font-size:.82rem;line-height:1.5;color:var(--secondary);max-width:60ch;border-top:1px solid var(--rule);padding-top:1rem}
+  .ctabtn{display:inline-block;margin-top:1.6rem;background:var(--accent);color:#fff;font-weight:600;
+    font-family:'Space Grotesk',sans-serif;padding:.9rem 1.8rem;border-radius:7px;font-size:1.1rem}
+  .sig{margin-top:1.4rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--secondary);letter-spacing:.04em}
+  #nav{position:fixed;bottom:22px;right:26px;display:flex;align-items:center;gap:14px;z-index:20}
+  #nav button{
+    background:var(--panel);border:1px solid var(--rule);color:var(--ink);
+    width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;line-height:1;
+  }
+  #nav button:hover{border-color:var(--accent);color:var(--accent)}
+  #count{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--secondary)}
+  #bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;transition:width .4s ease;z-index:20}
+  @media(max-width:680px){.grid4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"></div>
+<div id="nav"><span id="count"></span><button id="prev" aria-label="Previous">&#8249;</button><button id="next" aria-label="Next">&#8250;</button></div>
+
+<script>
+const S=[
+  {t:'title',
+   kicker:'Live Masterclass with Chenming Yong',
+   h:'The One-Term A',
+   sub:'How to Ace Cambridge 9618 Computer Science Without Two Years of Grind.',
+   promise:'The exact way an Imperial-trained engineer compresses the full 9618 syllabus into a single term by teaching only what earns marks.'},
+
+  {t:'promise',
+   kicker:'What this hour gives you',
+   title:'You leave with a plan, not just notes',
+   points:['The <strong>Fast Track sequence</strong>: which of the four papers to attack, and in what order, to reach exam-ready fastest.',
+           'How to <strong>answer for the mark scheme</strong>, the phrasing and structure examiners actually reward.',
+           'A realistic picture of what a <strong>one-term 9618 plan</strong> looks like week by week.']},
+
+  {t:'whofor',
+   kicker:'Who this is for',
+   title:'Built for one exam, and the people sitting it',
+   points:['Cambridge AS &amp; A Level <strong>Computer Science 9618</strong> students, anywhere in the world.',
+           'Students <strong>retaking</strong> 9618 who cannot afford another two-year pace.',
+           'The <strong>parents</strong> paying for prep who want the time and money to actually move the grade.']},
+
+  {t:'trap',
+   kicker:'The trap',
+   title:'Two years of notes. Still losing marks.',
+   lede:'You have sat through the whole course. The folders are full. Yet on the past papers the marks keep leaking in the same places, and nobody can quite tell you why. More time has not fixed it, because <strong>time was never the missing piece.</strong>'},
+
+  {t:'reframe',
+   kicker:'The uncomfortable part',
+   title:'Knowing the topic is not the same as scoring the mark',
+   lede:'9618 does not reward what you understand. It rewards what you <strong>write, in the shape the mark scheme expects.</strong> A student who "gets" data representation can still lose half the marks by answering it like a textbook instead of like an examiner. Understanding and scoring are two different skills, and only one of them is on the paper.'},
+
+  {t:'part',
+   kicker:'Part One',
+   big:'01',
+   title:'Why the two-year pace wastes most of your time'},
+
+  {t:'problem',
+   kicker:'The core problem',
+   title:'Most of the two years does not move the grade',
+   lede:'The standard timeline spreads 9618 thin across two years, revisiting the same ideas slowly and burning weeks on material that earns almost nothing in the exam. The syllabus is large, but the <strong>mark-earning core is small.</strong> Strip the course to what the papers actually test, sequence it well, and the timeline collapses from years to a single term.'},
+
+  {t:'part',
+   kicker:'Part Two',
+   big:'02',
+   title:'The method: Fast Track plus mark-scheme thinking'},
+
+  {t:'pillars',
+   kicker:'Four pillars',
+   title:'What the method is actually made of',
+   cards:[
+     {n:'01',h:'The Fast Track method',p:'Sequence the four papers in the order that reaches exam-readiness fastest, instead of the generic school drip. Speed to top grade, by design.'},
+     {n:'02',h:'Mark-scheme thinking',p:'Answer for the examiner, not the textbook. The exact phrasing and structure the mark scheme rewards, learned through live past-paper walkthroughs.'},
+     {n:'03',h:'Theory made simple',p:'One clean mental model per topic: data, hardware, networking, logic. One model beats a dense chapter.'},
+     {n:'04',h:'Practical as patterns',p:'The practical and pseudocode papers taught as a small set of repeatable patterns, so you stop re-deriving under time pressure.'}]},
+
+  {t:'pillar1',
+   kicker:'Pillar 01',
+   title:'The Fast Track method: speed to the top grade',
+   lede:'There is a smartest order to learn 9618 in. Paper 1 theory, Paper 3 advanced theory, and the practical papers each unlock the next when taken in the right sequence. Get the order right and every week of study compounds, instead of three slow passes over the same ground.',
+   points:['Sequence first, then study. The order is the leverage.',
+           'Every topic is judged by one question: does it earn marks on the paper?',
+           '<strong>Three focused months</strong> can replace two unfocused years.']},
+
+  {t:'pillar2',
+   kicker:'Pillar 02',
+   title:'Mark-scheme thinking: write the answer that scores',
+   lede:'Examiners mark against a structure. When you learn that structure, a question you half-knew becomes full marks. Compare how most students answer with what the mark scheme is really looking for:',
+   code:['<span class="c">// "Define validation." (2 marks)</span>',
+         '<span class="c">// Most students:</span>',
+         '<span class="s">"It checks the data is correct."</span>   <span class="c">// 0 marks</span>',
+         '',
+         '<span class="c">// Mark-scheme thinking:</span>',
+         '<span class="k">point 1:</span> <span class="s">"a check performed by the program"</span>   <span class="m">[1]</span>',
+         '<span class="k">point 2:</span> <span class="s">"that data is reasonable / sensible"</span>  <span class="m">[1]</span>']},
+
+  {t:'pillar3',
+   kicker:'Pillar 03',
+   title:'Theory made simple: one clean model each',
+   lede:'Data representation, hardware, networking and logic do not need a chapter each. They need <strong>one minimal model</strong> you can rebuild from memory under pressure. Replace the textbook sprawl with a single clear picture per topic, and recall stops being the bottleneck.',
+   points:['Binary and data types: one conversion habit, not ten rules.',
+           'Networking: one layered picture that every question hangs off.',
+           'Logic: the gates and laws as one compact toolkit.']},
+
+  {t:'pillar4',
+   kicker:'Pillar 04',
+   title:'Practical as patterns, not panic',
+   lede:'The practical and pseudocode papers reward recognition, not invention. File handling, algorithm templates and program structures are a small set of patterns. Learn the pattern once and you reach for it instead of re-deriving it in the exam room:',
+   code:['<span class="c">// File pseudocode: the pattern you reuse every time</span>',
+         '<span class="k">OPENFILE</span> <span class="s">"Students.txt"</span> <span class="k">FOR READ</span>',
+         '<span class="k">WHILE NOT</span> EOF(<span class="s">"Students.txt"</span>) <span class="k">DO</span>',
+         '    <span class="k">READFILE</span> <span class="s">"Students.txt"</span>, Line',
+         '    OUTPUT Line',
+         '<span class="k">ENDWHILE</span>',
+         '<span class="k">CLOSEFILE</span> <span class="s">"Students.txt"</span>']},
+
+  {t:'part',
+   kicker:'Part Three',
+   big:'03',
+   title:'What a one-term plan actually looks like'},
+
+  {t:'plan',
+   kicker:'The one-term plan',
+   title:'Three months, sequenced on purpose',
+   steps:[
+     {mo:'Month 1',p:'<strong>Core theory, Fast Track order.</strong> Paper 1 foundations built as clean models, each one checked against real mark schemes.'},
+     {mo:'Month 2',p:'<strong>Advanced theory and practical patterns.</strong> Paper 3 depth plus the Paper 2 and 4 patterns, drilled as repeatable templates.'},
+     {mo:'Month 3',p:'<strong>Past papers under mark-scheme conditions.</strong> Walk every answer back to the marks, close the leaks, and rehearse exam timing.'}]},
+
+  {t:'whyme',
+   kicker:'Why learn this from me',
+   title:'A software engineer who teaches one exam',
+   points:['Bachelor&rsquo;s and master&rsquo;s in <strong>Computer Science at Imperial College London</strong>, on a full scholarship.',
+           'Worked in <strong>software engineering and cloud architecture</strong> with global tech teams before teaching.',
+           'Founded <strong>Haguin School</strong> for one exam, 9618, and have helped <strong>hundreds of students</strong> prepare for it.',
+           'I am not a generic A-Level tutor. I am a fast-track, mark-scheme specialist for this one syllabus.']},
+
+  {t:'recap',
+   kicker:'The whole idea in one line',
+   title:'Teach only what earns marks, in the fastest order',
+   lede:'Stop confusing understanding with scoring. Sequence the syllabus the Fast Track way, write every answer for the mark scheme, reduce theory to clean models, and treat the practical as patterns. That is how a single term replaces two years of grind.'},
+
+  {t:'cta',
+   kicker:'Your next step',
+   title:'Register for the live masterclass',
+   lede:'Join me live to walk the Fast Track sequence and mark-scheme method in full, then enrol in the <strong>9618 Fast Track Program</strong> to run the complete one-term plan with me.',
+   cta:'Register for the live masterclass',
+   enrol:'Then enrol in the 9618 Fast Track Program at haguin.school',
+   sig:'Chenming Yong &middot; Haguin School',
+   disc:'Educational only. No grade, exam result or score is guaranteed. Results vary by student depending on effort, starting level and circumstances. Cambridge and 9618 are references to the examination; this masterclass and program are independent of the examination board.'}
+];
+
+const stage=document.getElementById('stage');
+let i=0;
+
+function render(){
+  stage.innerHTML='';
+  S.forEach((s,idx)=>{
+    const d=document.createElement('section');
+    d.className='slide'+(idx===i?' on':'');
+    let html='';
+    if(s.kicker) html+=`<div class="kicker">${s.kicker}</div>`;
+    if(s.h) html+=`<h1>${s.h}</h1>`;
+    if(s.big) html+=`<div class="big">${s.big}</div>`;
+    if(s.title) html+=`<h2>${s.title}</h2>`;
+    if(s.sub) html+=`<p class="lede">${s.sub}</p>`;
+    if(s.lede) html+=`<p class="lede">${s.lede}</p>`;
+    if(s.promise) html+=`<div class="promise">${s.promise}</div>`;
+    if(s.points){html+='<ul class="points">';s.points.forEach(p=>html+=`<li>${p}</li>`);html+='</ul>';}
+    if(s.cards){html+='<div class="grid4">';s.cards.forEach(c=>html+=`<div class="card"><div class="n">${c.n}</div><h3>${c.h}</h3><p>${c.p}</p></div>`);html+='</div>';}
+    if(s.code){html+='<pre>'+s.code.join('\n')+'</pre>';}
+    if(s.steps){html+='<div class="steps">';s.steps.forEach(st=>html+=`<div class="step"><span class="mo">${st.mo}</span><p>${st.p}</p></div>`);html+='</div>';}
+    if(s.cta) html+=`<div class="ctabtn">${s.cta}</div>`;
+    if(s.enrol) html+=`<p class="lede" style="margin-top:1rem">${s.enrol}</p>`;
+    if(s.sig) html+=`<div class="sig">${s.sig}</div>`;
+    if(s.disc) html+=`<p class="disc">${s.disc}</p>`;
+    d.innerHTML=html;
+    stage.appendChild(d);
+  });
+  document.getElementById('count').textContent=(i+1)+' / '+S.length;
+  document.getElementById('bar').style.width=((i)/(S.length-1)*100)+'%';
+}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));render();}
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('prev').onclick=()=>go(i-1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')go(i+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);
+});
+let wt=0;
+window.addEventListener('wheel',e=>{
+  const now=Date.now();if(now-wt<700)return;wt=now;
+  if(e.deltaY>0)go(i+1);else if(e.deltaY<0)go(i-1);
+},{passive:true});
+render();
+</script>
+</body>
+</html>
