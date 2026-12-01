@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think Autonomous Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;        /* deep slate-black, deepened from the probe's dark scheme */
+    --panel:#161B24;
+    --rule:#283140;
+    --ink:#E6EAF0;
+    --muted:#9AA7B8;
+    --accent:#2F6BFF;    /* electric blue, traced from site brand blue #0000ee */
+    --head:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+  .deck{max-width:1040px;margin:0 auto;padding:40px 22px 80px}
+  .slide{background:linear-gradient(180deg,#10151e 0%,var(--bg) 100%);
+    border:1px solid var(--rule);border-radius:14px;padding:52px 54px;margin:0 0 26px;
+    min-height:430px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+  .slide::after{content:"";position:absolute;right:30px;top:26px;width:120px;height:120px;
+    background-image:radial-gradient(var(--accent) 1.4px,transparent 1.4px);
+    background-size:16px 16px;opacity:.14;border-radius:50%}
+  .kicker{font-family:var(--head);font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-size:13px;margin:0 0 18px}
+  h1{font-family:var(--head);font-weight:700;font-size:46px;line-height:1.08;margin:0 0 18px}
+  h2{font-family:var(--head);font-weight:700;font-size:34px;line-height:1.14;margin:0 0 16px}
+  p{font-size:19px;line-height:1.55;color:var(--ink);margin:0 0 14px;max-width:48ch}
+  p.sub{color:var(--muted);font-size:20px;max-width:52ch}
+  ul{margin:8px 0 0;padding:0;list-style:none}
+  li{font-size:18px;line-height:1.5;padding:12px 0 12px 20px;border-top:1px solid var(--rule);position:relative;color:var(--ink)}
+  li:before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;background:var(--accent);border-radius:50%}
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  .pill{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+  .pill .n{font-family:var(--head);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.1em}
+  .pill h3{font-family:var(--head);font-size:21px;margin:6px 0 6px}
+  .pill p{font-size:15px;color:var(--muted);margin:0;max-width:none}
+  .big{font-family:var(--head);font-weight:700;font-size:58px;line-height:1.05;margin:0 0 16px}
+  .brandline{font-family:var(--head);color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-top:26px}
+  .cta{background:linear-gradient(180deg,#16233f 0%,#0d1422 100%);border-color:#2b4a7a}
+  .cta h2{font-size:38px}
+  .disclaimer{color:var(--muted);font-size:13px;line-height:1.5;margin-top:26px;max-width:60ch;border-top:1px solid var(--rule);padding-top:16px}
+  .num{position:absolute;left:54px;bottom:22px;color:var(--muted);font-size:13px;font-family:var(--head)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const S=[
+ {t:'title',kicker:'A Think Autonomous Masterclass',h:'Think Like the Companies That Build Self-Driving Cars',sub:'A live session on the judgment that gets engineers hired and promoted in self-driving cars, robotics, and physical AI. Not another list of topics.'},
+ {t:'content',kicker:'Who this is for',h:'The engineer who can already code',bullets:['You know Python, you know the models, you have grinded the courses','You still stall on interviews, or you are stuck at the level you are at','You want in to self-driving cars, robotics, or physical AI, and you are not sure what actually moves the needle']},
+ {t:'content',kicker:'The trap',h:'More courses have stopped working',p:'Most engineers respond to feeling behind by consuming more: another course, another model, another tutorial. The library grows. The result does not. The gap is not how much you know.',sub:'The companies building autonomy are not screening for how many topics you can recall.'},
+ {t:'content',kicker:'The real cost',h:'What another year of courses buys you',p:'Another certificate, a little more comfort, and the same interview outcome. The scarce thing was never more material.',bullets:['Time spent consuming instead of deciding','Confidence that does not survive a real question','A portfolio of tutorials that look like everyone else’s']},
+ {t:'statement',big:'The industry does not have a skills shortage.',sub:'It has a judgment shortage. And judgment is teachable, if someone shows you how these companies actually decide.'},
+ {t:'content',kicker:'Part one',h:'Topics versus decisions',p:'A topic is "I studied sensor fusion." A decision is "here is the sensor suite I would pick for this environment, and here is why I would not pick the other one."',sub:'AV companies hire and promote on decisions. Courses teach topics. That is the whole gap, and it is the thing we close today.'},
+ {t:'content',kicker:'The interview',h:'How AV companies actually screen',p:'They do not ask you to recite a paper. They hand you an ambiguous problem and watch how you reason toward a call you can defend.',bullets:['Pick a use case and justify the sensor suite','Choose an algorithmic approach and say why not the other','Make the call, then defend it under pressure']},
+ {t:'section',kicker:'Part two',h:'The Self-Driving Car Engineer System',sub:'Four pillars. Each one is a set of decisions, not a subject to memorize.'},
+ {t:'pillars',kicker:'The 4 pillars',h:'Where every self-driving decision lives',pillars:[
+   {n:'01',title:'Perception',body:'What the car can see, and how sure it is. The decisions behind detection, not just the model name.'},
+   {n:'02',title:'Sensor fusion',body:'Choosing and combining LiDAR, camera, and radar from an environment’s real constraints.'},
+   {n:'03',title:'Localization & SLAM',body:'Knowing where you are when the map is wrong. Trade-offs, not textbook recall.'},
+   {n:'04',title:'Planning & control',body:'Turning belief about the world into a safe, legal, comfortable motion.'}]},
+ {t:'content',kicker:'Perception, up close',h:'"Detected" is not a decision',p:'A model that outputs a box is the easy part. The engineer’s job is what you do with uncertainty: when do you trust it, when do you slow down, when do you ask another sensor.',sub:'That judgment is what a hiring team is listening for.'},
+ {t:'content',kicker:'Choosing the approach',h:'AV 2.0 vs AV 3.0, end to end vs rule based',p:'The skill is not knowing that end to end learning exists. It is knowing when it fits.',bullets:['One delivery company migrated a fleet of 17,000 cars to end to end, and keeps improving it','An agriculture company looked at the same idea and deliberately said no','Your value is being able to tell which situation you are in']},
+ {t:'content',kicker:'Designing the stack',h:'How CTOs lay out a pipeline',p:'Sensor suite from constraints, then a perception and planning architecture that holds together. We walk a real architecture breakdown so you see the reasoning, not just the diagram.',sub:'This is the part that reads as "this person has actually built one."'},
+ {t:'statement',big:'Skills alone no longer make you different.',sub:'Every engineer has access to the same courses and the same models. The thing that separates you is your edge.'},
+ {t:'content',kicker:'The Edgeneer idea',h:'Build an edge, the way AV companies do',p:'Autonomy companies win on the long tail, the edge cases nobody else solved. Engineers win the same way: a defensible edge in how you choose problems, sensors, and architectures.',sub:'Skill plus character. That is what an Edgeneer is, and it is what gets picked over a stronger resume.'},
+ {t:'content',kicker:'Part three',h:'How this shows up in the room',bullets:['You walk into an interview and reason out loud like someone who has shipped','You stop collecting courses and start making defensible calls','You become the engineer a team wants in the room when the hard decision comes up']},
+ {t:'content',kicker:'Why listen to me',h:'I made this exact transition',p:'I retrained into self-driving cars from scratch, then worked as a computer vision engineer on autonomous shuttles at Milla and on Renault robotaxis.',sub:'Since then Think Autonomous has taught 10,000+ engineers, with learners from places like Tesla, Zoox and Stanford, and direct training for teams such as Mercedes-Benz R&D India.'},
+ {t:'content',kicker:'Recap',h:'The system, in one view',bullets:['Four pillars: perception, sensor fusion, localization and SLAM, planning and control','Choose the approach: know when end to end fits and when it does not','Build your edge: judgment and uniqueness, not more topics']},
+ {t:'cta',kicker:'Your next step',h:'Go deeper inside the Edgeneer’s Land',p:'If today reframed how you see the work, the membership and the live cohort programs are where you turn this judgment into a portfolio, a role, and an edge, with the roadmaps and the community around you.',cta:'Join the Edgeneer’s Land at thinkautonomous.ai',disclaimer:'Educational content only. This session teaches concepts and frameworks for engineering careers in autonomous technology. It is not a guarantee of employment, promotion, salary, or any specific outcome. Results vary based on individual effort, background, and circumstances.'}
+];
+const deck=document.getElementById('deck');
+S.forEach((s,i)=>{
+  const d=document.createElement('section');
+  d.className='slide'+(s.t==='cta'?' cta':'');
+  let h='';
+  if(s.kicker) h+='<div class="kicker">'+s.kicker+'</div>';
+  if(s.t==='title'){h+='<h1>'+s.h+'</h1>';if(s.sub)h+='<p class="sub">'+s.sub+'</p>';h+='<div class="brandline">Think Autonomous</div>';}
+  else if(s.t==='statement'){h+='<div class="big">'+s.big+'</div>';if(s.sub)h+='<p class="sub">'+s.sub+'</p>';}
+  else if(s.t==='pillars'){h+='<h2>'+s.h+'</h2><div class="pillars">';s.pillars.forEach(p=>{h+='<div class="pill"><div class="n">'+p.n+'</div><h3>'+p.title+'</h3><p>'+p.body+'</p></div>';});h+='</div>';}
+  else if(s.t==='section'){h+='<h1>'+s.h+'</h1>';if(s.sub)h+='<p class="sub">'+s.sub+'</p>';}
+  else{h+='<h2>'+s.h+'</h2>';if(s.p)h+='<p>'+s.p+'</p>';if(s.bullets){h+='<ul>';s.bullets.forEach(b=>h+='<li>'+b+'</li>');h+='</ul>';}if(s.sub)h+='<p class="sub">'+s.sub+'</p>';}
+  if(s.t==='cta'){h+='<p class="sub" style="color:var(--accent);font-family:var(--head);font-size:22px">'+s.cta+'</p>';h+='<div class="disclaimer">'+s.disclaimer+'</div>';}
+  h+='<div class="num">'+(i+1)+' / '+S.length+'</div>';
+  d.innerHTML=h;deck.appendChild(d);
+});
+</script>
+</body>
+</html>
