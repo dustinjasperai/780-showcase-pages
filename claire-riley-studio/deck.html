@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Un-Busy Content System — Claire Riley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#fbf8f6;      /* warm off-white (her light scheme) */
+    --panel:#ffffff;
+    --ink:#323339;         /* her near-black */
+    --body:#525252;        /* her body gray */
+    --accent:#ff8ab9;      /* her signature pink (brand.json, 54 uses) */
+    --tint:#c6de78;        /* her lime, used sparingly */
+    --rule:#ece4e0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ground);color:var(--body);font-family:"Lato",system-ui,sans-serif;line-height:1.55}
+  .deck{max-width:1040px;margin:0 auto;padding:40px 22px 90px}
+  .slide{background:var(--panel);border:1px solid var(--rule);border-radius:22px;
+    padding:52px 56px;margin:0 0 26px;box-shadow:0 10px 30px rgba(50,51,57,.05);min-height:430px;
+    display:flex;flex-direction:column;justify-content:center}
+  .slide.title{border-top:6px solid var(--accent)}
+  h1,h2,h3,.kick{font-family:"Raleway",sans-serif;color:var(--ink)}
+  .kick{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--accent);margin-bottom:16px}
+  h1{font-size:46px;line-height:1.08;font-weight:800;margin-bottom:18px}
+  h2{font-size:33px;line-height:1.14;font-weight:700;margin-bottom:16px}
+  h3{font-size:21px;font-weight:700;margin:14px 0 6px}
+  p{font-size:18px;margin-bottom:12px;max-width:62ch}
+  .lead{font-size:21px;color:var(--ink)}
+  .arc{display:inline-block;width:64px;height:5px;border-radius:4px;background:var(--accent);margin:8px 0 22px}
+  ul{list-style:none;margin:10px 0}
+  li{position:relative;padding-left:30px;margin-bottom:14px;font-size:18px}
+  li:before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;margin-top:8px}
+  .tintbar{display:inline-block;width:38px;height:5px;border-radius:4px;background:var(--tint);margin-left:6px;vertical-align:middle}
+  .cta{background:var(--ink);color:#fff;border-top:6px solid var(--accent)}
+  .cta h2,.cta .kick{color:#fff}
+  .cta .kick{color:var(--accent)}
+  .disclaimer{font-size:13px;color:#cfc7c3;margin-top:20px;max-width:70ch}
+  .foot{font-family:"Raleway";font-weight:600;color:var(--ink);margin-top:18px}
+  .cta .foot{color:var(--tint)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const S=[
+  {t:'title',kick:'A live masterclass with Claire Riley',h:'The Un-Busy Content System',
+   b:'How to batch a whole month of content in one focused session, and stay consistent without the overwhelm, the hustle, or the perfectionism.'},
+
+  {t:'promise',kick:'The promise',h:'Consistent content, minus the daily grind',
+   pts:['By the end of this hour you will have a repeatable way to produce a month of content in a single sitting.',
+        'You will know how to build the plan around your energy instead of against it.',
+        'And you will stop treating a quiet week as proof you have failed.']},
+
+  {t:'who',kick:'Who this is for',h:'The almost-successful online business',
+   pts:['You run an online business that is genuinely good, but behind the scenes it feels messy, busy and disorganised.',
+        'You know content is how new people find you, so you keep promising yourself you will get consistent.',
+        'Instead you post in bursts, go quiet for three weeks, then scramble and feel guilty about it.']},
+
+  {t:'trap',kick:'The trap',h:'You were told the answer is more',
+   b:'Post more. Show up more. Be everywhere. So you try to produce content daily, on top of client work, and it is the first thing to collapse the week life gets loud.',
+   lead:'The problem was never your effort. It is that daily content is a system no solo business owner can keep.'},
+
+  {t:'cost',kick:'What it is costing you',h:'The real price of stop-start',
+   pts:['Momentum resets every time you go quiet, so you are always starting the relationship with your audience over.',
+        'The guilt tax: the mental weight of content you did not make costs more than making it would have.',
+        'And the people who would happily pay you never get the chance, because they never saw you long enough to trust you.']},
+
+  {t:'reframe',kick:'The reframe',h:'Consistency is a rhythm, not a grind',
+   b:'Structure is not the opposite of rest. Done right, structure is what gives you permission to rest when you need it, and to get cracking when the motivation actually shows up.',
+   lead:'Consistent content does not come from doing a little every day. It comes from doing a lot in one focused window, then leaving it alone.'},
+
+  {t:'part',kick:'Part one',h:'Why daily content keeps breaking',
+   b:'Before we build the new system, it helps to see exactly why the old one fails every time. It is not willpower. It is three structural leaks.'},
+
+  {t:'part',kick:'Part one',h:'Leak one: the context-switching tax',
+   b:'Starting content cold every single day spends your very best focus just on getting going, not on creating. By the time you have found the headspace, the window is gone and the caption is still half-written.'},
+
+  {t:'part',kick:'Part one',h:'Leak two: no buffer',
+   b:'With nothing batched ahead of you, your whole public presence is only ever one busy week away from silence. A sick kid, a launch, a big client, and three weeks vanish.',
+   lead:'A business that disappears whenever life gets loud is not inconsistent. It is unbuffered.'},
+
+  {t:'part',kick:'Part one',h:'Leak three: energy denial',
+   b:'You schedule yourself like a machine, then punish yourself on the days your energy, your cycle or the season is clearly asking you to slow down. The plan was never built for a human, so the human keeps breaking it.'},
+
+  {t:'part',kick:'Part two',h:'The un-busy system',
+   b:'The fix is three moving parts: batch the making, build a system that flexes with you, and quiet the perfectionist who stops you pressing publish. Here is how each one works.'},
+
+  {t:'part',kick:'Part two',h:'Batch It Crazy: a month in one sitting',
+   b:'Batching means grouping similar tasks and doing them all at once, so you work with your full concentration instead of against it. One focused session, somewhere you actually like being, creates about 30 days of content at a time.'},
+
+  {t:'part',kick:'Part two',h:'The seven payoffs of batching',
+   sub:'Why one session beats thirty scattered attempts',
+   grid:['Focus: one type of task, far fewer distractions.',
+         'Speed: you finish faster, at higher quality.',
+         'Consistency: you reliably hit what you planned to publish.',
+         'Continuity: one tone and energy across the whole month.',
+         'Creativity: the structure gives you more ideas, not fewer.',
+         'Proactivity: planned work still leaves room to jump on what is fresh.']},
+
+  {t:'part',kick:'Part two',h:'Like A Virgo: systems that flex with you',
+   b:'A batching session only sticks if the system around it bends with your real life. Like A Virgo is enough structure to rest without everything falling apart, and enough flexibility that you are not forcing yourself through a day your body is clearly asking you to slow down on.',
+   pts:['Rhythm over rigidity: build the plan around your energy, cycle and seasons.',
+        'A simple shutdown ritual, so the work has an off switch.']},
+
+  {t:'part',kick:'Part two',h:'Rest is part of the rhythm',
+   b:'Resting is not falling behind. It is part of the rhythm, not a failure of it. When rest is built into the system on purpose, you stop paying for every quiet day with guilt, and you come back to the work with something left in the tank.',
+   lead:'The goal is not to do more. It is to keep what you start.'},
+
+  {t:'part',kick:'Part two',h:'The recovering perfectionist',
+   b:'The last thing in the way is usually not the calendar, it is the inner critic. Perfectionism and people-pleasing are what keep a business owner tweaking one caption for an hour and then posting nothing at all.',
+   lead:'Un-busy is a decision: good and published beats perfect and never finished.'},
+
+  {t:'look',kick:'Part three',h:'What a month looks like now',
+   pts:['One batching session on the calendar, treated like a client meeting you never cancel.',
+        'Thirty days of blog, email and social mapped and drafted before the month begins.',
+        'The rest of the month: you show up, you rest when you need to, and the content still goes out.']},
+
+  {t:'look',kick:'Part three',h:'Your first batching session',
+   pts:['Block one half-day and leave the house, somewhere with good coffee and no laundry in sight.',
+        'Plan the month first, draft second, so you are never staring at a blank page.',
+        'Finish the session with everything scheduled, then genuinely close the laptop.']},
+
+  {t:'why',kick:'Why me',h:'20 years of doing this the easy way',
+   b:'I am Claire Riley, a business and organisational coach on the Sunshine Coast and a textbook, spreadsheet-loving Virgo. I have spent 20-plus years helping women simplify the back end of their business, and I built Batch It Crazy, the Like A Virgo systems and The Recovering Perfectionist so that consistent content stops costing you your weekends.',
+   foot:'Easy, aligned and unapologetically un-busy.'},
+
+  {t:'cta',kick:'Your next step',h:'Let us build your un-busy month',
+   b:'If you want a content rhythm you can actually keep, come and plan your first batching session with me. Book a free virtual cuppa and we will map what one focused session could do for your next 30 days.',
+   foot:'Book a free virtual cuppa at claireriley.co',
+   disc:'This masterclass is educational. It shares systems and planning methods, not guarantees. Results depend on your own business, effort and circumstances. Nothing here is a promise of income or specific outcomes.'}
+];
+const d=document.getElementById('deck');
+S.forEach(s=>{
+  const el=document.createElement('section');
+  el.className='slide '+(s.t==='title'?'title':s.t==='cta'?'cta':'');
+  let h='';
+  if(s.kick) h+='<div class="kick">'+s.kick+'</div>';
+  if(s.t==='title'){h+='<h1>'+s.h+'</h1><div class="arc"></div>';}
+  else {h+='<h2>'+s.h+'<span class="tintbar"></span></h2><div class="arc"></div>';}
+  if(s.b) h+='<p class="lead">'+s.b+'</p>';
+  if(s.sub) h+='<h3>'+s.sub+'</h3>';
+  if(s.pts){h+='<ul>';s.pts.forEach(p=>h+='<li>'+p+'</li>');h+='</ul>';}
+  if(s.grid){h+='<div class="grid">';s.grid.forEach(g=>h+='<p>'+g+'</p>');h+='</div>';}
+  if(s.lead) h+='<p class="lead"><strong>'+s.lead+'</strong></p>';
+  if(s.foot) h+='<div class="foot">'+s.foot+'</div>';
+  if(s.disc) h+='<div class="disclaimer">'+s.disc+'</div>';
+  el.innerHTML=h;
+  d.appendChild(el);
+});
+</script>
+</body>
+</html>
