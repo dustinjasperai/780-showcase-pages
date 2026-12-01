@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Full 360 - MPV Solar Reference Masterclass</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15161a;        /* derived from brand dominant #1d1e21 */
+    --panel:#1d1e21;     /* brand dominant, verbatim */
+    --rule:#2b2d33;
+    --accent:#eb7e23;    /* brand solar orange, verbatim (brand.json H1) */
+    --indigo:#131148;    /* brand secondary */
+    --ink:#f4f1ea;
+    --muted:#a8a7a0;
+    --head:'Montserrat',system-ui,sans-serif;  /* their heading face */
+    --body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#0c0d10;color:var(--ink);font-family:var(--body);}
+  #stage{max-width:1040px;margin:0 auto;}
+  .slide{
+    display:none;min-height:100vh;padding:7vh 7vw;flex-direction:column;justify-content:center;
+    background:var(--bg);border-bottom:1px solid var(--rule);position:relative;
+  }
+  .slide.on{display:flex}
+  .horizon{position:absolute;left:7vw;top:6.2vh;width:68px;height:4px;background:var(--accent);border-radius:2px}
+  .kicker{font-family:var(--head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--accent);margin-bottom:1.1rem}
+  h1{font-family:var(--head);font-weight:800;font-size:3.1rem;line-height:1.05;margin-bottom:1.2rem;letter-spacing:-.01em}
+  h2{font-family:var(--head);font-weight:700;font-size:2.15rem;line-height:1.12;margin-bottom:1.1rem;letter-spacing:-.01em}
+  p{font-size:1.18rem;line-height:1.6;color:var(--ink);max-width:62ch;margin-bottom:.9rem}
+  p.sub{color:var(--muted);font-size:1.05rem}
+  ul{list-style:none;margin:.6rem 0;max-width:64ch}
+  li{font-size:1.12rem;line-height:1.5;padding:.55rem 0 .55rem 1.6rem;position:relative;color:var(--ink);border-bottom:1px solid var(--rule)}
+  li:before{content:"";position:absolute;left:0;top:1.15rem;width:9px;height:9px;background:var(--accent);border-radius:50%}
+  .big{font-size:4.4rem;font-family:var(--head);font-weight:800;color:var(--accent);line-height:1}
+  .present{font-family:var(--head);font-weight:600;color:var(--muted);margin-top:2.2rem;font-size:1rem}
+  .present b{color:var(--ink);font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2.4rem;max-width:70ch}
+  .card{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:1.1rem 1.3rem;border-radius:6px}
+  .card h3{font-family:var(--head);font-weight:700;font-size:1.08rem;margin-bottom:.35rem}
+  .card p{font-size:.98rem;color:var(--muted);margin:0}
+  .disc{color:var(--muted);font-size:.82rem;max-width:66ch;margin-top:1.6rem;line-height:1.5}
+  .nav{position:fixed;bottom:16px;right:20px;font-family:var(--head);font-size:.8rem;color:var(--muted);background:rgba(0,0,0,.4);padding:6px 12px;border-radius:20px}
+  .cta-line{font-family:var(--head);font-weight:700;color:var(--accent);font-size:1.35rem;margin:.6rem 0}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="nav"><span id="pg">1</span> / <span id="tot">0</span></div>
+<script>
+const S=[
+ {t:'title',kicker:'MPV Solar Reference Masterclass',title:'The Full 360',sub:'What it actually takes to make a living in photovoltaics, not just pass the formulas.',present:'Luis Candela, founder of MPV Solar Reference'},
+ {t:'promise',kicker:'What you will leave with',title:'By the end of this hour',bullets:['Why knowing the formulas is the easy 10 percent of the job','The full cycle a real PV project runs through, start to finish','Where most people get stuck, and the order to learn it in','A clear next step to go from studying solar to working in it']},
+ {t:'who',kicker:'Who this is for',title:'This is for you if...',bullets:['You can calculate an array but have never commissioned one','You want to work or start a business in photovoltaics, not just collect a certificate','You have watched free videos for months and still feel one project away from stuck','You are an electrician, technician or engineer eyeing the solar boom']},
+ {t:'reframe',kicker:'The hard truth',title:'The market is not short on people who know the formulas.',sub:'It is short on professionals who can carry a whole project: design it, size the storage, mount it safely, keep it running, and sell it to the client. That is a different skill set, and almost nobody teaches all of it together.'},
+ {t:'part',kicker:'Part one',title:'The problem with formula-first training'},
+ {t:'problem',kicker:'The gap',title:'Four places good people get stuck',bullets:['Design software: they know the theory but freeze in PVGIS, PVSyst or PVSol','The field: a clean calculation that cannot survive a real roof and a real crew','Maintenance: no method for finding faults once the system is live','Selling: a technically perfect proposal nobody buys']},
+ {t:'part',kicker:'Part two',title:'The 360 method'},
+ {t:'idea',kicker:'The core idea',title:'Photovoltaics is much more than formulas.',sub:'The 360 method teaches the whole working cycle in one path, in the order a real professional meets it. Ten modules, built from real projects, not a textbook.'},
+ {t:'pillars',kicker:'The 360, part 1',title:'Read the sun, know the parts',cards:[['Radiation and solar geometry','Irradiance and real site data, so your numbers match the roof.'],['The secrets of the components','Cells, modules, inverters and structures, and how they really behave.'],['Calculating the system','Orientation, shading, power and the electrical protections that keep it legal.'],['Grid-connected design','Designing systems that connect to the grid, worked on real case studies.']]},
+ {t:'pillars',kicker:'The 360, part 2',title:'Build it, power it, keep it running',cards:[['Direction and mounting','Planning the install, structural mounting and commissioning on site.'],['Software mastery','Hands-on PVGIS, PVSyst, PVCADv and PVSol until your models are defendable.'],['Maintenance and diagnostics','Preventive and corrective maintenance: finding and fixing faults fast.'],['Storage and the BESS-T','Sizing residential and industrial battery systems you can justify to a client.']]},
+ {t:'idea',kicker:'The 360, part 3',title:'The part most courses skip: making a living.',sub:'A dedicated path on business models, pricing and selling in photovoltaics. The best proposal in the room still has to be the one the client signs.'},
+ {t:'method',kicker:'Why it sticks',title:'Built for people who already work',bullets:['380-plus lessons in 15-minute micro-pills you watch at your own pace','Real case studies and interviews with professionals who are active today','A 600-plus Slack community solving live project questions with you','A verified certificate you earn by finishing, not by showing up']},
+ {t:'part',kicker:'Part three',title:'Life as a 360 professional'},
+ {t:'after',kicker:'The 360 professional',title:'A different kind of Monday',sub:'You quote a job and defend the model. You walk the roof and direct the crew. You size the battery and the client trusts the number. When something trips six months later, you know where to look. That is the person companies keep and clients refer.'},
+ {t:'why',kicker:'Why learn it here',title:'MPV Solar Reference',bullets:['Founded by Luis Candela, who trains from real installed projects, not slides','Taught by professionals active in the industry right now','The Master FULL360 and The BESS-T, used by installers, technicians and engineers','A community of 600-plus professionals in the field']},
+ {t:'recap',kicker:'In one slide',title:'The whole job, in order',sub:'Read the sun, know the parts, run the numbers, design to grid, mount it safe, master the software, keep it alive, size the storage, and sell the work. That is the 360.'},
+ {t:'cta',kicker:'Your next step',title:'Start the 360',ctaLine:'Begin free: the Introduccion a la Fotovoltaica course',sub:'Ten short classes that show you the full picture. When you are ready to work in it, the Master FULL360 and The BESS-T take you the rest of the way.',disc:'Educational content only. Working in photovoltaics involves regulated electrical work and results depend on your own effort, local regulations and market conditions. No income or employment outcome is promised or guaranteed.'}
+];
+const stage=document.getElementById('stage');
+S.forEach((s,i)=>{
+  const d=document.createElement('section');d.className='slide'+(i===0?' on':'');
+  let h='<div class="horizon"></div>';
+  if(s.kicker)h+='<div class="kicker">'+s.kicker+'</div>';
+  if(s.t==='title'){h+='<h1>'+s.title+'</h1>';if(s.sub)h+='<p>'+s.sub+'</p>';if(s.present)h+='<div class="present">Presented by <b>'+s.present+'</b></div>';}
+  else if(s.t==='part'){h+='<h1>'+s.title+'</h1>';}
+  else{h+='<h2>'+s.title+'</h2>';}
+  if(s.sub&&s.t!=='title')h+='<p>'+s.sub+'</p>';
+  if(s.ctaLine)h+='<div class="cta-line">'+s.ctaLine+'</div>';
+  if(s.bullets){h+='<ul>';s.bullets.forEach(b=>h+='<li>'+b+'</li>');h+='</ul>';}
+  if(s.cards){h+='<div class="grid">';s.cards.forEach(c=>h+='<div class="card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>');h+='</div>';}
+  if(s.disc)h+='<div class="disc">'+s.disc+'</div>';
+  d.innerHTML=h;stage.appendChild(d);
+});
+let cur=0;const slides=document.querySelectorAll('.slide');
+document.getElementById('tot').textContent=slides.length;
+function go(n){slides[cur].classList.remove('on');cur=Math.max(0,Math.min(slides.length-1,n));slides[cur].classList.add('on');document.getElementById('pg').textContent=cur+1;window.scrollTo(0,0);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+document.addEventListener('click',()=>go(cur+1));
+</script>
+</body>
+</html>
