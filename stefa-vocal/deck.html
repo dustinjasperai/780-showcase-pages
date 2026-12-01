@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Signature Sound, a masterclass with Stefa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf7f8;        /* warm near-white, derived from the light brand page */
+    --panel:#fdeef6;     /* tint of #f4bbdd */
+    --rule:#e7cdd9;
+    --ink:#2a1420;       /* deep plum ink */
+    --muted:#7d6670;
+    --accent:#c22583;    /* raspberry, from brand.json ranked_colors */
+    --accent2:#f4bbdd;   /* soft pink tint */
+    --display:'Cormorant Garamond',Georgia,serif;
+    --body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--body)}
+  .stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:6vh 8vw;position:relative}
+  .slide{display:none;width:100%;max-width:1040px}
+  .slide.on{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kicker{font-family:var(--body);text-transform:uppercase;letter-spacing:.22em;font-size:13px;font-weight:600;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(40px,7vw,78px);line-height:1.02;margin:.25em 0}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,4.6vw,52px);line-height:1.08;margin:.1em 0 .35em}
+  p.lead{font-size:clamp(18px,2.1vw,23px);line-height:1.5;color:var(--ink);max-width:40ch}
+  p.sub{font-size:clamp(16px,1.8vw,19px);line-height:1.55;color:var(--muted);max-width:52ch}
+  ul{list-style:none;padding:0;margin:.4em 0;max-width:46ch}
+  li{font-size:clamp(16px,1.9vw,20px);line-height:1.5;padding:12px 0;border-bottom:1px solid var(--rule);display:flex;gap:14px}
+  li b{font-family:var(--display);font-weight:600;color:var(--accent);min-width:1.4em}
+  .divider h2{font-size:clamp(34px,6vw,66px)}
+  .pill{display:inline-block;background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:7px 16px;font-size:14px;color:var(--accent);font-weight:600}
+  .stack{display:grid;gap:10px;margin-top:18px;max-width:52ch}
+  .step{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 18px}
+  .step .n{font-family:var(--display);font-size:26px;color:var(--accent);font-weight:600}
+  .step .t{font-weight:600}
+  .step .d{color:var(--muted);font-size:15px}
+  .credit{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px}
+  .stat .num{font-family:var(--display);font-size:clamp(34px,5vw,56px);color:var(--accent);font-weight:600;line-height:1}
+  .stat .lab{color:var(--muted);font-size:15px;max-width:16ch}
+  .motif{position:absolute;right:7vw;top:50%;transform:translateY(-50%);display:flex;align-items:flex-end;gap:7px;opacity:.5}
+  .motif span{display:block;width:8px;background:linear-gradient(var(--accent2),var(--accent));border-radius:4px}
+  .disc{color:var(--muted);font-size:13px;margin-top:26px;max-width:60ch;line-height:1.5}
+  .cta-note{font-size:clamp(18px,2.2vw,24px);font-family:var(--display);color:var(--accent);margin-top:.3em}
+  footer{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:14px 22px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .brandmark{font-family:var(--display);font-weight:600;color:var(--ink)}
+  .hint{opacity:.7}
+</style>
+</head>
+<body>
+<div class="stage"><div id="deck"></div>
+  <div class="motif" id="motif"></div>
+</div>
+<footer>
+  <span class="brandmark">Stefa Vocal · SV Academy</span>
+  <span><span id="idx">1</span> / <span id="tot">1</span> <span class="hint">· arrow keys</span></span>
+</footer>
+<script>
+const S=[
+  {t:'title',
+    kicker:'A live masterclass for singers',
+    h1:'Your Signature Sound',
+    sub:'How to build a voice that is unmistakably yours, instead of a good copy of someone else.',
+    by:'with Stefa · Stefa Vocal'},
+
+  {t:'promise',
+    kicker:'What this hour gives you',
+    h2:'A clear picture of why your voice does what it does, and the path to the sound only you can make.',
+    sub:'Not ten new warmups. One way of training that turns technique into identity.'},
+
+  {t:'who',
+    kicker:'Who this is for',
+    h2:'You can carry a tune. You still do not quite sound like you.',
+    list:[
+      ['You hit the notes but the voice feels borrowed.'],
+      ['You have taken lessons and drilled scales, yet nothing clicks into something personal.'],
+      ['You want to be recognised in three seconds of singing, the way your favourite artists are.']]},
+
+  {t:'who',
+    kicker:'The trap',
+    h2:'The whole internet is teaching you to chase range.',
+    sub:'Higher notes, bigger belt, more power. So you practise the thing everyone practises, and you come out sounding like everyone who practised it. Range is real and useful. It was never the thing people remember.'},
+
+  {t:'divider',
+    kicker:'The reframe',
+    h2:'People do not fall in love with a high note. They fall in love with a voice.'},
+
+  {t:'divider',
+    kicker:'Part one',
+    h2:'Why a trained voice can still sound like nobody.'},
+
+  {t:'who',
+    kicker:'Problem one',
+    h2:'A borrowed voice.',
+    sub:'We learn by imitation, so we absorb our idols so deeply that we perform their choices instead of our own. The imitation is the scaffolding. It was never meant to be the building.'},
+
+  {t:'who',
+    kicker:'Problem two',
+    h2:'Technique with no owner.',
+    sub:'Breath, pitch, control and tone get trained as separate drills, and the singer never gets shown how to point all of it at one question: what do I want this to sound like? Skill without that question stays generic.'},
+
+  {t:'divider',
+    kicker:'Part two',
+    h2:'The Essentials.',
+    sub:'The method I teach in SV Academy, built from years on stage across more than thirty international competitions. Four layers, in order.'},
+
+  {t:'pillar',
+    n:'01', pill:'Foundation',
+    h2:'Breath & Support',
+    sub:'The engine. Reliable airflow and support so tone, stamina and pitch stop being a gamble. Everything above this layer depends on it, so we build it first and build it properly.'},
+
+  {t:'pillar',
+    n:'02', pill:'Foundation',
+    h2:'Coordination & Control',
+    sub:'The wiring. Range, pitch and register transitions become something you steer on purpose, not something that happens to you. This is where a shaky voice becomes a dependable one.'},
+
+  {t:'pillar',
+    n:'03', pill:'Voice evolution',
+    h2:'Articulation & Expression',
+    sub:'The meaning. Clarity, phrasing and expressive control turn a correct note into a sung line that carries feeling. This is where technique starts to sound like music instead of exercise.'},
+
+  {t:'pillar',
+    n:'04', pill:'The capstone',
+    h2:'Your Signature Sound',
+    sub:'The point of all of it. We take the control you have built and shape it around the voice that is already yours, so the result is recognisable, repeatable and honestly you.'},
+
+  {t:'who',
+    kicker:'How it stacks',
+    h2:'Each layer only works because the one under it is solid.',
+    stack:[
+      ['Breath','holds everything up'],
+      ['Coordination','makes it steerable'],
+      ['Expression','makes it mean something'],
+      ['Signature sound','makes it yours']]},
+
+  {t:'divider',
+    kicker:'Part three',
+    h2:'What it sounds like when it lands.'},
+
+  {t:'who',
+    kicker:'The shift',
+    h2:'Same singer, finally recognisable.',
+    sub:'The voice stops straining for notes and starts making choices. Phrases sit where you put them. A listener can tell it is you before the first line is finished. That is the outcome we are training toward, and it is a skill, not a gift you either have or do not.'},
+
+  {t:'credit',
+    kicker:'Why learn this from me',
+    h2:'I built this on stage, not on a whiteboard.',
+    stats:[['30+','international competitions sung'],['Years','performing worldwide'],['SV Academy','courses and 1:1 coaching behind the method']]},
+
+  {t:'who',
+    kicker:'The path from here',
+    h2:'Where this method lives.',
+    steps:[
+      ['Essentials, Pt.1','Foundation: breath and coordination from the ground up.'],
+      ['Essentials, Pt.2','Voice Evolution: articulation, stamina and expressive control.'],
+      ['1:1 Voice Check-In','Personalised diagnosis and correction for your voice.']]},
+
+  {t:'promise',
+    kicker:'Recap',
+    h2:'Range is the tool. Your sound is the goal.',
+    sub:'Breath, coordination and expression are how you get there. Your signature sound is the reason the training is worth it.'},
+
+  {t:'cta',
+    kicker:'Your next step',
+    h1:'Start with the Essentials.',
+    sub:'Begin building your signature sound inside SV Academy, or book a 1:1 Voice Check-In so we can map your voice together.',
+    note:'Come find me at Stefa Vocal.',
+    disc:'This masterclass is educational. Singing progress depends on your own practice and consistency, and no specific result or outcome is guaranteed.'}
+];
+
+const deck=document.getElementById('deck');
+function render(s){
+  let h='';
+  if(s.kicker) h+=`<div class="kicker">${s.kicker}</div>`;
+  if(s.h1) h+=`<h1>${s.h1}</h1>`;
+  if(s.h2) h+=`<h2>${s.h2}</h2>`;
+  if(s.pill) h+=`<span class="pill">${s.pill}</span>`;
+  if(s.by) h+=`<p class="lead">${s.by}</p>`;
+  if(s.sub) h+=`<p class="sub">${s.sub}</p>`;
+  if(s.list){h+='<ul>';s.list.forEach(x=>h+=`<li><b>·</b><span>${x[0]}</span></li>`);h+='</ul>';}
+  if(s.stack){h+='<div class="stack">';s.stack.forEach(x=>h+=`<div class="step"><span class="t">${x[0]}</span><span class="d">${x[1]}</span></div>`);h+='</div>';}
+  if(s.steps){h+='<div class="stack">';s.steps.forEach((x,i)=>h+=`<div class="step"><span class="n">${i+1}</span><span><span class="t">${x[0]}</span><br><span class="d">${x[1]}</span></span></div>`);h+='</div>';}
+  if(s.stats){h+='<div class="credit">';s.stats.forEach(x=>h+=`<div class="stat"><div class="num">${x[0]}</div><div class="lab">${x[1]}</div></div>`);h+='</div>';}
+  if(s.note) h+=`<div class="cta-note">${s.note}</div>`;
+  if(s.disc) h+=`<div class="disc">${s.disc}</div>`;
+  return `<div class="slide on">${h}</div>`;
+}
+let i=0;
+document.getElementById('tot').textContent=S.length;
+function show(n){i=Math.max(0,Math.min(S.length-1,n));deck.innerHTML=render(S[i]);document.getElementById('idx').textContent=i+1;
+  const m=document.getElementById('motif');let bars='';const base=[34,52,70,88,70,52,40];base.forEach(b=>bars+=`<span style="height:${b+ (i*3)%30}px"></span>`);m.innerHTML=bars;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+document.addEventListener('click',()=>show(i+1));
+show(0);
+</script>
+</body>
+</html>
