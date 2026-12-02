@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadership Pain: The Classroom for Growth — Sam Chand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5efe4;        /* warm paper ground (light deck for a light-scheme brand) */
+    --panel:#fbf8f1;     /* lighter paper for cards */
+    --rule:#ddd0bb;      /* warm hairline */
+    --accent:#bd491f;    /* brand rust/terracotta (22 uses, brand.json) */
+    --gold:#8f7a2b;      /* brand gold a38b31, darkened for contrast on paper */
+    --ink:#0a2338;       /* brand dominant navy (24 uses) as body text, exactly as on his site */
+    --muted:#5c6b78;     /* muted steel */
+    --display:'Fraunces',Georgia,serif;
+    --body:'Open Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#e9dfcd;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+  #deck{max-width:1040px;margin:0 auto}
+  .slide{
+    position:relative;background:var(--bg);min-height:86vh;margin:26px 16px;border-radius:14px;
+    padding:64px 72px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 14px 40px rgba(10,35,56,.16);border:1px solid var(--rule);overflow:hidden;
+  }
+  .slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent)}
+  .kicker{font-family:var(--body);font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    font-size:13px;color:var(--accent)}
+  .kicker.gold{color:var(--gold)}
+  h1{font-family:var(--display);font-weight:700;font-size:62px;line-height:1.02;margin:18px 0 10px}
+  h2{font-family:var(--display);font-weight:600;font-size:40px;line-height:1.08;margin:12px 0 18px}
+  .sub{font-family:var(--display);font-weight:400;font-style:italic;font-size:26px;color:var(--muted)}
+  p,li{font-size:21px;line-height:1.5;color:var(--ink)}
+  p.lead{font-size:24px;color:var(--ink);max-width:40ch}
+  .big{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.18;max-width:24ch}
+  ul{margin:14px 0 0 0;list-style:none}
+  li{margin:14px 0;padding-left:30px;position:relative}
+  li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:12px;background:var(--accent);
+    border-radius:2px;transform:rotate(45deg)}
+  .chain li::before{background:var(--gold)}
+  .pillarnum{font-family:var(--display);font-weight:700;font-size:20px;color:var(--accent);
+    border:2px solid var(--accent);border-radius:50%;width:46px;height:46px;display:inline-flex;
+    align-items:center;justify-content:center;margin-bottom:14px}
+  .threshold{height:2px;background:linear-gradient(90deg,var(--accent),transparent);margin:22px 0}
+  .foot{position:absolute;bottom:22px;left:72px;right:72px;display:flex;justify-content:space-between;
+    font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .foot .brand{color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:22px 24px}
+  .card h3{font-family:var(--display);font-size:22px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .card p{font-size:17px;color:var(--muted)}
+  .disclaimer{font-size:14px;color:var(--muted);margin-top:22px;max-width:62ch;line-height:1.5}
+  .nav{position:fixed;right:18px;bottom:16px;background:rgba(251,248,241,.92);border:1px solid var(--rule);
+    border-radius:30px;padding:8px 16px;font-size:13px;color:var(--muted);backdrop-filter:blur(4px)}
+  .nav b{color:var(--ink)}
+  @media(max-width:760px){.slide{padding:40px 30px}h1{font-size:40px}h2{font-size:30px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<div class="nav">Use <b>&larr; &rarr;</b> to move. Slide <b id="pos">1</b> of <b id="tot">1</b></div>
+<script>
+const S = [
+  {t:'title', k:'A live masterclass with Sam Chand',
+   h:'Leadership Pain', sub:'The Classroom for Growth',
+   lead:"Why your next level as a leader is waiting on the other side of the pain you are trying to avoid."},
+
+  {t:'who', k:'Who this is for',
+   h:'The leader who has done everything right, and is still stuck',
+   bullets:["You lead in ministry, business, or both, and you carry real weight.",
+            "You have cast the vision. You have fixed the strategy. You have built the habits.",
+            "And yet the growth you expected has quietly plateaued."]},
+
+  {t:'trap', k:'The trap',
+   h:'You were told growth was a strategy problem',
+   lead:"So you keep adding more vision, more systems, more hustle. But the ceiling does not move, and you cannot name why. Something else is capping you, and nobody taught you to see it."},
+
+  {t:'hook', k:'The reframe', gold:true,
+   big:'You will grow only to the threshold of your pain.',
+   lead:"Not the threshold of your talent. Not your vision. Your pain. The level you lead at is set by the amount of pain you can carry without flinching."},
+
+  {t:'part', k:'Part One', h:'Why leaders plateau',
+   sub:'The hidden math behind every ceiling'},
+
+  {t:'chain', k:'The growth equation',
+   h:'Every real growth costs the same thing',
+   bullets:["Growth demands change.",
+            "Change always means loss, of the old way, the old role, the old comfort.",
+            "Loss produces pain.",
+            "So there is no growth without pain. The plateau is simply where the pain got too expensive."]},
+
+  {t:'content', k:'The myth we sell leaders',
+   h:'It is supposed to get easier at the top. It does not.',
+   lead:"The higher you climb, the more pain you carry, not less. More people, more money, more scrutiny, more lonely decisions. Senior leadership is not the end of pain. It is a larger classroom."},
+
+  {t:'two', k:'The choice nobody escapes',
+   h:'You pay for growth, or you pay for staying',
+   cards:[["The pain of growth","Chosen. Finite. It builds capacity and compounds into a bigger future."],
+          ["The pain of staying","Avoided, so it leaks out sideways, into your team, your health, your culture, forever."]]},
+
+  {t:'part', k:'Part Two', h:'Building your pain threshold',
+   sub:'Five moves that turn pain from a wall into a curriculum'},
+
+  {t:'pillar', n:'1', k:'The framework',
+   h:'Name the pain',
+   lead:"You cannot lead through a pain you will not name. Most leaders mislabel it: the real source is rarely the budget. It is people, betrayal, fatigue, or the fear of being found out. Diagnose it honestly before you try to fix anything."},
+
+  {t:'pillar', n:'2', k:'The framework',
+   h:'Reframe pain as the classroom',
+   lead:"Pain is not the interruption to your development. Pain is the curriculum. The question stops being how do I make this stop, and becomes what is this here to teach me, and how fast can I learn it."},
+
+  {t:'pillar', n:'3', k:'The framework',
+   h:'Expand your threshold on purpose',
+   lead:"Capacity is trainable. Leaders raise their pain threshold the way athletes raise a physical one, through deliberate, survivable reps, reflection, and recovery, so the thing that would have broken you last year is now simply Tuesday."},
+
+  {t:'pillar', n:'4', k:'The framework',
+   h:'Check who is holding your ladder',
+   lead:"You are the one climbing, but how high and how safely you climb is decided by the people holding the ladder below you. Most leadership falls are not climber failures. They are ladder-holder failures. Choose and position them with care."},
+
+  {t:'pillar', n:'5', k:'The framework',
+   h:'Your threshold sets the culture',
+   lead:"A team cannot be healthier than the leader's capacity for pain. Where leaders avoid hard conversations, culture drifts from Inspiring toward Stagnant, Discouraging, and finally Toxic. Raise your threshold and the whole room exhales."},
+
+  {t:'part', k:'Part Three', h:'Leading from a higher threshold',
+   sub:'What changes when pain becomes your teacher'},
+
+  {t:'content', k:'The shift',
+   h:'The same storm, a steadier leader',
+   lead:"Nothing in the circumstances has to change for everything to change. The leader who has named the pain, reframed it, and built the capacity to hold it stops reacting and starts deciding. That steadiness is what people were really following all along."},
+
+  {t:'why', k:'Why learn this from Sam Chand',
+   h:'A life spent studying how leaders grow',
+   bullets:["Leadership architect, consultant, and speaker to leaders across ministry and business.",
+            "Author of more than twenty leadership books, including Leadership Pain, Culture Catalyst, and Who's Holding Your Ladder?",
+            "Founder of the Sam Chand Leadership Institute and Dream Releaser Coaching."]},
+
+  {t:'recap', k:'The five moves', h:'Your pain threshold, on purpose',
+   bullets:["Name the pain.","Reframe it as the classroom.","Expand your threshold with reps.",
+            "Check who is holding your ladder.","Let a higher threshold reset your culture."]},
+
+  {t:'cta', k:'Where to go from here',
+   h:'Raise your threshold with a guide',
+   lead:"If this is the work you want to go deeper on, the next step is to keep learning with Sam. Explore the Sam Chand Leadership Institute and Dream Releaser Coaching to take the journey further.",
+   disc:"This masterclass is for educational purposes only. It shares leadership principles, not guarantees. Individual results vary and depend on factors outside any program's control. Nothing here promises a specific income, title, or outcome."}
+];
+
+const deck = document.getElementById('deck');
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function liList(arr,cls){return '<ul class="'+(cls||'')+'">'+arr.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>'}
+S.forEach((s,i)=>{
+  let inner='';
+  const k = s.k ? '<div class="kicker'+(s.gold?' gold':'')+'">'+esc(s.k)+'</div>' : '';
+  if(s.t==='title'){
+    inner=k+'<h1>'+esc(s.h)+'</h1><div class="sub">'+esc(s.sub)+'</div><div class="threshold"></div><p class="lead">'+esc(s.lead)+'</p>';
+  }else if(s.t==='part'){
+    inner=k+'<h1>'+esc(s.h)+'</h1><div class="sub">'+esc(s.sub)+'</div>';
+  }else if(s.t==='hook'){
+    inner=k+'<div class="big">'+esc(s.big)+'</div><div class="threshold"></div><p class="lead">'+esc(s.lead)+'</p>';
+  }else if(s.t==='pillar'){
+    inner=k+'<div class="pillarnum">'+esc(s.n)+'</div><h2>'+esc(s.h)+'</h2><p class="lead">'+esc(s.lead)+'</p>';
+  }else if(s.t==='two'){
+    inner=k+'<h2>'+esc(s.h)+'</h2><div class="grid2">'+s.cards.map(c=>'<div class="card"><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div>').join('')+'</div>';
+  }else if(s.t==='chain'){
+    inner=k+'<h2>'+esc(s.h)+'</h2>'+liList(s.bullets,'chain');
+  }else if(s.bullets){
+    inner=k+'<h2>'+esc(s.h)+'</h2>'+liList(s.bullets);
+  }else if(s.t==='cta'){
+    inner=k+'<h2>'+esc(s.h)+'</h2><p class="lead">'+esc(s.lead)+'</p><div class="threshold"></div><p class="disclaimer">'+esc(s.disc)+'</p>';
+  }else{
+    inner=k+'<h2>'+esc(s.h)+'</h2><p class="lead">'+esc(s.lead)+'</p>';
+  }
+  const foot='<div class="foot"><span class="brand">Sam Chand &middot; Leadership Pain</span><span>'+(i+1)+' / '+S.length+'</span></div>';
+  const div=document.createElement('section');
+  div.className='slide';div.id='s'+i;
+  div.innerHTML=inner+foot;
+  deck.appendChild(div);
+});
+document.getElementById('tot').textContent=S.length;
+let cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));document.getElementById('s'+cur).scrollIntoView({behavior:'smooth'});document.getElementById('pos').textContent=cur+1;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+let ticking;window.addEventListener('scroll',()=>{if(ticking)return;ticking=setTimeout(()=>{ticking=null;let best=0,bd=1e9;S.forEach((_,i)=>{const r=document.getElementById('s'+i).getBoundingClientRect();const d=Math.abs(r.top-80);if(d<bd){bd=d;best=i}});document.getElementById('pos').textContent=best+1;},120)});
+</script>
+</body>
+</html>
