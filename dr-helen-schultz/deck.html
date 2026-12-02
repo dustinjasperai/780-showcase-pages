@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Write a Pass — Dr Helen Schultz | Write2Pass</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf9f4;      /* light ground, from her site */
+    --panel:#f1f0e8;   /* panel */
+    --ink:#161e2a;     /* deep navy, her h2 colour */
+    --muted:#595959;   /* her body grey */
+    --accent:#6e7645;  /* olive, her brand accent */
+    --accent2:#abac24; /* chartreuse, her secondary accent */
+    --rule:#161e2a;
+    --head:'Spectral',Georgia,serif;
+    --body:'Hind',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--ink);font-family:var(--body);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;min-height:100vh}
+  .deck{width:min(96vw,1040px)}
+  .slide{background:var(--bg);border-radius:10px;padding:76px 72px;min-height:620px;
+    display:none;flex-direction:column;position:relative;overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .slide.on{display:flex}
+  .slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--accent)}
+  .kick{font-size:15px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+  h1{font-family:var(--head);font-weight:700;font-size:62px;line-height:1.06;letter-spacing:-.01em;color:var(--ink)}
+  h2{font-family:var(--head);font-weight:600;font-size:44px;line-height:1.12;color:var(--ink);margin-bottom:22px}
+  .sub{font-size:26px;line-height:1.5;color:var(--muted);margin-top:26px;max-width:46ch}
+  p.body{font-size:24px;line-height:1.55;color:var(--muted);margin-top:16px;max-width:52ch}
+  .big{font-family:var(--head);font-weight:600;font-size:52px;line-height:1.14;color:var(--ink);max-width:22ch}
+  .big .a{color:var(--accent);font-style:italic}
+  ul{margin-top:24px;list-style:none}
+  li{font-size:25px;line-height:1.4;color:var(--ink);padding-left:40px;position:relative;margin-bottom:22px;max-width:46ch}
+  li::before{content:'';position:absolute;left:0;top:11px;width:18px;height:18px;border:3px solid var(--accent);border-radius:5px}
+  .num{font-family:var(--head);font-size:30px;color:var(--accent2);font-weight:700;margin-right:10px}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:30px;
+    border-top:1.5px solid rgba(22,30,42,.14);font-size:15px;color:var(--muted);letter-spacing:.04em}
+  .foot .b{font-weight:700;color:var(--ink)}
+  .credit{font-size:22px;color:var(--muted);margin-top:18px}
+  .card{background:var(--panel);border-radius:12px;padding:32px 34px;margin-top:24px}
+  .card h3{font-family:var(--head);font-size:26px;color:var(--ink);margin-bottom:8px}
+  .card p{font-size:21px;color:var(--muted);line-height:1.45}
+  .disc{font-size:16px;color:var(--muted);line-height:1.5;margin-top:26px;max-width:60ch}
+  .cta-line{font-size:30px;color:var(--accent);font-weight:600;margin-top:22px;font-family:var(--head)}
+  .nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;z-index:10}
+  .nav button{background:var(--accent);color:#fff;border:0;border-radius:100px;padding:10px 20px;font-family:var(--body);font-size:15px;font-weight:600;cursor:pointer}
+  .nav .count{color:#cdd2c2;font-size:14px;letter-spacing:.1em}
+  .flow{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+  .step{background:var(--panel);border-left:4px solid var(--accent);border-radius:8px;padding:20px 22px}
+  .step .s{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .step .t{font-size:22px;color:var(--ink);font-weight:600;margin-top:6px}
+  .step .d{font-size:18px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<div class="nav"><button onclick="go(-1)">Prev</button><span class="count" id="count"></span><button onclick="go(1)">Next</button></div>
+<script>
+const S=[
+ {t:'title',kick:'A live masterclass',h:'How to Write a Pass',sub:'The MEQ essay technique most psychiatry trainees are never taught.',credit:'With Dr Helen Schultz, FRANZCP, consultant psychiatrist and exam coach.'},
+ {t:'who',kick:'Who this is for',h:'You know your psychiatry. The exam is a different test.',b:'For RANZCP trainees and IMGs sitting the MEQ or CEQ written exams. The trap: assuming another round of content revision is what stands between you and a pass.'},
+ {t:'hook',kick:'The reframe',big:'You do not have a knowledge problem. You have a <span class="a">page</span> problem.',b:'The examiner cannot mark what is in your head. Only what you managed to write down, in the time you had.'},
+ {t:'part',n:'Part One',h:'Where the marks actually go'},
+ {t:'problem',kick:'The core problem',h:'Marks leak on the page, not in the knowledge',li:['You run out of time and leave strong answers half finished.','You write everything you know instead of what the stem asked.','Your structure makes the examiner hunt for the point.']},
+ {t:'text',kick:'The examiner view',h:'They mark the page, in minutes',b:'An examiner has a marking schedule and very little time per answer. A clear structure that maps to that schedule is worth more marks than an extra fact buried in a wall of text.'},
+ {t:'text',kick:'Why more content is not the fix',h:'You are already carrying the content',b:'The lane is full of courses that drill more themes and model answers. By exam day you have the knowledge. What changes the result is the technique to present it under exam conditions.'},
+ {t:'part',n:'Part Two',h:'The Write2Pass method'},
+ {t:'move',num:'01',h:'Read the stem for what they are actually asking',b:'Most lost marks start here. The question in front of you is rarely the one you revised for. Decode the stem before a single word goes down.'},
+ {t:'move',num:'02',h:'Plan the structure before you write',b:'A consultant-level answer has a shape. Decide that shape first, so the content lands in the order an examiner is marking for.'},
+ {t:'move',num:'03',h:'Bank your time, section by section',b:'The MEQ is won and lost on timing. We set a time budget per section so you finish every answer, every time, under pressure.'},
+ {t:'move',num:'04',h:'Showcase what you already know',b:'You have the clinical knowledge. The technique is getting it onto the page clearly enough that the examiner can give you the mark.'},
+ {t:'text',kick:'Technique',h:'Timing is a skill, so we train it',b:'We practise under real exam clocks until pacing stops being the thing that beats you. You walk in knowing exactly how long each section gets.'},
+ {t:'text',kick:'Technique',h:'Your own voice, within the rules',b:'The goal is not a template every candidate copies. It is a repeatable structure you make your own, so your writing reads like a future consultant, not a panicking registrar.'},
+ {t:'part',n:'Part Three',h:'Inside a scored MEQ answer'},
+ {t:'flow',kick:'In the room',h:'Same knowledge, re-ordered to score',steps:[{s:'Before',tt:'Everything, in one block',d:'Facts in the order they came to mind. The point is in there, somewhere.'},{s:'After',tt:'Shaped to the schedule',d:'Same knowledge, ordered so the examiner ticks the marks on the first read.'}]},
+ {t:'text',kick:'Why learn this from me',h:'I built this because no one taught me either',b:'Consultant psychiatrist since 2009 and a professional writer. I started coaching trainees in 2008 through my Present2Pass program, and have since guided over 300 trainees and IMGs across Australia and New Zealand to fellowship.'},
+ {t:'flow',kick:'The pathway',h:'Meet yourself where you are',steps:[{s:'Start out',tt:'MEQ Lecture Series',d:''},{s:'First attempt',tt:'Practice Writing Course',d:''},{s:'Resit',tt:'RESET+RESIT resource',d:''},{s:'Intensive',tt:'1:1 coaching with Dr Helen',d:''}]},
+ {t:'cta',kick:'Your next step',h:'Learn the technique, then go sit it ready',cta:'Join the Write2Pass Practice Writing Course, or book a 1:1 with Dr Helen Schultz.',disc:'Educational only. No specific result is guaranteed. Results vary by individual. This masterclass improves how you present the knowledge you already have for the RANZCP examinations.'}
+];
+function esc(x){return x||''}
+function slideHTML(s){
+ const foot='<div class="foot"><span class="b">Write2Pass · Dr Helen Schultz, FRANZCP</span><span>RANZCP MEQ &amp; CEQ exam preparation</span></div>';
+ const kick=s.kick?'<div class="kick">'+s.kick+'</div>':'';
+ switch(s.t){
+  case 'title': return '<div class="kick">'+s.kick+'</div><h1>'+s.h+'</h1><div class="sub">'+s.sub+'</div><div class="credit">'+s.credit+'</div>'+foot;
+  case 'who': return kick+'<h2>'+s.h+'</h2><p class="body">'+s.b+'</p>'+foot;
+  case 'hook': return kick+'<div class="big">'+s.big+'</div><p class="body">'+s.b+'</p>'+foot;
+  case 'part': return '<div class="kick">'+s.n+'</div><h1>'+s.h+'</h1>'+foot;
+  case 'problem': return kick+'<h2>'+s.h+'</h2><ul>'+s.li.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+foot;
+  case 'text': return kick+'<h2>'+s.h+'</h2><p class="body">'+s.b+'</p>'+foot;
+  case 'move': return '<div class="kick">The method</div><h2><span class="num">'+s.num+'</span>'+s.h+'</h2><p class="body">'+s.b+'</p>'+foot;
+  case 'flow': return kick+'<h2>'+s.h+'</h2><div class="flow">'+s.steps.map(x=>'<div class="step"><div class="s">'+x.s+'</div><div class="t">'+x.tt+'</div>'+(x.d?'<div class="d">'+x.d+'</div>':'')+'</div>').join('')+'</div>'+foot;
+  case 'cta': return kick+'<h1>'+s.h+'</h1><div class="cta-line">'+s.cta+'</div><div class="disc">'+s.disc+'</div>'+foot;
+ }
+ return '';
+}
+let i=0;const deck=document.getElementById('deck');
+function render(){deck.innerHTML=S.map((s,x)=>'<div class="slide'+(x===i?' on':'')+'">'+slideHTML(s)+'</div>').join('');document.getElementById('count').textContent=(i+1)+' / '+S.length;}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+render();
+</script>
+</body>
+</html>
+</content>
