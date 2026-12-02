@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadership Antifragile — a live masterclass with Dominique Ara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1ea;        /* warm cream ground, derived from her #f4ece7/#fbf1ee */
+    --panel:#fffdf8;     /* warm near-white panel */
+    --rule:#e4ddd2;      /* warm hairline */
+    --ink:#2d2d2d;       /* her near-black */
+    --muted:#5d5f62;
+    --accent:#008080;    /* her dominant brand teal */
+    --accent2:#fba40a;   /* her amber pop */
+    --slate:#324a6d;     /* her secondary slate-blue */
+    --head:'Poppins',system-ui,sans-serif;
+    --body:'Raleway',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .stage{width:100%;max-width:960px;aspect-ratio:16/10;max-height:100vh;
+    position:relative;margin:auto}
+  .slide{position:absolute;inset:0;background:var(--panel);
+    border:1px solid var(--rule);border-radius:14px;
+    padding:6.4% 7.2%;display:none;flex-direction:column;justify-content:center;
+    box-shadow:0 18px 50px rgba(45,45,45,.08)}
+  .slide.on{display:flex}
+  .kicker{font-family:var(--head);font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;font-size:.72rem;color:var(--accent)}
+  h1{font-family:var(--head);font-weight:700;font-size:2.8rem;line-height:1.06;
+    margin:.5rem 0;letter-spacing:-.01em}
+  h2{font-family:var(--head);font-weight:600;font-size:2.0rem;line-height:1.1;
+    margin:.35rem 0;letter-spacing:-.01em}
+  .sub{font-size:1.12rem;color:var(--muted);max-width:40ch;margin-top:.45rem;line-height:1.5}
+  .lead{font-size:1.5rem;line-height:1.35;font-weight:500;max-width:30ch}
+  .big{font-family:var(--head);font-weight:700;font-size:3.4rem;line-height:1;color:var(--slate)}
+  .a{color:var(--accent)}
+  .am{color:var(--accent2)}
+  ul{list-style:none;margin-top:1.1rem;display:grid;gap:.72rem;max-width:44ch}
+  li{position:relative;padding-left:1.5rem;font-size:1.08rem;line-height:1.45}
+  li:before{content:"";position:absolute;left:0;top:.5em;width:.55rem;height:.55rem;
+    border-radius:50%;background:var(--accent)}
+  li.am:before{background:var(--accent2)}
+  .num{font-family:var(--head);font-weight:700;color:var(--accent2);font-size:1.1rem;
+    margin-right:.5rem}
+  .foot{position:absolute;left:7.2%;bottom:5%;font-size:.76rem;color:var(--muted);
+    letter-spacing:.04em}
+  .disc{font-size:.78rem;color:var(--muted);margin-top:1rem;max-width:52ch;line-height:1.45}
+  .compass{position:absolute;right:6%;top:8%;width:68px;height:68px;opacity:.9}
+  .nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+    display:flex;gap:14px;align-items:center;font-family:var(--head);font-size:.8rem;
+    color:var(--muted);background:var(--panel);border:1px solid var(--rule);
+    padding:6px 14px;border-radius:999px}
+  .nav button{font:inherit;color:var(--ink);background:none;border:none;cursor:pointer;
+    padding:2px 6px;border-radius:6px}
+  .nav button:hover{color:var(--accent)}
+  .cta-card{background:var(--slate);color:#fffdf8;border-radius:14px}
+  .cta-card .kicker{color:var(--accent2)}
+  .cta-card h1,.cta-card h2{color:#fffdf8}
+  .cta-card .sub{color:#e6e9ef}
+  .pill{display:inline-block;font-family:var(--head);font-weight:600;background:var(--accent);
+    color:#fff;padding:.6rem 1.1rem;border-radius:999px;margin-top:1.1rem;font-size:1rem}
+  @media(max-width:620px){h1{font-size:2rem}h2{font-size:1.5rem}.lead{font-size:1.2rem}.big{font-size:2.4rem}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="nav"><button id="prev">&larr;</button><span id="count"></span><button id="next">&rarr;</button></div>
+<script>
+const COMPASS = '<svg class="compass" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" stroke="#008080" stroke-width="2"/><circle cx="50" cy="50" r="3" fill="#fba40a"/><path d="M50 10 L57 50 L50 90 L43 50 Z" fill="#008080"/><path d="M50 10 L57 50 L50 50 Z" fill="#fba40a"/></svg>';
+const S = [
+  {t:'title', kicker:'A live masterclass with Dominique Ara',
+   title:'Leadership <span class="a">Antifragile</span>',
+   sub:'How to turn pressure and uncertainty into real performance, instead of being worn down by them.', compass:true},
+
+  {t:'audience', kicker:'Who this is for',
+   lead:'Managers and leaders carrying a team through constant change, and women stepping fully into their leadership.',
+   sub:'You do not need more theory. You need a way to stay steady, decide well, and keep your people with you when the pressure is on.'},
+
+  {t:'trap', kicker:'The trap',
+   title:'You keep trying to <span class="am">remove</span> the pressure.',
+   sub:'More planning, more control, longer hours. The pressure never actually leaves, and the effort to hold it back is what exhausts you.'},
+
+  {t:'hook', kicker:'A harder truth',
+   lead:'The pressure is not going away.',
+   sub:'Markets shift, teams change, crises land on your desk. A leadership built to resist shocks will always, eventually, crack.'},
+
+  {t:'part', kicker:'Part one', title:'Why fragile leadership breaks'},
+
+  {t:'points', kicker:'The core problem',
+   title:'Fragile leaders absorb every shock themselves',
+   points:['Every fire becomes yours to put out, alone',
+           'Decisions get slower as the stakes get higher',
+           'The team waits instead of owning',
+           'You run on empty, and call it commitment']},
+
+  {t:'stat', kicker:'Why it matters', big:'17% / 45%',
+   sub:'Teams with engaged, trusted leadership see about 17% higher productivity and 45% better retention (Gallup, 2024). Leadership under pressure is where that is won or lost.'},
+
+  {t:'reframe', kicker:'The shift', title:'Antifragile, not just resilient',
+   lead:'Resilient survives the shock. <span class="a">Antifragile gets stronger from it.</span>',
+   sub:'Leadership antifragile is leadership that strengthens exactly where others give up. Pressure stops being the enemy and becomes the raw material of your performance.', compass:true},
+
+  {t:'part', kicker:'Part two', title:'The Five Energies that hold you steady'},
+
+  {t:'overview', kicker:'The method', title:'Les Cinq Energies du Leadership',
+   sub:'What sustains a leader under pressure is not willpower. It is five renewable energies you can name, feel, and refill.',
+   points:['Intention', 'Discernement', 'Croissance', 'Lien', 'Realisation de soi']},
+
+  {t:'energy', kicker:'Energy one', title:'<span class="num">1</span>Intention',
+   lead:'Reconnect to why you lead, in the exact moment of pressure.',
+   sub:'When the heat rises, you fall back to old reflexes. Intention is the energy of returning to your founding purpose before you react.'},
+
+  {t:'energy', kicker:'Energy two', title:'<span class="num">2</span>Discernement',
+   lead:'Hear what is valid in the other person, hold your own emotion.',
+   sub:'Not power over, power with. Discernment is noticing what is true in what you are hearing, without letting pressure distort it.'},
+
+  {t:'energy', kicker:'Energy three', title:'<span class="num">3</span>Croissance',
+   lead:'Admit a mistake out loud, without shrinking.',
+   sub:'Growth energy lets you say "I got that wrong" without self-doubt, so the whole team learns and evolves with you.'},
+
+  {t:'energy', kicker:'Energy four', title:'<span class="num">4</span>Lien',
+   lead:'Build real connection by facing conflict, not avoiding it.',
+   sub:'Over-agreeableness is not connection. Lien is the energy of staying in relationship through the hard conversation.'},
+
+  {t:'energy', kicker:'Energy five', title:'<span class="num">5</span>Realisation de soi',
+   lead:'A calm joy that comes from being aligned.',
+   sub:'The quiet signal that you are leading from who you actually are. It is what refills the other four energies.'},
+
+  {t:'tool', kicker:'The instruments', title:'Two tools you leave with',
+   points:['La Boussole du Leader: how to decide well when the stakes are high and the path is unclear',
+           'L\'Etoile Polaire: the north star that keeps you and your team aligned when everything around you shifts'],
+   sub:'These are the working instruments of antifragile leadership, not slides to admire.', compass:true},
+
+  {t:'part', kicker:'Part three', title:'Antifragile, in a real week'},
+
+  {t:'picture', kicker:'The difference',
+   title:'The crisis still lands. <span class="a">You land differently.</span>',
+   points:['You pause, reconnect to your intention, then respond',
+           'You decide with the Boussole instead of your adrenaline',
+           'Your team owns their part, because you modeled it',
+           'You end the week steadier than you started it']},
+
+  {t:'why', kicker:'Why learn this from me', title:'Dominique Ara',
+   sub:'Leadership coach, corporate trainer and speaker in French-speaking Switzerland since 2006. Thousands of managers trained, from new leads to senior executives. Creator of EllesCatalyste for women in leadership, and trusted by HR directors across Suisse romande.'},
+
+  {t:'recap', kicker:'In one line',
+   lead:'Stop bracing against the pressure. <span class="a">Start getting stronger from it.</span>',
+   sub:'That is leadership antifragile, and it is a practice you can start this week.'},
+
+  {t:'cta', kicker:'Your next step', title:'Lead antifragile',
+   sub:'If this is the leadership you want to build in yourself and your team, work with Dominique directly.',
+   pill:'Book your discovery call at dominique-ara.com',
+   disc:'This masterclass is educational. No specific result or outcome is guaranteed. Results vary by person, team, and effort.'}
+];
+
+const stage = document.getElementById('stage');
+function slideHTML(s){
+  let inner = '';
+  if(s.kicker) inner += '<div class="kicker">'+s.kicker+'</div>';
+  if(s.title) inner += (s.t==='part'||s.t==='energy' ? '<h2>'+s.title+'</h2>' : '<h1>'+s.title+'</h1>');
+  if(s.lead) inner += '<p class="lead">'+s.lead+'</p>';
+  if(s.big) inner += '<div class="big">'+s.big+'</div>';
+  if(s.points){ inner += '<ul>'; s.points.forEach((p,i)=>{ inner += '<li'+(i%2?' class="am"':'')+'>'+p+'</li>'; }); inner += '</ul>'; }
+  if(s.sub) inner += '<p class="sub">'+s.sub+'</p>';
+  if(s.pill) inner += '<div><span class="pill">'+s.pill+'</span></div>';
+  if(s.disc) inner += '<p class="disc">'+s.disc+'</p>';
+  if(s.compass) inner += COMPASS;
+  inner += '<div class="foot">Leadership Antifragile  &middot;  Dominique Ara</div>';
+  return '<div class="slide'+(s.t==='cta'?' cta-card':'')+'">'+inner+'</div>';
+}
+stage.innerHTML = S.map(slideHTML).join('');
+const slides = [...document.querySelectorAll('.slide')];
+let i = 0;
+function show(n){ i = Math.max(0, Math.min(slides.length-1, n));
+  slides.forEach((el,k)=>el.classList.toggle('on', k===i));
+  document.getElementById('count').textContent = (i+1)+' / '+slides.length; }
+document.getElementById('next').onclick = ()=>show(i+1);
+document.getElementById('prev').onclick = ()=>show(i-1);
+document.addEventListener('keydown', e=>{ if(e.key==='ArrowRight'||e.key===' ')show(i+1); if(e.key==='ArrowLeft')show(i-1); });
+show(0);
+</script>
+</body>
+</html>
