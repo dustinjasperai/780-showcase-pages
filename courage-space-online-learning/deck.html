@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courage to Build — a masterclass by Dagmar Meachem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#eef1fa; --ink:#17203a; --ink-soft:#44506b;
+    --ink-muted:#78819c; --accent:#204ce5; --panel:#ffffff; --rule:#dfe3f0;
+  }
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;overflow:hidden}
+  .deck{height:100vh;width:100vw;position:relative}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+    padding:7vh 9vw;opacity:0;transition:opacity .35s ease}
+  .slide.on{display:flex;opacity:1}
+  h1,h2,h3,.kick,.big{font-family:'Sora',system-ui,sans-serif}
+  .kick{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  h1{font-size:clamp(34px,5.4vw,66px);font-weight:700;line-height:1.08;letter-spacing:-.01em;max-width:17ch}
+  h1 .a{color:var(--accent)}
+  .promise{font-size:clamp(18px,2.1vw,25px);color:var(--ink-soft);margin-top:26px;max-width:40ch;line-height:1.5}
+  h2{font-size:clamp(26px,3.6vw,44px);font-weight:600;line-height:1.14;letter-spacing:-.005em;max-width:18ch}
+  .lead{font-size:clamp(17px,1.9vw,22px);color:var(--ink-soft);margin-top:22px;max-width:46ch;line-height:1.6}
+  .lead.big{font-size:clamp(22px,2.7vw,32px);color:var(--ink);font-weight:600;max-width:24ch}
+  ul{list-style:none;margin-top:28px;max-width:52ch}
+  li{font-size:clamp(16px,1.8vw,21px);color:var(--ink-soft);padding:14px 0 14px 34px;position:relative;border-top:1px solid var(--rule);line-height:1.5}
+  li:first-child{border-top:none}
+  li::before{content:'';position:absolute;left:0;top:22px;width:16px;height:2px;background:var(--accent)}
+  .partnum{font-size:clamp(60px,10vw,130px);font-weight:700;color:var(--accent);line-height:1;font-family:'Sora',sans-serif}
+  .partlabel{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px}
+  .pstep{display:grid;grid-template-columns:76px 1fr;gap:26px;align-items:start;max-width:58ch;margin-top:20px}
+  .pstep .ltr{font-family:'Sora',sans-serif;font-size:48px;font-weight:700;color:var(--accent);line-height:1}
+  .pstep .nm{font-family:'Sora',sans-serif;font-size:clamp(19px,2.2vw,26px);font-weight:600;color:var(--ink)}
+  .pstep .ds{font-size:clamp(15px,1.6vw,18px);color:var(--ink-soft);margin-top:6px;line-height:1.5}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px;margin-top:28px;max-width:60ch}
+  .cell{border-top:1px solid var(--rule);padding-top:14px}
+  .cell .n{font-family:'Sora',sans-serif;font-weight:600;color:var(--ink);font-size:clamp(16px,1.7vw,20px)}
+  .cell .d{color:var(--ink-soft);font-size:clamp(14px,1.5vw,16px);margin-top:4px;line-height:1.45}
+  .cred{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;max-width:60ch}
+  .chip{font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:100px;padding:9px 18px}
+  .disc{font-size:13px;color:var(--ink-muted);margin-top:30px;max-width:54ch;line-height:1.5;font-style:italic}
+  .cta-box{margin-top:30px;background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:12px;padding:26px 30px;max-width:40ch}
+  .cta-box .t{font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(18px,2vw,24px);color:var(--ink)}
+  .cta-box .s{color:var(--ink-soft);font-size:16px;margin-top:8px;line-height:1.5}
+  .nav{position:fixed;bottom:22px;right:30px;font-family:'Sora',sans-serif;font-size:13px;color:var(--ink-muted);z-index:10}
+  .brandfoot{position:fixed;bottom:22px;left:30px;font-family:'Sora',sans-serif;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.02em;z-index:10}
+  .prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);transition:width .35s ease;z-index:10}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="deck" id="deck"></div>
+<div class="brandfoot">Courage Space Coaching</div>
+<div class="nav"><span id="cur">1</span> / <span id="tot">1</span> &nbsp;·&nbsp; → to advance</div>
+<script>
+const S = [
+  {t:'title'},
+  {t:'who'},
+  {t:'reframe'},
+  {t:'part', n:'01', label:'The real problem', h:'The plan was never the thing holding you back'},
+  {t:'content', kick:'The trap', h:'You have done the planning. You are still at the edge.',
+    lead:'Most entrepreneurs who stall do not stall for lack of a strategy. They stall at the moment the strategy asks them to be seen, to charge real money, to leave the safe version of themselves behind.',
+    items:['The vision is clear but you keep "getting ready" to launch','You undercharge because the real price feels like a claim you are not allowed to make','Every setback reads as proof you were not cut out for this']},
+  {t:'content', kick:'Why willpower fails here', h:'Fear is not a mindset bug. It is the doorway.',
+    lead:'Trying to push through fear with more hustle keeps the fear in charge. The work is to move through it in a sequence you can actually follow, so change stops being something that happens to you.',
+    items:['Resistance is information about what matters, not a stop sign','"Let go" is a decision, not a feeling you wait for','Courage is built in small, repeatable moves, not one big leap']},
+  {t:'part', n:'02', label:'The method', h:'The FALL Through Change Model'},
+  {t:'fall'},
+  {t:'content', kick:'Face', h:'Name the change out loud, in specifics',
+    lead:'Vague fear is unmovable. The first move is to make the change concrete: what is actually ending, what is actually being asked of you, and what you are actually afraid will happen.',
+    items:['Separate the real risk from the imagined one','Write the fear in one plain sentence','Decide what "facing it" looks like this week']},
+  {t:'content', kick:'Accept + Let go', h:'Stop spending energy on the version that is over',
+    lead:'Acceptance is not resignation. It is reclaiming the energy you are burning on wishing things were different, and pointing it at the next step. Then you let go of the identity, story, or plan that no longer fits.',
+    items:['Accept what is and what is not yours to control','Let go of the old identity that keeps you small','Free the energy that denial was eating']},
+  {t:'content', kick:'Learn', h:'Turn the crossing into capability',
+    lead:'Every change you move through on purpose becomes a pattern you can run again. That is how a one-time leap becomes a durable way of building: you learn, and the next edge is less frightening than the last.',
+    items:['Capture what worked while it is fresh','Build the next move on proof, not hope','Reinvention becomes a skill, not a crisis']},
+  {t:'part', n:'03', label:'The build', h:'From inner shift to a business that fits'},
+  {t:'foundations'},
+  {t:'content', kick:'On the other side', h:'A business built on your terms, not the template',
+    lead:'When the inner work and the foundations move together, you stop copying someone else\'s playbook and start building the thing only you can build, at a price you can stand behind.',
+    items:['Clarity on the one-to-five year direction','An offer and a price you no longer flinch at','Momentum that survives the next setback']},
+  {t:'cred'},
+  {t:'cta', disc:'This masterclass is for education only; it is not financial, legal, or business advice. No result is guaranteed. Results vary with your own circumstances and the action you take.'}
+];
+
+const DECK = document.getElementById('deck');
+function esc(s){return s;}
+function render(s){
+  if(s.t==='title') return `<div><div class="kick">A live masterclass with Dagmar Meachem</div>
+    <h1>Courage to Build: the inner work of starting the business you <span class="a">actually</span> want</h1>
+    <div class="promise">A 60-minute session for entrepreneurs who are starting out, growing, or reinventing. You will leave with the FALL Through Change Model and your first courageous move mapped out.</div></div>`;
+  if(s.t==='who') return `<div><div class="kick">Who this is for</div>
+    <h2>You are not missing information. You are at the edge.</h2>
+    <ul><li>You are building something of your own and you know roughly where it is going</li>
+    <li>You keep arriving at the same edge: visibility, pricing, leaving the safe version of yourself behind</li>
+    <li>You want a way through fear you can actually repeat, not another productivity hack</li></ul></div>`;
+  if(s.t==='reframe') return `<div><div class="kick">The reframe</div>
+    <div class="lead big">The gap between you and the business you want is not a skills gap. It is a courage gap, and courage can be built in order.</div></div>`;
+  if(s.t==='part') return `<div><div class="partnum">${s.n}</div><div class="partlabel">${s.label}</div>
+    <h2 style="margin-top:22px">${s.h}</h2></div>`;
+  if(s.t==='content') return `<div><div class="kick">${s.kick}</div><h2>${s.h}</h2>
+    <div class="lead">${s.lead}</div>
+    <ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
+  if(s.t==='fall') return `<div><div class="kick">Her signature framework</div>
+    <h2 style="margin-bottom:10px">Four phases for growing through change, not just surviving it</h2>
+    <div class="pstep"><div class="ltr">F</div><div><div class="nm">Face the change head-on</div><div class="ds">Make it concrete. Name what is ending and what is being asked of you.</div></div></div>
+    <div class="pstep"><div class="ltr">A</div><div><div class="nm">Accept what is and what is not</div><div class="ds">Reclaim the energy spent wishing things were different.</div></div></div>
+    <div class="pstep"><div class="ltr">L</div><div><div class="nm">Let go of what is holding you back</div><div class="ds">Release the old identity, story, or plan that no longer fits.</div></div></div>
+    <div class="pstep"><div class="ltr">L</div><div><div class="nm">Learn and grow from the experience</div><div class="ds">Turn the crossing into a pattern you can run again on purpose.</div></div></div></div>`;
+  if(s.t==='foundations') return `<div><div class="kick">Where the courage lands</div>
+    <h2>The six foundations you build once the fear is out of the driver's seat</h2>
+    <div class="grid2">
+      <div class="cell"><div class="n">Craft your vision</div><div class="d">A one-to-five year direction you believe.</div></div>
+      <div class="cell"><div class="n">Define your ideal client</div><div class="d">Who you serve, and how.</div></div>
+      <div class="cell"><div class="n">Build your brand identity</div><div class="d">Stand out with clarity and authenticity.</div></div>
+      <div class="cell"><div class="n">Uncover your why</div><div class="d">Story, purpose, and mission.</div></div>
+      <div class="cell"><div class="n">Establish your differentiator</div><div class="d">What makes you, you.</div></div>
+      <div class="cell"><div class="n">Create a profitable strategy</div><div class="d">Actionable steps toward real growth.</div></div>
+    </div></div>`;
+  if(s.t==='cred') return `<div><div class="kick">Why Dagmar</div>
+    <h2>Ten years helping people move through fear into work that fits</h2>
+    <div class="lead">A Professional Certified Coach (ICF) with a non-linear, twenty-year path of her own reinventions, Dagmar has coached entrepreneurs, leaders, and teams through the exact crossings this session maps.</div>
+    <div class="cred"><span class="chip">ICF Professional Certified Coach (PCC)</span><span class="chip">EQ-i 2.0 / EQ 360 Certified</span><span class="chip">Erickson Certified Professional Coach</span><span class="chip">10+ years in practice</span></div></div>`;
+  if(s.t==='cta') return `<div><div class="kick">Your next step</div>
+    <h2>Ready to map your first courageous move?</h2>
+    <div class="cta-box"><div class="t">Book a free consultation with Dagmar</div>
+      <div class="s">We will look at where you are stuck and whether one-on-one coaching or the six-week Idea to Impact group is the right next step for you.</div></div>
+    <div class="disc">${s.disc}</div></div>`;
+  return '<div></div>';
+}
+let i=0;
+const slides=S.map(s=>{const d=document.createElement('div');d.className='slide';d.innerHTML=render(s);return d;});
+slides.forEach(d=>DECK.appendChild(d));
+document.getElementById('tot').textContent=S.length;
+function show(n){i=Math.max(0,Math.min(S.length-1,n));slides.forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('cur').textContent=i+1;
+  document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';}
+show(0);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+DECK.addEventListener('click',()=>show(i+1));
+</script>
+</body>
+</html>
