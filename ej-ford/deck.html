@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Thriving Coach System Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f5;        /* her warm cream ground */
+    --panel:#33524c;     /* her deep teal */
+    --ink:#2b2b2b;
+    --muted:#595959;     /* her warm gray */
+    --accent:#b9594c;    /* her dominant terracotta */
+    --rule:#e4ded5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Karla',system-ui,sans-serif;line-height:1.5}
+  .deck{max-width:960px;margin:0 auto;padding:40px 20px}
+  .slide{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:56px 60px;margin:0 0 26px;min-height:420px;display:flex;flex-direction:column;justify-content:center;position:relative}
+  .slide.dark{background:var(--panel);color:#f3efe9;border-color:var(--panel)}
+  .slide.dark .kicker,.slide.dark .num{color:#e8b7ad}
+  .kicker{font-family:'Karla';font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--accent);margin-bottom:18px}
+  h1{font-family:'Libre Caslon Display';font-size:46px;line-height:1.1;margin-bottom:18px}
+  h2{font-family:'Libre Caslon Display';font-size:36px;line-height:1.14;margin-bottom:16px}
+  p{font-size:18px;color:var(--muted);max-width:60ch;margin-bottom:12px}
+  .slide.dark p{color:#d8dedb}
+  .lead{font-size:21px;color:var(--ink)}
+  .slide.dark .lead{color:#f3efe9}
+  ul{list-style:none;margin-top:10px}
+  li{font-size:18px;color:var(--ink);padding:10px 0 10px 28px;position:relative;border-bottom:1px solid var(--rule);max-width:64ch}
+  .slide.dark li{color:#eef1ef;border-color:#486259}
+  li:before{content:"";position:absolute;left:0;top:19px;width:12px;height:2px;background:var(--accent)}
+  .num{font-family:'Libre Caslon Display';font-size:22px;color:var(--accent);margin-bottom:8px;display:block}
+  .pillar{font-family:'Libre Caslon Display';font-size:28px;margin-bottom:6px}
+  .disc{font-size:13px;color:var(--muted);margin-top:22px;max-width:66ch;border-top:1px solid var(--rule);padding-top:14px}
+  .cta-line{font-family:'Libre Caslon Display';font-size:24px;color:var(--accent);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const S=[
+ {t:'title'},
+ {t:'agenda'},
+ {t:'audience'},
+ {t:'reframe'},
+ {t:'part',k:'Part One',h:'Why talent was never the problem',p:'You got certified. You can coach. So why is the calendar still quiet? The gap is not skill, and it is not mindset. It is the lack of a repeatable system that turns a stranger into a paying client.'},
+ {t:'bullets',k:'Part One',h:'The three things no certification taught you',items:['How to package what you do into one clear, buyable offer','How to price it with confidence instead of guessing and discounting','How to bring in people who have never heard of you, on purpose, every week']},
+ {t:'bullets',k:'Part One',h:'The hustle loop most new coaches get stuck in',items:['Post more, hope more, hear less back','Drop the price when someone hesitates','Blame motivation, buy another course, start over Monday']},
+ {t:'quote',k:'Part One',big:'You do not need more motivation. You need direction.',p:'Motivation is a feeling. Direction is a system. A thriving coaching business runs on the second one.'},
+ {t:'part',k:'Part Two',h:'Clarity, Community, Compass',p:'This is the operating model behind a coaching business that works for you. Three pillars, in order. Most new coaches skip straight to tactics and wonder why nothing sticks.'},
+ {t:'pillar',num:'Pillar 1',name:'Clarity',p:'Get specific on the one problem you solve, the outcome you deliver, and who it is for. A profitable niche sits where a clear problem, a desired result, and the ability to pay all meet.',items:['People do not pay for coaching. They pay for results.','When you speak to everyone, no one feels spoken to.','Your niche gets clearer through action, not one perfect decision.']},
+ {t:'pillar',num:'Pillar 2',name:'Community',p:'Build the audience and relationships that produce clients. Clients do not come from posting more. They come from conversations that move naturally toward "how can you help me?"',items:['Start from the questions people already ask you','Lead with the transformation, said in one sentence','Let content open conversations, not just collect likes']},
+ {t:'pillar',num:'Pillar 3',name:'Compass',p:'Run on a strategy you can repeat instead of chasing the next tactic. A compass means you always know the next right move, and so does your business, whether you are at the desk that day or not.',items:['One offer, one path, one clear next step for the buyer','Simple systems and automation so delivery is not all on you','Direction you can follow on the quiet weeks, not just the busy ones']},
+ {t:'part',k:'The path',h:'From certified to your first (and next) paying client',p:'Clarity, Community and Compass come to life in a simple, three-step path. No website required to start.'},
+ {t:'steps'},
+ {t:'bullets',k:'Part Three',h:'Three mistakes that keep the calendar quiet',items:['Speaking to everyone, so no one feels spoken to','Pricing from fear, then discounting the moment you hear a pause','Waiting for a perfect website or brand before starting conversations']},
+ {t:'bullets',k:'Part Three',h:'When the system is doing its job',items:['A packaged offer you can say out loud in one sentence','Pricing you hold without flinching or discounting','A weekly rhythm that keeps new conversations coming in','A calendar that fills on purpose, not by luck or burnout']},
+ {t:'reframe2'},
+ {t:'credibility'},
+ {t:'recap'},
+ {t:'cta',disc:'This masterclass is for educational purposes only. No specific income or result is guaranteed. Results vary and depend on your own effort, market, and circumstances.'}
+];
+
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function liList(items){return '<ul>'+items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>'}
+const deck=document.getElementById('deck');
+S.forEach(s=>{
+  let el=document.createElement('section');
+  el.className='slide';
+  let h='';
+  if(s.t==='title'){
+    el.className='slide dark';
+    h='<div class="kicker">A Live Masterclass with EJ Ford</div>'+
+      '<h1>The Thriving Coach System</h1>'+
+      '<p class="lead">How newly certified coaches turn a certification into consistent, paying clients, without hustle or guesswork.</p>'+
+      '<div class="cta-line">Clarity. Community. Compass.</div>';
+  } else if(s.t==='agenda'){
+    h='<div class="kicker">What we will cover</div>'+
+      '<h2>One hour, three pillars, a clear next step</h2>'+
+      liList(['Why a quiet calendar is a structure problem, not a talent problem','The Clarity, Community, Compass model behind a business that works for you','The three-step path from certified to your first and next paying client']);
+  } else if(s.t==='audience'){
+    h='<div class="kicker">Who this is for</div>'+
+      '<h2>You did the hard part. You got certified.</h2>'+
+      '<p>This is for the newly certified coach who knows they can help people, but keeps hearing crickets. You have offered free sessions. You have posted. You still cannot point to a steady, predictable way clients come in.</p>'+
+      liList(['You are great in the session, unsure everywhere else','You have discounted or stayed quiet on price','You are tired of "someday" plans and generic checklists']);
+  } else if(s.t==='reframe'){
+    el.className='slide dark';
+    h='<div class="kicker">The reframe</div>'+
+      '<h2>The busiest coaches are rarely the best coaches.</h2>'+
+      '<p>They are the ones with a system. Talent fills a session. Structure fills a calendar. Until the structure exists, the talent stays a secret.</p>';
+  } else if(s.t==='part'){
+    h='<div class="kicker">'+esc(s.k)+'</div><h2>'+esc(s.h)+'</h2><p class="lead">'+esc(s.p)+'</p>';
+  } else if(s.t==='bullets'){
+    h='<div class="kicker">'+esc(s.k)+'</div><h2>'+esc(s.h)+'</h2>'+liList(s.items);
+  } else if(s.t==='quote'){
+    el.className='slide dark';
+    h='<div class="kicker">'+esc(s.k)+'</div><h1>'+esc(s.big)+'</h1><p class="lead">'+esc(s.p)+'</p>';
+  } else if(s.t==='pillar'){
+    h='<div class="kicker">The model</div><span class="num">'+esc(s.num)+'</span>'+
+      '<div class="pillar">'+esc(s.name)+'</div><p>'+esc(s.p)+'</p>'+liList(s.items);
+  } else if(s.t==='steps'){
+    h='<div class="kicker">The three-step path</div>'+
+      '<h2>Define, price, book.</h2>'+
+      '<ul>'+
+      '<li><strong>Step one. Define your coaching offer.</strong> Package your expertise into one clear thing a buyer can understand and say yes to.</li>'+
+      '<li><strong>Step two. Set simple, confident pricing.</strong> Research your audience, align the offer, and name a price you can hold.</li>'+
+      '<li><strong>Step three. Book your first paying client.</strong> Start the right conversations and ask, no website required.</li>'+
+      '</ul>';
+  } else if(s.t==='reframe2'){
+    el.className='slide dark';
+    h='<div class="kicker">The shift</div>'+
+      '<h2>From hoping clients show up to building the path they walk in on.</h2>'+
+      '<p>When clarity, community and compass are in place, the week has a shape. You know who you serve, where the conversations come from, and what the next right move is. That is the difference between a hobby and a business.</p>';
+  } else if(s.t==='credibility'){
+    el.className='slide dark';
+    h='<div class="kicker">Why me</div>'+
+      '<h2>Twelve years before I ever called myself a coach.</h2>'+
+      '<p>I spent over a decade in digital marketing and entrepreneurship before building The Thriving Coach Co. I watched skilled coaches stall, not for lack of talent, but for lack of structure and strategy. So I built the structure, and now I teach it: clarity, community, compass.</p>'+
+      '<p class="lead">A coaching business that works for you, not one that runs you.</p>';
+  } else if(s.t==='recap'){
+    h='<div class="kicker">The whole model, in a breath</div>'+
+      '<h2>Clarity. Community. Compass.</h2>'+
+      liList(['Clarity: one problem, one outcome, one audience','Community: conversations that turn into clients','Compass: a repeatable path you can follow every week']);
+  } else if(s.t==='cta'){
+    h='<div class="kicker">Your next step</div>'+
+      '<h2>Ready to build the system behind your coaching?</h2>'+
+      '<p>If this is the direction you have been missing, the next step is simple. Join the waiting list for The Signature Program, where we build your clarity, your community, and your compass together, so your calendar fills on purpose.</p>'+
+      '<div class="cta-line">Join the waiting list at thethrivingcoachco.com</div>'+
+      '<div class="disc">'+esc(s.disc)+'</div>';
+  }
+  el.innerHTML=h;
+  deck.appendChild(el);
+});
+</script>
+</body>
+</html>
