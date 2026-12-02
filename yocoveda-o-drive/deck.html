@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaching Yoga That Adapts to the Person | yocoveda® Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#f4f1ef;
+    --panel:#e7ded2;
+    --rule:#ddd3c6;
+    --ink:#061414;
+    --ink-soft:#3c4746;
+    --ink-muted:#7b7268;
+    --accent:#2b8f96;      /* deepened from brand teal #37bac2 */
+    --accent-soft:#37bac2; /* brand teal, keylines/fills */
+  }
+  html,body{height:100%;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',-apple-system,sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  #stage{ width:min(100vw,1100px); aspect-ratio:16/9; position:relative; }
+  .slide{
+    position:absolute; inset:0; display:none;
+    flex-direction:column; justify-content:center;
+    padding:72px 84px;
+    background:var(--bg);
+    overflow:hidden;
+  }
+  .slide.on{ display:flex; }
+  .river{ position:absolute; left:0; right:0; bottom:48px; height:40px; pointer-events:none; opacity:.7; }
+  .kick{ font-size:14px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:22px; }
+  h1{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:54px; line-height:1.08; letter-spacing:-.01em; color:var(--ink); max-width:92%; }
+  h2{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:40px; line-height:1.14; color:var(--ink); max-width:90%; margin-bottom:22px; }
+  .lead{ font-size:24px; line-height:1.5; color:var(--ink-soft); max-width:80%; margin-top:26px; }
+  .body{ font-size:22px; line-height:1.55; color:var(--ink-soft); max-width:82%; }
+  .body p{ margin-bottom:16px; }
+  .big{ font-family:'Space Grotesk',sans-serif; font-size:46px; line-height:1.18; color:var(--ink); max-width:88%; }
+  .big .a{ color:var(--accent); }
+  .part{ font-family:'Space Grotesk',sans-serif; font-size:20px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .part .n{ display:block; font-size:120px; line-height:1; color:var(--panel); -webkit-text-stroke:2px var(--accent); margin-top:8px; }
+  ul.pill{ list-style:none; margin-top:14px; }
+  ul.pill li{ font-size:22px; color:var(--ink-soft); padding:12px 0 12px 34px; border-bottom:1px solid var(--rule); position:relative; }
+  ul.pill li:before{ content:''; position:absolute; left:4px; top:20px; width:12px; height:12px; border-radius:50%; background:var(--accent-soft); }
+  ul.pill li b{ color:var(--ink); font-weight:600; }
+  .who{ font-size:26px; line-height:1.5; color:var(--ink-soft); max-width:82%; }
+  .who b{ color:var(--ink); }
+  .credit{ display:flex; gap:16px; align-items:baseline; margin-top:8px; }
+  .present{ font-size:19px; color:var(--ink-muted); margin-top:30px; }
+  .present b{ color:var(--ink); font-weight:600; }
+  .disc{ font-size:14px; line-height:1.5; color:var(--ink-muted); max-width:82%; margin-top:30px; border-top:1px solid var(--rule); padding-top:18px; }
+  .cta-next{ font-size:24px; color:var(--ink-soft); margin-top:22px; }
+  .cta-next b{ color:var(--accent); font-weight:600; }
+  .nav{ position:fixed; bottom:18px; right:24px; font-family:'Inter',sans-serif; font-size:13px; color:var(--ink-muted); display:flex; gap:14px; align-items:center; }
+  .nav button{ font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--rule); border-radius:100px; padding:6px 14px; cursor:pointer; }
+  .count{ letter-spacing:.08em; }
+  @media (max-width:720px){ h1{font-size:34px;} h2{font-size:26px;} .big{font-size:28px;} .lead,.body,.who{font-size:18px; max-width:100%;} .slide{padding:40px 34px;} }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="nav"><button onclick="go(-1)">Prev</button><span class="count" id="count"></span><button onclick="go(1)">Next</button></div>
+
+<svg width="0" height="0"><defs></defs></svg>
+
+<script>
+const RIVER = '<svg class="river" viewBox="0 0 1100 40" preserveAspectRatio="none"><path d="M0 24 C 180 4, 320 36, 520 20 S 900 2, 1100 22" fill="none" stroke="#37bac2" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/></svg>';
+
+const S = [
+  {t:'title',
+    h:'Teaching Yoga That Adapts to the Person',
+    lead:'How the Krishnamacharya and Desikachar lineage trains you to teach real bodies, not one fixed sequence.',
+    present:'A live masterclass with <b>Dr. phil. Friederike Fahr</b>, founder of the yocoveda® Academy for Yoga, Coaching and Ayurveda.' },
+
+  {t:'pillars',
+    kick:'What this hour gives you',
+    h2:'By the end, you will see yoga differently',
+    items:[
+      'Why the same class can help one body and quietly harm another.',
+      'The single principle that lets you adapt any practice to any person.',
+      'What real, therapeutic teacher training actually asks of you.'
+    ] },
+
+  {t:'who',
+    kick:'Who this is for',
+    h2:'You love yoga. You want to teach it so it actually helps.',
+    who:'This hour is for you if you practice yoga and feel the pull to teach it, or you already teach and want to go deeper than cueing poses from the front of a room. You want to understand <b>why</b> a practice works, for <b>this</b> body, today.' },
+
+  {t:'who',
+    kick:'The trap',
+    h2:'You finished the course. You still freeze.',
+    who:'You memorized the sequences and passed the training. Then a real person arrives with a sore lower back, a racing mind, a pregnancy, an injury, and the sequence you learned does not fit them. Most trainings never taught you what to change, or why.' },
+
+  {t:'hook',
+    big:'The problem is not you. It is that most yoga is taught as <span class="a">one sequence for every body.</span>' },
+
+  {t:'part', n:'01', part:'Part One', h2:'The standardized class', lead:'How a deeply individual practice got flattened into a group-fitness format.' },
+
+  {t:'body',
+    h2:'Yoga was personal first',
+    bodyHtml:'<p>In the tradition this lineage comes from, yoga was taught one to one. The teacher watched the student, then shaped the breath, the postures and the pace around that person and their stage of life.</p><p>Group classes made yoga reachable for millions, which is a gift. But something was lost: the practice stopped bending to the person, and the person started bending to the practice.</p>' },
+
+  {t:'body',
+    h2:'The cost of one-size-fits-all',
+    bodyHtml:'<p>Students with real conditions get pushed into shapes that do not serve them, feel like they are failing, and quietly stop coming.</p><p>And teachers burn out, cueing postures they were never taught to adapt, carrying a quiet worry that they might be doing harm.</p>' },
+
+  {t:'body',
+    h2:'The quick-certificate boom',
+    bodyHtml:'<p>A weekend here, a month there, a certificate at the end. The training got faster and the room got fuller, and the one thing that made yoga safe, adapting it to the person, got left out.</p><p>Speed is the whole promise of most trainings. It is also exactly what leaves new teachers unprepared for the first real body in front of them.</p>' },
+
+  {t:'part', n:'02', part:'Part Two', h2:'The method', lead:'The Krishnamacharya and Desikachar approach, the way it is taught in this academy.' },
+
+  {t:'pillars',
+    kick:'Four principles',
+    h2:'Adapt the practice to the person',
+    items:[
+      '<b>The person first.</b> Body, breath and mind, and the life phase they are in, decide the practice, not a fixed syllabus.',
+      '<b>Breath is the thread.</b> Prāṇāyāma and breath-led movement, so the practice calms or energizes on purpose.',
+      '<b>Sequence toward a goal.</b> Vinyāsa krama: a practice built step by step to carry someone from where they are to where they want to be.',
+      '<b>One-to-one transmission.</b> Small groups, close attention, and the teacher-student relationship at the centre.'
+    ] },
+
+  {t:'body',
+    h2:'It starts by reading the person',
+    bodyHtml:'<p>Before a single posture, you learn to see: how this person breathes, where they hold tension, what their day and their season are asking of them.</p><p>Only then do you choose. The posture serves the person, never the other way round, and that one reversal changes everything about how you teach.</p>' },
+
+  {t:'body',
+    h2:'Yoga, Ayurveda and the life phase',
+    bodyHtml:'<p>A practice does not sit on its own. What a person needs in a season of grief is not what they need when they are building something new.</p><p>This is the river that runs through the academy: yoga, Ayurveda and the person’s own passage, read together, so the practice meets the life it belongs to.</p>' },
+
+  {t:'part', n:'03', part:'Part Three', h2:'In the room with a real student', lead:'From a worried beginner-teacher to someone who can adapt with confidence.' },
+
+  {t:'body',
+    h2:'One student, twelve weeks',
+    bodyHtml:'<p>Picture a student with a stiff back and a busy mind. A standardized class gives them the same flow as everyone else.</p><p>An adapted practice starts with breath and gentle mobility, sequences slowly toward strength, and changes week by week as the body answers. The student feels met. The teacher knows exactly why each choice was made.</p>' },
+
+  {t:'body',
+    h2:'What you actually learn to do',
+    bodyHtml:'<p>You learn to read a body and a breath, to choose and change postures for the person in front of you, and to sequence a practice toward a real outcome.</p><p>You leave able to teach yoga that is safe, personal and genuinely therapeutic, not a sequence you hope fits.</p>' },
+
+  {t:'who',
+    kick:'An honest word',
+    h2:'This path is for depth, not speed',
+    who:'If you want the fastest certificate you can get, this is not it. If you want to understand yoga deeply enough to teach it to a real person safely, and to keep learning for years, you will feel at home here.' },
+
+  {t:'who',
+    kick:'Why learn it here',
+    h2:'Trained in the lineage, built as real education',
+    who:'<b>Dr. phil. Friederike Fahr</b> trained in the Krishnamacharya and Desikachar lineage at Yoga Raksanam in Chennai with Radha and D. V. Sridhar, and built the yocoveda® Academy to teach it as serious adult education: a 200-hour training across eight modules, around 75% live, in small groups of no more than twelve, over twelve months.' },
+
+  {t:'cta',
+    kick:'Your next step',
+    h:'Train to teach yoga that adapts to the person.',
+    ctaNext:'Start with a free <b>orientation conversation</b>, or step into the next <b>200-hour Yogalehrerin Ausbildung</b> cohort at the yocoveda® Academy.',
+    disc:'This masterclass is adult education for personal and professional development. It does not replace medical, naturopathic or psychotherapeutic treatment, and it offers no guarantee of any specific income or result. Outcomes vary with each person and their own practice.' }
+];
+
+const stage = document.getElementById('stage');
+stage.innerHTML = S.map((s,i)=>{
+  let inner = '';
+  if(s.t==='title'){
+    inner = `<div class="kick">yocoveda® Academy</div><h1>${s.h}</h1><div class="lead">${s.lead}</div><div class="present">${s.present}</div>`;
+  } else if(s.t==='who'){
+    inner = `${s.kick?`<div class="kick">${s.kick}</div>`:''}<h2>${s.h2}</h2><div class="who">${s.who}</div>`;
+  } else if(s.t==='hook'){
+    inner = `<div class="big">${s.big}</div>`;
+  } else if(s.t==='part'){
+    inner = `<div class="part">${s.part}<span class="n">${s.n}</span></div><h2 style="margin-top:28px">${s.h2}</h2><div class="lead">${s.lead}</div>`;
+  } else if(s.t==='body'){
+    inner = `<h2>${s.h2}</h2><div class="body">${s.bodyHtml}</div>`;
+  } else if(s.t==='pillars'){
+    inner = `${s.kick?`<div class="kick">${s.kick}</div>`:''}<h2>${s.h2}</h2><ul class="pill">${s.items.map(it=>`<li>${it}</li>`).join('')}</ul>`;
+  } else if(s.t==='cta'){
+    inner = `<div class="kick">${s.kick}</div><h1>${s.h}</h1><div class="cta-next">${s.ctaNext}</div><div class="disc">${s.disc}</div>`;
+  }
+  return `<section class="slide${i===0?' on':''}">${inner}${RIVER}</section>`;
+}).join('');
+
+let cur = 0;
+const slides = [...document.querySelectorAll('.slide')];
+const count = document.getElementById('count');
+function show(i){ slides[cur].classList.remove('on'); cur=(i+slides.length)%slides.length; slides[cur].classList.add('on'); count.textContent=`${cur+1} / ${slides.length}`; }
+function go(d){ show(cur+d); }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ')go(1); if(e.key==='ArrowLeft')go(-1); });
+stage.addEventListener('click',()=>go(1));
+show(0);
+</script>
+</body>
+</html>
