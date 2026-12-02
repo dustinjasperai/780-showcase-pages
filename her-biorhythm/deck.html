@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Female Biorhythm — Her Biorhythm Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rufina:wght@400;700&family=Vollkorn:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ec;
+    --panel:#eee6d8;
+    --rule:#4d8080;
+    --accent:#d8a933;
+    --ink:#161e2a;
+    --dim:#595959;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Vollkorn",Georgia,serif;
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;
+  }
+  #stage{
+    width:min(960px,94vw);aspect-ratio:16/9;
+    background:var(--bg);
+    border:1px solid rgba(22,30,42,.12);
+    box-shadow:0 18px 60px rgba(22,30,42,.14);
+    position:relative;overflow:hidden;border-radius:6px;
+  }
+  .slide{position:absolute;inset:0;padding:7% 8%;display:none;flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .kicker{font-family:"Vollkorn";font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    font-size:clamp(10px,1.3vw,13px);color:var(--rule)}
+  .phasebar{display:flex;gap:6px;margin-bottom:22px}
+  .phasebar span{height:5px;flex:1;background:rgba(22,30,42,.12);border-radius:3px}
+  .phasebar span.act{background:var(--accent)}
+  h1{font-family:"Rufina";font-weight:700;line-height:1.04;
+    font-size:clamp(28px,5.2vw,58px);color:var(--ink);margin:.28em 0}
+  h2{font-family:"Rufina";font-weight:700;line-height:1.08;
+    font-size:clamp(22px,3.8vw,40px);color:var(--ink);margin:.2em 0 .35em}
+  p{font-size:clamp(15px,1.9vw,21px);line-height:1.5;color:var(--dim);max-width:34em}
+  p.lead{font-size:clamp(17px,2.3vw,25px);color:var(--ink)}
+  .big{font-family:"Rufina";font-size:clamp(30px,6vw,66px);color:var(--ink);line-height:1.02}
+  ul{list-style:none;margin:.6em 0}
+  li{font-size:clamp(15px,1.9vw,20px);line-height:1.45;color:var(--ink);padding:9px 0 9px 24px;position:relative;max-width:36em}
+  li:before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
+  .rule{width:64px;height:3px;background:var(--rule);margin:14px 0 2px}
+  .present{color:var(--rule);font-weight:600;margin-top:8px}
+  .num{font-family:"Rufina";color:var(--accent);font-size:clamp(20px,3vw,30px)}
+  .disc{font-size:clamp(11px,1.3vw,13px);color:var(--dim);margin-top:20px;max-width:40em;line-height:1.45}
+  .ctaline{color:var(--rule);font-weight:600;font-size:clamp(16px,2.1vw,22px);margin-top:14px}
+  footer{position:absolute;bottom:14px;left:8%;right:8%;display:flex;justify-content:space-between;
+    font-size:11px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+  #nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center}
+  #nav button{font-family:"Vollkorn";background:var(--ink);color:#fff;border:0;border-radius:4px;
+    padding:7px 14px;font-size:13px;cursor:pointer}
+  #count{font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="nav">
+  <button onclick="go(-1)">Prev</button>
+  <span id="count"></span>
+  <button onclick="go(1)">Next</button>
+</div>
+<script>
+const S=[
+  {t:'title',k:'A Her Biorhythm Masterclass',h:'The Female Biorhythm',
+   p:'The neuroscience of the four women you become each month, and how to stop working against all four.',
+   present:'With Dr. Kayla Osterhoff, Neuropsychophysiologist'},
+
+  {t:'audience',k:'Who this is for',h:'If you guide women, this is your blind spot',
+   p:'For the coaches, trainers, nutritionists, therapists and clinicians who support women, and for the woman who wants to finally understand her own body. You already care. The science you were handed simply left women out.'},
+
+  {t:'trap',k:'The trap',h:'You were handed a male template',
+   p:'Most health and performance advice is built on a 24-hour, same-every-day male physiology. Women have been measured against it, treated by it, and told they are the problem when it does not fit. It was never built for a body that changes week to week.'},
+
+  {t:'hook',big:'A woman is not a small man.',
+   p:'She is, biologically, four different women across a single month. Each with her own brain chemistry, energy, and nervous system.'},
+
+  {t:'part',k:'Part one',num:'01',h:'Why "balance your hormones" keeps failing',
+   p:'The problem is not willpower or the latest protocol. It is that the advice is static and her biology is cyclical. A plan that fits one week works against her the next.'},
+
+  {t:'stat',k:'The research gap',h:'The science was never done on her',
+   p:'For decades women were excluded from the core physiology research that still shapes nutrition, training, and medicine today. The result is a knowledge gap, not a willpower gap, and it is why generic cycle advice stays surface level.'},
+
+  {t:'cost',k:'What it costs',h:'The static model in practice',
+   ul:['Clients who plateau on a plan that used to work','Energy, mood and focus that seem to swing for "no reason"','Protocols applied to the whole month that only fit one phase of it','Women quietly concluding their body is broken']},
+
+  {t:'part',k:'Part two',num:'02',h:'Applied Women\'s Neuropsychophysiology',
+   p:'The field I built to close the gap. It maps how a woman\'s cognition, nervous system, metabolism and physiology shift in a predictable rhythm, from the brain down, not from calorie math up.'},
+
+  {t:'frame',k:'The core model',h:'Four versions of you each month',
+   p:'Each phase of the cycle carries its own biochemical and neurological signature. Energy, thinking, mood, stress tolerance and output all move with it. The skill is not fighting the rhythm. It is reading it.'},
+
+  {t:'phase',phase:0,k:'Phase one',h:'The reflective phase',
+   p:'The quietest, most inward window. The brain favours review, honesty and rest. Pushed like any other week, it reads as a crash. Honoured, it becomes the reset the whole month is built on.'},
+
+  {t:'phase',phase:1,k:'Phase two',h:'The rising phase',
+   p:'Energy, drive and learning climb. The brain is primed for new projects, new skills and bold starts. This is where to put the work that needs momentum.'},
+
+  {t:'phase',phase:2,k:'Phase three',h:'The peak phase',
+   p:'The most outward, verbal and social window. Communication, visibility and connection come easiest here. The month\'s big conversations and launches belong in this light.'},
+
+  {t:'phase',phase:3,k:'Phase four',h:'The completion phase',
+   p:'Attention to detail sharpens while sociability fades. The brain wants to finish, refine and protect its edges. Fought, it reads as "moody." Worked with, it is the most productive deep-focus window of all.'},
+
+  {t:'pillars',k:'The eight pillars',h:'Everything syncs to the phase',
+   ul:['Nutrition and metabolic biochemistry','Fitness and training physiology','Cognition and neuropsychology','Sleep and circadian biology','Stress and nervous-system regulation','Environment and workflow design']},
+
+  {t:'trifecta',k:'A worked example',h:'The Women\'s Health Trifecta',
+   p:'Phase-specific nutrition is not a new diet. It is matching fuel, timing and recovery to the biochemistry actually present that week, so the same food choices finally land differently across the month.'},
+
+  {t:'part',k:'Part three',num:'03',h:'The rhythm, applied in practice',
+   p:'You stop prescribing one static month to a cyclical body. You read the phase, then design nutrition, training, work and rest to meet it. In the certification, practitioners rebuild a real woman\'s life around her rhythm and watch it change.'},
+
+  {t:'shift',k:'The shift',h:'From managing symptoms to working with the rhythm',
+   ul:['Results that hold because the plan moves with her','Women who feel understood instead of corrected','A method you can actually repeat with every client']},
+
+  {t:'why',k:'Why me',h:'I built this to close the gap',
+   p:'I am a neuropsychophysiologist and former senior scientist at the CDC, with training across public health, epidemiology, neuropsychophysiology and mind-body medicine. I founded Her Biorhythm and the nonprofit Women\'s Health Science Leaders to put the science of the female body back where it belongs.',
+   present:'Dr. Kayla Osterhoff, PhD, MPH'},
+
+  {t:'recap',k:'In one line',h:'Stop running a woman on a man\'s clock',
+   p:'She is four women a month. When her food, training, work and rest move with that rhythm instead of against it, everything you have been trying to fix starts to resolve on its own.'},
+
+  {t:'cta',k:'Your next step',h:'Learn the science of the female biorhythm',
+   ctaline:'Explore the Her Biorhythm Certification and Program at herbiorhythm.com',
+   p:'If you want to understand this in depth, or carry it into your work with women, that is exactly what Her Biorhythm was built to teach.',
+   disc:'This masterclass is educational. It is not medical advice and does not diagnose or treat any condition. No specific clinical, health or financial result is guaranteed, and individual results vary.'}
+];
+
+const stage=document.getElementById("stage");
+function slideHTML(s){
+  let inner='';
+  const phasebar = (typeof s.phase==='number')
+    ? '<div class="phasebar">'+[0,1,2,3].map(i=>'<span class="'+(i===s.phase?'act':'')+'"></span>').join('')+'</div>' : '';
+  if(s.k) inner+='<div class="kicker">'+s.k+'</div>';
+  inner+=phasebar;
+  if(s.num) inner+='<div class="num">'+s.num+'</div>';
+  if(s.big) inner+='<div class="big">'+s.big+'</div><div class="rule"></div>';
+  if(s.h) inner+='<h'+(s.t==='title'?'1':'2')+'>'+s.h+'</h'+(s.t==='title'?'1':'2')+'>';
+  if(s.p) inner+='<p class="'+(s.t==='title'||s.t==='hook'?'lead':'')+'">'+s.p+'</p>';
+  if(s.ul) inner+='<ul>'+s.ul.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  if(s.ctaline) inner+='<div class="ctaline">'+s.ctaline+'</div>';
+  if(s.present) inner+='<div class="present">'+s.present+'</div>';
+  if(s.disc) inner+='<div class="disc">'+s.disc+'</div>';
+  inner+='<footer><span>Her Biorhythm</span><span>The Female Biorhythm</span></footer>';
+  return '<div class="slide on">'+inner+'</div>';
+}
+let i=0;
+function render(){stage.innerHTML=slideHTML(S[i]);document.getElementById("count").textContent=(i+1)+" / "+S.length;}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render();}
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);});
+render();
+</script>
+</body>
+</html>
