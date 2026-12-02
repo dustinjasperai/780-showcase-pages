@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Studio Students Don't Quit | Simply Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#fbf5f3;
+    --panel:#fefaf9;
+    --ink:#23262b;
+    --ink-soft:#33373d;
+    --ink-muted:#6c7079;
+    --rule:#e7e4de;
+    --accent:#e31f26;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Nunito Sans',-apple-system,sans-serif;
+    background:var(--ink);
+    color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;
+  }
+  .stage{width:min(960px,96vw);aspect-ratio:16/9;position:relative;background:var(--bg);
+    box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden;}
+  .slide{position:absolute;inset:0;padding:64px 72px;display:none;flex-direction:column;
+    background:var(--bg);}
+  .slide.active{display:flex;}
+  .slide.paper{background:var(--panel);}
+  .kick{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:22px;}
+  h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:52px;line-height:1.05;
+    color:var(--ink);letter-spacing:-.02em;}
+  h2{font-family:'Outfit',sans-serif;font-weight:700;font-size:38px;line-height:1.12;
+    color:var(--ink);letter-spacing:-.015em;margin-bottom:18px;}
+  .lead{font-size:23px;line-height:1.5;color:var(--ink-soft);max-width:40ch;}
+  .big{font-family:'Outfit',sans-serif;font-weight:700;font-size:40px;line-height:1.18;
+    color:var(--ink);letter-spacing:-.01em;max-width:24ch;}
+  .big .hl{color:var(--accent);}
+  p{font-size:21px;line-height:1.55;color:var(--ink-soft);max-width:46ch;}
+  ul{list-style:none;margin-top:10px;}
+  li{font-size:21px;line-height:1.4;color:var(--ink-soft);padding-left:28px;position:relative;
+    margin-bottom:16px;max-width:44ch;}
+  li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:12px;
+    background:var(--accent);border-radius:2px;}
+  .spacer{flex:1;}
+  .foot{font-family:'Outfit',sans-serif;font-size:13px;color:var(--ink-muted);
+    display:flex;justify-content:space-between;align-items:center;}
+  .title-wrap{display:flex;flex-direction:column;justify-content:center;flex:1;}
+  .presenter{margin-top:26px;font-family:'Outfit',sans-serif;font-size:17px;font-weight:600;
+    color:var(--ink-soft);}
+  .presenter span{color:var(--ink-muted);font-weight:400;}
+  .patternrow{display:flex;gap:10px;margin-bottom:26px;}
+  .patternrow i{width:34px;height:34px;border-radius:4px;background:var(--rule);}
+  .patternrow i.on{background:var(--accent);}
+  .two{display:flex;gap:40px;align-items:center;flex:1;}
+  .two .col{flex:1;}
+  .stat{font-family:'Outfit',sans-serif;font-weight:800;font-size:68px;color:var(--accent);
+    line-height:1;letter-spacing:-.02em;}
+  .stat-cap{font-size:19px;color:var(--ink-soft);margin-top:10px;max-width:30ch;}
+  .disc{font-size:14px;line-height:1.5;color:var(--ink-muted);max-width:60ch;margin-top:18px;}
+  .cta-steps li::before{background:var(--accent);}
+  .nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:14px;
+    font-family:'Outfit',sans-serif;font-size:13px;color:#cfd2d6;align-items:center;}
+  .nav button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);
+    border-radius:6px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:13px;}
+  .count{min-width:54px;text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage"></div>
+
+<div class="nav">
+  <button id="prev">&larr; Prev</button>
+  <span class="count" id="count"></span>
+  <button id="next">Next &rarr;</button>
+</div>
+
+<script>
+const S = [
+  {t:'title', cls:'paper', html:`
+    <div class="kick">A Simply Music Masterclass</div>
+    <div class="title-wrap">
+      <div class="patternrow"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i></div>
+      <h1>The Studio<br>Students Don't Quit</h1>
+      <div class="presenter">Neil Moore <span>&middot; founder, Simply Music</span></div>
+    </div>
+    <div class="foot"><span>Simply Music</span><span>Playing-based piano education</span></div>`},
+
+  {t:'content', html:`
+    <div class="kick">Who this is for</div>
+    <h2>Teachers who want a studio that fills, and stays full.</h2>
+    <ul>
+      <li>Piano and music teachers opening or growing a studio</li>
+      <li>Capable players who have thought about teaching</li>
+      <li>Anyone tired of watching students grind, plateau, and drift away</li>
+    </ul>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>01</span></div>`},
+
+  {t:'content', cls:'paper', html:`
+    <div class="kick">The trap</div>
+    <div class="title-wrap">
+      <p class="big">You were taught to teach reading and theory first. So your students spend months before they ever play something that sounds like music.</p>
+    </div>
+    <div class="foot"><span>Simply Music</span><span>02</span></div>`},
+
+  {t:'content', html:`
+    <div class="kick">The honest reframe</div>
+    <div class="title-wrap">
+      <p class="big">Students don't quit because they <span class="hl">can't</span>.<br>They quit because they never get to <span class="hl">play</span>.</p>
+    </div>
+    <div class="foot"><span>Simply Music</span><span>03</span></div>`},
+
+  {t:'content', cls:'paper', html:`
+    <div class="kick">Part one &middot; the core problem</div>
+    <h2>Reading-first teaching delays the reward for years.</h2>
+    <p>The joy that makes someone want to keep going, sitting down and playing a real song, is pushed to the far end of the journey. Most people run out of patience long before they get there.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>04</span></div>`},
+
+  {t:'content', html:`
+    <div class="kick">What it costs the studio</div>
+    <div class="two">
+      <div class="col">
+        <div class="stat">Churn</div>
+        <div class="stat-cap">Students leave before they ever feel like musicians.</div>
+      </div>
+      <div class="col">
+        <div class="stat">Silence</div>
+        <div class="stat-cap">No one refers a teacher their child quit on. Word of mouth dries up, and the studio never fills.</div>
+      </div>
+    </div>
+    <div class="foot"><span>Simply Music</span><span>05</span></div>`},
+
+  {t:'content', cls:'paper', html:`
+    <div class="kick">Part two &middot; the method</div>
+    <div class="title-wrap">
+      <div class="patternrow"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></div>
+      <h1>The Simply<br>Music Method</h1>
+    </div>
+    <div class="foot"><span>Simply Music</span><span>06</span></div>`},
+
+  {t:'content', html:`
+    <div class="kick">Playing-based</div>
+    <h2>Students play real songs from the very first lesson.</h2>
+    <p>Blues, classical, contemporary, and accompaniment pieces, right away. The reward comes first, so the motivation never has to be manufactured.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>07</span></div>`},
+
+  {t:'content', cls:'paper', html:`
+    <div class="kick">Shapes and patterns</div>
+    <h2>Music you can see, not decode.</h2>
+    <p>The method teaches playing through shapes and patterns instead of notation first. It is how a complete beginner, at any age, gets their hands on real music fast. It is the same approach that first taught a young blind student to play.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>08</span></div>`},
+
+  {t:'content', html:`
+    <div class="kick">Reading, delayed not skipped</div>
+    <h2>Reading comes after the repertoire, not before it.</h2>
+    <p>By the time students read music, they are already fluent players with songs in their hands. Reading becomes an addition to a musician, not a gate in front of a beginner.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>09</span></div>`},
+
+  {t:'content', cls:'paper', html:`
+    <div class="kick">The curriculum</div>
+    <h2>Repertoire first: Foundation, Development, Extensions.</h2>
+    <ul>
+      <li>A 35 to 50 song repertoire across blues, classical, and contemporary</li>
+      <li>12 Special Programs and 30 Supplemental Programs to keep students growing</li>
+      <li>A clear, sequenced path you teach with confidence from day one</li>
+    </ul>
+    <div class="foot"><span>Simply Music</span><span>10</span></div>`},
+
+  {t:'content', html:`
+    <div class="kick">Beyond songs</div>
+    <h2>Accompaniment, arrangement, composition, improvisation.</h2>
+    <p>Creativity is not the reward at the end. It is built in early, so students become musicians who can make music on their own, not just recite it.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>11</span></div>`},
+
+  {t:'content', cls:'paper', html:`
+    <div class="kick">Every student</div>
+    <h2>Ages, stages, and special needs.</h2>
+    <p>Because the on-ramp is pattern-based rather than notation-based, the method reaches learners traditional lessons leave behind, including special-needs students through the Gateway Program. Your addressable studio gets wider.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>12</span></div>`},
+
+  {t:'content', html:`
+    <div class="kick">Part three &middot; in your studio</div>
+    <div class="title-wrap">
+      <p class="big">What changes when students play from the first lesson.</p>
+    </div>
+    <div class="foot"><span>Simply Music</span><span>13</span></div>`},
+
+  {t:'content', cls:'paper', html:`
+    <div class="kick">Retention</div>
+    <h2>Students who play don't quit.</h2>
+    <p>Lessons stop being the thing a family talks itself into continuing. They become the thing a student protects on their own. That is the single biggest lever on a studio's income.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>14</span></div>`},
+
+  {t:'content', html:`
+    <div class="kick">Word of mouth</div>
+    <h2>A student playing a real song is the marketing.</h2>
+    <p>Every recital, every living-room performance, every "my kid actually plays now" is an enrollment engine you do not have to buy. The method sells the studio for you.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>15</span></div>`},
+
+  {t:'content', cls:'paper', html:`
+    <div class="kick">The turnkey system</div>
+    <h2>You get the whole studio, not just a method.</h2>
+    <ul>
+      <li>The full streaming curriculum and searchable teaching database</li>
+      <li>A student-management platform and completion certificates</li>
+      <li>Marketing templates, recruitment and retention materials</li>
+      <li>A global teacher community and placement on the Teacher Locator Map</li>
+    </ul>
+    <div class="foot"><span>Simply Music</span><span>16</span></div>`},
+
+  {t:'content', html:`
+    <div class="kick">Speed to studio</div>
+    <div class="two">
+      <div class="col">
+        <div class="stat">Weeks</div>
+        <div class="stat-cap">From training to teaching Foundation Level 1, not years of preparation.</div>
+      </div>
+      <div class="col">
+        <div class="stat">700+</div>
+        <div class="stat-cap">Licensed educator locations worldwide already teaching this way.</div>
+      </div>
+    </div>
+    <div class="foot"><span>Simply Music</span><span>17</span></div>`},
+
+  {t:'content', cls:'paper', html:`
+    <div class="kick">Why Simply Music</div>
+    <h2>The largest playing-based music education institution in the world.</h2>
+    <p>Neil Moore built the method, and then built the remote training system so teachers everywhere could deliver it. Training and coaching piano teachers has been the work for decades, with licensed educators now in 700+ locations.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Simply Music</span><span>18</span></div>`},
+
+  {t:'cta', cls:'paper', html:`
+    <div class="kick">Your next step</div>
+    <h2>Build your playing-based studio.</h2>
+    <ul class="cta-steps">
+      <li>Set up a call to talk through the Teacher Training Program</li>
+      <li>Train in the method and start teaching Foundation Level 1 within weeks</li>
+      <li>Open or fill a studio students actually stay in</li>
+    </ul>
+    <p class="disc">Educational information only. Results vary from teacher to teacher and studio to studio and depend on individual effort, local market, and many other factors. Nothing here is a guarantee of income, enrollment, or specific outcomes.</p>
+    <div class="foot"><span>Simply Music &middot; simplymusic.com</span><span>19</span></div>`}
+];
+
+const stage=document.getElementById('stage');
+const count=document.getElementById('count');
+let i=0;
+function render(){
+  stage.innerHTML = S.map((s,idx)=>`<div class="slide ${s.cls||''} ${idx===i?'active':''}">${s.html}</div>`).join('');
+  count.textContent=(i+1)+' / '+S.length;
+}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render();}
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')go(1);
+  if(e.key==='ArrowLeft')go(-1);
+});
+render();
+</script>
+
+</body>
+</html>
