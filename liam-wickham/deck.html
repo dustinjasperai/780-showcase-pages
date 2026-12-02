@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>See the System — Game Production Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#f4f2ed;        /* brand body ground (cream) */
+    --ink:#1d1d1d;       /* brand dominant hex */
+    --ink-soft:#413f3a;
+    --ink-muted:#726d63;
+    --rule:#d8d2c7;      /* warm neutral from cream */
+    --panel:#1d1d1d;     /* dark contrast panel */
+    --panel-ink:#f4f2ed;
+    --accent:#a83223;    /* brand button red */
+    --green:#3f6f45;
+    --amber:#b9892f;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Archivo',system-ui,sans-serif;
+    background:var(--ink); color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; padding:24px;
+  }
+  .stage{ width:min(960px,100%); aspect-ratio:16/9; position:relative; }
+  .slide{
+    position:absolute; inset:0; background:var(--bg);
+    border:1px solid var(--rule); border-radius:4px;
+    padding:56px 60px; display:none; flex-direction:column; overflow:hidden;
+  }
+  .slide.on{ display:flex; }
+  .kicker{ font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:18px; }
+  .kicker.muted{ color:var(--ink-muted); }
+  h1{ font-size:62px; font-weight:800; line-height:1.02; letter-spacing:-.02em; color:var(--ink); }
+  h2{ font-size:38px; font-weight:700; line-height:1.08; letter-spacing:-.015em; color:var(--ink); margin-bottom:22px; max-width:22ch; }
+  .lede{ font-size:22px; line-height:1.4; color:var(--ink-soft); max-width:34ch; }
+  p.body{ font-size:19px; line-height:1.5; color:var(--ink-soft); max-width:40ch; margin-bottom:14px; }
+  .spacer{ flex:1; }
+  .meta{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-muted); letter-spacing:.04em; }
+  ul{ list-style:none; display:flex; flex-direction:column; gap:14px; margin-top:6px; }
+  li{ font-size:20px; line-height:1.35; color:var(--ink-soft); padding-left:26px; position:relative; max-width:40ch; }
+  li::before{ content:""; position:absolute; left:0; top:11px; width:10px; height:10px; background:var(--accent); }
+  .rows{ display:flex; flex-direction:column; gap:0; margin-top:8px; border-top:1px solid var(--rule); }
+  .row{ display:grid; grid-template-columns:150px 1fr; gap:20px; padding:14px 0; border-bottom:1px solid var(--rule);
+    font-family:'IBM Plex Mono',monospace; font-size:15px; align-items:baseline; }
+  .row .k{ color:var(--ink-muted); text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
+  .row .v{ color:var(--ink); font-family:'Archivo',sans-serif; font-size:18px; }
+  .chip{ display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600;
+    letter-spacing:.1em; padding:3px 9px; border-radius:2px; color:#f4f2ed; }
+  .chip.g{ background:var(--green); } .chip.a{ background:var(--amber); } .chip.r{ background:var(--accent); }
+  .dark{ background:var(--panel); border-color:#000; }
+  .dark .kicker{ color:#e0a99f; } .dark h2{ color:var(--panel-ink); }
+  .dark .lede,.dark p.body,.dark li{ color:#cbc6bd; } .dark h1{ color:var(--panel-ink); }
+  .dark .meta{ color:#8f8a80; }
+  .big{ font-size:120px; font-weight:800; line-height:1; letter-spacing:-.03em; color:var(--accent); }
+  .cols{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; margin-top:10px; }
+  .col h3{ font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:10px; }
+  .col p{ font-size:16px; line-height:1.4; color:var(--ink-soft); }
+  .nav{ position:fixed; bottom:16px; left:50%; transform:translateX(-50%);
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:#8f8a80; display:flex; gap:16px; align-items:center; }
+  .nav button{ background:none; border:1px solid #4a4a4a; color:#cbc6bd; font-family:inherit; font-size:12px;
+    padding:4px 10px; border-radius:3px; cursor:pointer; }
+  .disc{ font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.5; color:var(--ink-muted); max-width:52ch; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="nav"><button onclick="go(-1)">Prev</button><span id="count"></span><button onclick="go(1)">Next</button></div>
+<script>
+const S = [
+  {t:"title", c:"Game Production Academy", h:'<h1>See the System.</h1><p class="lede" style="margin-top:22px">Catching production risk while green still means green.</p>', foot:"Liam Wickham · 25+ years in studio production · ex-nDreams, PlayStation, Sumo Digital"},
+
+  {t:"audience", c:"Who this is for", h:'<h2>Producers and studio leaders shipping real games.</h2><p class="body">You run the week on the floor, or you own the decision above it. Either way, the project has to land, and the surprises keep arriving late.</p>'},
+
+  {t:"trap", c:"The trap", dark:true, h:'<h2>The board is green. The milestone slips anyway.</h2><p class="body">Every status is on track. Then two weeks out, the thing nobody flagged turns into the thing that ships the game late.</p>'},
+
+  {t:"hook", c:"The reframe", dark:true, h:'<h2>Green is not safety.</h2><p class="body">It is often the last thing you see before the surprise. A status colour describes mood. It does not describe readiness, and it does not trigger a decision while there is still time to act.</p>'},
+
+  {t:"problem", c:"Part one · the problem", h:'<h2>Risk lives in people’s heads, not in the system.</h2><p class="body">The register exists, somewhere. The real risks live in a senior dev’s gut and a producer’s inbox. Nothing connects what the floor knows to what leadership decides.</p>'},
+
+  {t:"problem", c:"Part one · the problem", h:'<h2>Three ways risk hides.</h2><div class="cols"><div class="col"><h3>Optimism</h3><p>Everyone reports the plan, not the doubt. Nobody wants to be the amber in a room of greens.</p></div><div class="col"><h3>Aggregation</h3><p>Five small slips roll up to one green line. The detail that mattered is averaged away.</p></div><div class="col"><h3>Silence</h3><p>The risk is known and simply never escalated, until it is too late to act on it.</p></div></div>'},
+
+  {t:"framework", c:"Part two · the system", h:'<h2>A risk system is a rhythm, not a spreadsheet.</h2><p class="body">The Studio Risk System is the cadence that moves what the floor knows up to where the decision gets made, on a schedule, before the surprise.</p>'},
+
+  {t:"framework", c:"Part two · the rhythm", h:'<h2>The rhythm, kick-off to ship.</h2><div class="rows"><div class="row"><span class="k">Kick-off</span><span class="v">Name the real risks before the plan hardens around them.</span></div><div class="row"><span class="k">Weekly</span><span class="v">A short review that updates readiness, not just task status.</span></div><div class="row"><span class="k">Milestone gates</span><span class="v">A go / hold decision made on evidence, not on the colour.</span></div><div class="row"><span class="k">Monthly</span><span class="v">Leadership sees the portfolio view and acts on it.</span></div></div>'},
+
+  {t:"framework", c:"Pillar one", h:'<h2>Spot it early. Decide what matters.</h2><p class="body">The foundation: how to find risks before they are expensive, decide which ones are worth your attention, and see how the same risk looks across a project, a programme and the whole portfolio.</p><p class="meta">From: Risk Management in Game Development</p>'},
+
+  {t:"framework", c:"Pillar two", h:'<h2>Reporting that tells the truth.</h2><p class="body">RAG, readiness and decision escalation. A report is not a colour, it is a trigger. Written right, it tells a studio leader exactly what to decide and by when.</p><div style="margin-top:16px"><span class="chip g">GREEN</span> &nbsp; <span class="chip a">AMBER</span> &nbsp; <span class="chip r">ESCALATE</span></div><p class="meta" style="margin-top:14px">From: Production Confidence Reporting</p>'},
+
+  {t:"framework", c:"Pillar three", h:'<h2>From vision to Now / Next / Later.</h2><div class="cols"><div class="col"><h3>Now</h3><p>What the team is committed to and actively building.</p></div><div class="col"><h3>Next</h3><p>What is lined up, scoped enough to start when Now clears.</p></div><div class="col"><h3>Later</h3><p>Named and parked, so it stops leaking into this sprint.</p></div></div><p class="meta" style="margin-top:18px">From: Roadmapping 101 for Game Development</p>'},
+
+  {t:"shift", c:"The shift", dark:true, h:'<h2>Stop reporting status. Start managing confidence.</h2><p class="body">Status says where you are. Confidence says whether you will make it, and what has to change if you will not. One is a record. The other is a decision.</p>'},
+
+  {t:"proof", c:"In the studio · before", h:'<h2>Before the system.</h2><ul><li>Risks tracked in a register nobody opens between milestones.</li><li>Status reports that stay green until the week they cannot.</li><li>Escalation that happens in a crisis meeting, not a review.</li><li>Teams quietly working around the process instead of using it.</li></ul>'},
+
+  {t:"proof", c:"In the studio · after", h:'<h2>After the system.</h2><ul><li>A weekly readiness read the whole team actually trusts.</li><li>Decisions made at gates, on evidence, while options are open.</li><li>Leadership seeing the portfolio clearly enough to act early.</li><li>A process teams use because it saves them, not one they dodge.</li></ul>'},
+
+  {t:"credibility", c:"Why me", h:'<h2>I have been the person asked to change how a studio works.</h2><p class="body">25+ years in production and studio leadership. Chief Development Officer at nDreams, programme and general management at PlayStation, senior exec producer at Sumo Digital. I know a producer’s week and the decision leadership makes above it.</p><p class="meta">Author · Risk Management for Video Game Professionals</p>'},
+
+  {t:"idea", c:"The idea in one line", dark:true, h:'<h2>You cannot manage a surprise. You can manage readiness.</h2><p class="body">Build the rhythm that surfaces risk early, reports it honestly, and forces the decision while there is still time. That is the whole system.</p>'},
+
+  {t:"recap", c:"Recap", h:'<h2>The system, on one slide.</h2><ul><li>Risk, named early and seen across the portfolio.</li><li>A weekly rhythm that moves it up to the decision.</li><li>Reports that escalate, not just describe.</li><li>A roadmap split into Now, Next and Later.</li></ul>'},
+
+  {t:"cta", c:"Your next step", h:'<h2>Start building the system this week.</h2><p class="body">Producers: begin with the foundation course, Risk Management in Game Development. Studios: start with a Production Health Check for an independent read on where the real risk sits.</p><p class="meta" style="margin-top:8px">game-production.com</p><div class="spacer"></div><p class="disc">Educational content only. No specific result is guaranteed. Results vary by studio, project and team; apply it to your own context and judgement.</p>'},
+];
+const stage=document.getElementById('stage');
+stage.innerHTML = S.map((s,i)=>`<section class="slide ${s.dark?'dark':''}" data-i="${i}">
+  <div class="kicker ${s.dark?'':'muted'}">${s.c||''}</div>
+  ${s.h||''}
+  ${s.foot?`<div class="spacer"></div><div class="meta">${s.foot}</div>`:''}
+</section>`).join('');
+let i=0; const slides=[...document.querySelectorAll('.slide')]; const count=document.getElementById('count');
+function show(n){ i=Math.max(0,Math.min(slides.length-1,n)); slides.forEach((s,k)=>s.classList.toggle('on',k===i)); count.textContent=(i+1)+' / '+slides.length; }
+function go(d){ show(i+d); }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ')go(1); if(e.key==='ArrowLeft')go(-1); });
+show(0);
+</script>
+</body>
+</html>
