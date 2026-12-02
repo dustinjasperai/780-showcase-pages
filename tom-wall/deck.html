@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fixed-Income Alternative — Dr. Tom Wall</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f2e;        /* their dominant navy ground */
+    --panel:#121426;     /* their near-black panel */
+    --rule:rgba(230,236,255,0.14); /* from their pale-blue tint */
+    --accent:#2934ff;    /* their own CTA/button electric blue */
+    --ink:#ffffff;
+    --muted:#aab2d6;
+    --head:'Outfit',system-ui,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#05060c;color:var(--ink);font-family:var(--body)}
+  .deck{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+  .slide{
+    position:relative;background:var(--bg);border:1px solid var(--rule);border-radius:16px;
+    aspect-ratio:16/9;padding:58px 64px;margin:0 0 22px;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .slide::after{content:"";position:absolute;left:0;right:0;bottom:46px;height:2px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5}
+  .kick{font-family:var(--head);font-size:14px;font-weight:600;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  h1{font-family:var(--head);font-weight:700;font-size:52px;line-height:1.05;letter-spacing:-.015em}
+  h2{font-family:var(--head);font-weight:600;font-size:38px;line-height:1.1;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:21px;line-height:1.5;margin-top:20px;max-width:46ch}
+  .big{font-family:var(--head);font-weight:600;font-size:34px;line-height:1.22;max-width:30ch}
+  .big .a{color:var(--accent)}
+  ul{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:16px}
+  li{position:relative;padding-left:34px;font-size:21px;line-height:1.45;color:#e9ecfb;max-width:52ch}
+  li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border-radius:4px;
+    border:2px solid var(--accent)}
+  .pillar{display:flex;gap:22px;align-items:flex-start}
+  .num{font-family:var(--head);font-weight:700;font-size:30px;color:var(--accent);
+    border:2px solid var(--accent);border-radius:12px;min-width:62px;height:62px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .pbody h2{font-size:32px}
+  .pbody p{color:var(--muted);font-size:20px;line-height:1.5;margin-top:12px;max-width:50ch}
+  .phase{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+  .ph{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:22px 18px}
+  .ph .d{font-family:var(--head);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.14em}
+  .ph .t{font-family:var(--head);font-weight:600;font-size:21px;margin-top:10px}
+  .ph .s{color:var(--muted);font-size:15px;margin-top:8px;line-height:1.4}
+  .why{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+  .why .row{font-size:20px;color:#e9ecfb;display:flex;gap:14px;align-items:baseline}
+  .why .row b{font-family:var(--head);color:#fff;font-weight:600}
+  .cta h1{font-size:46px}
+  .cta .step{background:var(--accent);color:#fff;font-family:var(--head);font-weight:600;
+    font-size:22px;border-radius:100px;padding:16px 34px;display:inline-block;margin-top:28px}
+  .disc{color:var(--muted);font-size:14px;line-height:1.5;margin-top:26px;max-width:62ch}
+  .foot{position:absolute;left:64px;bottom:16px;font-family:var(--head);font-size:13px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .n{position:absolute;right:64px;bottom:16px;font-size:13px;color:var(--muted)}
+  .title h1{font-size:62px}
+  .title .by{margin-top:26px;font-family:var(--head);font-size:20px;color:#fff}
+  .title .cred{color:var(--muted);font-size:16px;margin-top:6px;letter-spacing:.04em}
+  @media(max-width:720px){.slide{padding:34px 28px;aspect-ratio:auto;min-height:72vh}
+    h1{font-size:34px}.title h1{font-size:40px}h2{font-size:28px}.phase{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const S = [
+  {t:"title", kick:"A masterclass for financial advisors",
+   h:"The Fixed-Income Alternative",
+   sub:"How to position participating whole life against bonds in a retirement portfolio, and close bigger cases on the merits.",
+   by:"Dr. Tom Wall", cred:"Ph.D., CLU, ChFC, MSFS"},
+
+  {t:"promise", kick:"What you'll walk away with",
+   h:"By the end of this hour",
+   items:[
+     "The research-backed case for whole life as a fixed-income asset, not a death-benefit pitch.",
+     "The language that turns the retirement-spending conversation into a bigger case.",
+     "A clear answer to buy term and invest the difference, and to universal life."]},
+
+  {t:"who", kick:"Who this is for",
+   h:"Advisors who already sell whole life",
+   sub:"Newer advisors, growing practitioners, experienced producers, career changers, and firm leaders who want to compete for larger cases with conviction instead of discounting."},
+
+  {t:"big", kick:"The trap",
+   big:"Most advisors pitch whole life as a <span class='a'>death benefit</span>. So the client files it next to term, compares the premium, and picks the cheaper one."},
+
+  {t:"big", kick:"The reframe",
+   big:"You are not losing the case on price. You are losing it on the <span class='a'>frame</span>."},
+
+  {t:"section", kick:"Part one", h:"The core problem",
+   sub:"Whole life is sold as insurance, but it competes in the client's mind as an asset. Until you position it as an asset class, every conversation defaults to premium comparison."},
+
+  {t:"big", kick:"The question behind every case",
+   big:"In retirement, the real question a client is asking is simple: <span class='a'>can I actually spend this?</span>"},
+
+  {t:"section", kick:"Part two", h:"The framework",
+   sub:"Four pillars that move whole life from a product you sell to a strategy you design. Each one is a conversation, not a slide."},
+
+  {t:"pillar", n:"1", h:"Whole life as a fixed-income alternative",
+   p:"The academic case. Participating whole life behaves like the stable, non-correlated sleeve of a portfolio, a volatility buffer that holds its ground while markets swing. Position it against bonds, not against term."},
+
+  {t:"pillar", n:"2", h:"Permission to spend",
+   p:"The psychological barrier in retirement is fear, guilt, and second-guessing about spending. A stable asset gives the client permission to spend down the rest with confidence. That reframe is what closes the bigger case."},
+
+  {t:"pillar", n:"3", h:"Competing against universal life",
+   p:"The comparison, handled on the merits. The exact language for participating whole life versus UL and IUL, and for the buy term and invest the difference objection, so the most common pushback becomes the moment you earn trust."},
+
+  {t:"pillar", n:"4", h:"Designing the bigger case",
+   p:"How the first three pillars translate into case design: structuring coverage so the asset argument, the spending argument, and the comparison all point the client toward the larger, well-funded policy."},
+
+  {t:"section", kick:"Part three", h:"In the client meeting",
+   sub:"The shift is from describing a product to leading a conversation. You stop defending premium and start explaining a role in the portfolio the client did not know whole life could play."},
+
+  {t:"big", kick:"The compounding effect",
+   big:"A bigger average case is not a one-time win. It compounds across a book of business, year after year, as the same frame earns the next case."},
+
+  {t:"why", kick:"Why learn this from me", h:"Twenty-three years on one argument",
+   rows:[
+     ["23 years","positioning whole life and competing against its alternatives, at Northwestern Mutual and MassMutual."],
+     ["Ph.D.","research on whole life as a fixed-income alternative, the spine of this entire method."],
+     ["Permission to Spend","my book on the retirement-spending reframe, with more than 20,000 copies in advisors' hands."],
+     ["1,700+ advisors","inside Whole Life Masterminds using this exact material from 100+ firms."]]},
+
+  {t:"phase", kick:"The path", h:"The 100-Day Accelerator",
+   phases:[
+     ["01","Foundation","Understand the asset and the argument cold."],
+     ["02","Application","Put the language into real client meetings."],
+     ["03","Strategy","Design bigger, better-funded cases."],
+     ["04","Expansion","Build a book that compounds."]]},
+
+  {t:"cta", kick:"Your next step", h:"Go deeper inside Whole Life Masterminds",
+   sub:"The full curriculum, 26 live coaching calls a year, and the community of advisors applying this every week. Start the 100-Day Accelerator and put the fixed-income frame to work in your next case.",
+   step:"Start inside Whole Life Masterminds",
+   disc:"Educational only. This masterclass teaches positioning and case-design methodology. It is not financial, tax, or legal advice, and it is not a guarantee of production, income, or results. Advisor outcomes vary with experience, market, and practice."}
+];
+
+const deck = document.getElementById('deck');
+S.forEach((s,i)=>{
+  const el = document.createElement('section');
+  el.className = 'slide ' + (s.t==='title'?'title':s.t==='cta'?'cta':'');
+  let html = '';
+  if(s.kick) html += `<div class="kick">${s.kick}</div>`;
+  if(s.t==='title'){
+    html += `<h1>${s.h}</h1><div class="sub">${s.sub}</div>`;
+    html += `<div class="by">${s.by}</div><div class="cred">${s.cred}</div>`;
+  } else if(s.t==='promise' || s.t==='who' || s.t==='section'){
+    html += `<h1>${s.h}</h1>`;
+    if(s.sub) html += `<div class="sub">${s.sub}</div>`;
+    if(s.items){ html += '<ul>'; s.items.forEach(x=>html+=`<li>${x}</li>`); html+='</ul>'; }
+  } else if(s.t==='big'){
+    html += `<div class="big">${s.big}</div>`;
+  } else if(s.t==='pillar'){
+    html += `<div class="pillar"><div class="num">${s.n}</div><div class="pbody"><h2>${s.h}</h2><p>${s.p}</p></div></div>`;
+  } else if(s.t==='why'){
+    html += `<h2>${s.h}</h2><div class="why">`;
+    s.rows.forEach(r=>html+=`<div class="row"><b>${r[0]}</b> ${r[1]}</div>`);
+    html += `</div>`;
+  } else if(s.t==='phase'){
+    html += `<h2>${s.h}</h2><div class="phase">`;
+    s.phases.forEach(p=>html+=`<div class="ph"><div class="d">${p[0]}</div><div class="t">${p[1]}</div><div class="s">${p[2]}</div></div>`);
+    html += `</div>`;
+  } else if(s.t==='cta'){
+    html += `<h1>${s.h}</h1><div class="sub">${s.sub}</div><div class="step">${s.step}</div><div class="disc">${s.disc}</div>`;
+  }
+  html += `<div class="foot">Whole Life Masterminds</div><div class="n">${i+1} / ${S.length}</div>`;
+  el.innerHTML = html;
+  deck.appendChild(el);
+});
+</script>
+</body>
+</html>
