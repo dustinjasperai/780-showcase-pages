@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Physics of a Flawless Install — The Luna Method</title>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4efe6;      /* warm cream, from site body bg #E6DFD1 lightened */
+    --panel:#e8e0d2;   /* the brand's actual body background #E6DFD1 */
+    --rule:#d8cebd;    /* hairline, warm cream tone */
+    --ink:#1e1a17;     /* brand black text */
+    --accent:#7e5a6b;  /* muted mauve, from the brand name "Luna & Mauve" */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:'PT Serif',Georgia,serif;-webkit-font-smoothing:antialiased}
+  .stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:6vh 7vw}
+  .slide{display:none;width:100%;max-width:1040px}
+  .slide.on{display:block;animation:f .4s ease}
+  @keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .k{font-size:.82rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.4rem}
+  h1{font-family:'Gilda Display',Georgia,serif;font-weight:400;font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.06;letter-spacing:-.01em}
+  h2{font-family:'Gilda Display',Georgia,serif;font-weight:400;font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.12}
+  .accent{color:var(--accent)}
+  .lead{font-size:clamp(1.1rem,1.7vw,1.5rem);line-height:1.55;margin-top:1.6rem;max-width:46ch;color:#4a443d}
+  .meta{margin-top:2.4rem;font-size:1rem;letter-spacing:.04em;color:var(--accent);font-weight:700}
+  .rule{height:1.5px;background:var(--rule);border:0;margin:2rem 0;max-width:120px}
+  ul{list-style:none;margin-top:1.8rem;max-width:52ch}
+  li{position:relative;padding-left:2.2rem;margin-bottom:1.2rem;font-size:clamp(1.05rem,1.5vw,1.35rem);line-height:1.5}
+  li::before{content:'';position:absolute;left:0;top:.55em;width:11px;height:11px;border:2px solid var(--accent);border-radius:50%}
+  .big{font-family:'Gilda Display',Georgia,serif;font-size:clamp(3rem,8vw,6rem);line-height:1;color:var(--accent)}
+  .partnum{font-family:'Gilda Display',Georgia,serif;font-size:clamp(1rem,1.4vw,1.2rem);letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+  .card{background:var(--panel);border-radius:18px;padding:clamp(1.6rem,3vw,2.6rem);margin-top:1.8rem}
+  .disc{font-size:.9rem;color:#6f685f;line-height:1.5;margin-top:2rem;max-width:60ch}
+  .nav{position:fixed;bottom:22px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:16px;z-index:10}
+  .dots{display:flex;gap:7px;flex-wrap:wrap;max-width:60vw;justify-content:center}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--rule);cursor:pointer}
+  .dot.on{background:var(--accent)}
+  .arrow{background:var(--panel);border:1.5px solid var(--rule);color:var(--ink);border-radius:100px;padding:8px 16px;font-family:'PT Serif',serif;font-size:.9rem;cursor:pointer}
+  .cnt{position:fixed;top:20px;right:26px;font-size:.8rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+  .brand{position:fixed;top:20px;left:26px;font-family:'Gilda Display',serif;font-size:1rem;letter-spacing:.04em;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="brand">The Luna Method</div>
+<div class="cnt" id="cnt"></div>
+<div class="stage" id="stage"></div>
+<div class="nav">
+  <button class="arrow" onclick="go(-1)">Prev</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" onclick="go(1)">Next</button>
+</div>
+<script>
+const S = [
+  {t:'title', k:'A live masterclass for licensed stylists',
+   h:'The Physics of a <span class="accent">Flawless Install</span>',
+   s:'Why the tutorial never fits your client, and how to engineer a safe, predictable result on any head.',
+   meta:'With Ashlee Risko Leeper · The Luna Method'},
+
+  {t:'promise', k:'What you will leave knowing',
+   h:'One hour. A different way to see a head of hair.',
+   pts:['Why rows slip, show, or damage, and what actually holds them',
+        'How to place a row for the head in your chair, not the demo',
+        'The no glue, no tape, no tension method clients ask for by name',
+        'What a predictable result is worth to a premium price']},
+
+  {t:'who', k:'Who this is for',
+   h:'The stylist who is done guessing.',
+   s:'Licensed stylists who already do hair and want extensions to become their most trusted, highest margin service, without the refunds and redos.'},
+
+  {t:'trap', k:'The trap',
+   h:'You were taught to <span class="accent">copy</span> a technique.',
+   s:'So when the client in your chair does not match the tutorial, finer hair, a cowlick, a sensitive scalp, you are left improvising. More hair. Tighter rows. Hope.'},
+
+  {t:'reframe', k:'The reframe',
+   h:'Hair does not copy. It responds.',
+   s:'Every head answers to the same forces. Learn the forces and you stop memorizing one method and start customizing for the person in front of you.'},
+
+  {t:'part', num:'Part One', h:'Why the tutorial never fits'},
+
+  {t:'pillar', k:'Part One',
+   h:'The three forces every install fights',
+   pts:['Tension: the silent cause of breakage and sore scalps',
+        'Weight: where the hair pulls and why placement decides it',
+        'Placement: why a row sits, slips, or shows on a given head']},
+
+  {t:'pillar', k:'Part One',
+   h:'What a wrong install really costs',
+   pts:['Refunds and free redos that eat the booking',
+        'A client who quietly never rebooks',
+        'The review you cannot undo',
+        'Your own hands, cramped from fighting the method']},
+
+  {t:'part', num:'Part Two', h:'The Luna Method'},
+
+  {t:'pillar', k:'Part Two · Pillar one',
+   h:'No glue. No tape. No tension.',
+   s:'A patent pending, sewn foundation that protects the natural hair and the scalp. Safety is not a feature here. It is the method.'},
+
+  {t:'pillar', k:'Part Two · Pillar two',
+   h:'Row engineering',
+   s:'You will see how to read a head and engineer each row for it, so the same flawless result repeats on fine hair, thick hair, and everything between.'},
+
+  {t:'pillar', k:'Part Two · Pillar three',
+   h:'Read the hair before you touch it',
+   s:'Density, growth pattern, lifestyle. The two minutes of reading that decide whether an install lasts twelve weeks or fails in three.'},
+
+  {t:'pillar', k:'Part Two · Pillar four',
+   h:'Competency, not video completion',
+   s:'Understanding beats memorizing. When you know why a thing works, you can solve the client you have never seen before, on the spot.'},
+
+  {t:'principle', k:'The principle',
+   h:'Solve problems. Do not <span class="accent">memorize</span> solutions.',
+   s:'A memorized method breaks the moment the client is different. A principle you understand bends to fit every one of them.'},
+
+  {t:'part', num:'Part Three', h:'What predictable looks like'},
+
+  {t:'principle', k:'Part Three',
+   h:'Premium is not a method. It is <span class="accent">predictability</span>.',
+   s:'The stylists who charge the most are rarely the flashiest. They are the ones who can promise a flawless, safe result and deliver it every single time.'},
+
+  {t:'credibility', k:'Why listen to me',
+   h:'Ashlee Risko Leeper',
+   pts:['Founder of The Luna Method, a patent pending extension system',
+        'Trained more than 3,000 stylists, online and in person',
+        'Built the method around the physics, not a trend',
+        'Teaches so you can customize, not just copy']},
+
+  {t:'path', k:'What comes next',
+   h:'How you get certified',
+   pts:['Online certification you can start from home',
+        'Two day, hands on, small group classes across states',
+        'One to one mentorship for a fully custom path',
+        'Six to twelve months of feedback from me after you finish']},
+
+  {t:'recap', k:'In one hour you saw',
+   h:'A safer install, a repeatable result, a premium service.',
+   s:'That is the whole method in a sentence: understand the forces, engineer the row, and the predictability becomes your brand.'},
+
+  {t:'cta', k:'Your next step',
+   h:'Come learn Luna in person.',
+   s:'If the method is the way you want to work, the next step is a certification class. Pick the format that fits you and reserve your place.',
+   disc:'This masterclass is education for working stylists. No specific income or business result is guaranteed. Results vary based on your skill, market, and the work you put in. Always follow your local licensing and safety requirements.'}
+];
+
+const stage = document.getElementById('stage');
+const dots = document.getElementById('dots');
+const cnt = document.getElementById('cnt');
+let i = 0;
+
+function slideHTML(d){
+  let inner = '';
+  if(d.k) inner += '<div class="k">'+d.k+'</div>';
+  if(d.num) inner += '<div class="partnum">'+d.num+'</div><hr class="rule">';
+  if(d.h) inner += (d.t==='part' ? '<h2>'+d.h+'</h2>' : '<h1>'+d.h+'</h1>');
+  if(d.s) inner += '<p class="lead">'+d.s+'</p>';
+  if(d.pts){ inner += '<ul>'; d.pts.forEach(p=> inner += '<li>'+p+'</li>'); inner += '</ul>'; }
+  if(d.meta) inner += '<div class="meta">'+d.meta+'</div>';
+  if(d.disc) inner += '<p class="disc">'+d.disc+'</p>';
+  return '<div class="slide on">'+inner+'</div>';
+}
+function render(){
+  stage.innerHTML = slideHTML(S[i]);
+  cnt.textContent = (i+1)+' / '+S.length;
+  dots.innerHTML = S.map((_,j)=>'<span class="dot'+(j===i?' on':'')+'" onclick="jump('+j+')"></span>').join('');
+}
+function go(n){ i = Math.max(0, Math.min(S.length-1, i+n)); render(); }
+function jump(n){ i = n; render(); }
+document.addEventListener('keydown', e=>{ if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
+render();
+</script>
+</body>
+</html>
