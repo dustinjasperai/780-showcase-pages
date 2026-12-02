@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redline Like a Lawyer — Megan Shapiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Raleway:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a0d14;        /* her black mixed with brand pink rgb(189,0,106) */
+    --panel:#241019;
+    --rule:#3a1c2b;
+    --ink:#f3efec;
+    --muted:#b19aa6;
+    --accent:#ff1493;    /* her signature deep pink, brand.json 68 uses */
+    --accent2:#e30e81;   /* her link pink */
+    --serif:'Gentium Book Plus', Georgia, serif;
+    --sans:'Raleway', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+  #deck{height:100vh;width:100vw;position:relative}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+    padding:7vh 9vw;opacity:0;transition:opacity .3s ease}
+  .slide.on{display:flex;opacity:1}
+  .kicker{font-family:var(--sans);font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+    font-size:.72rem;color:var(--accent);margin-bottom:1.6rem}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.01em}
+  h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4vw,3rem);line-height:1.1;margin-bottom:1.4rem}
+  .sub{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:clamp(1.1rem,2.2vw,1.6rem);margin-top:1.6rem;max-width:46ch}
+  p.body{font-size:clamp(1.05rem,1.8vw,1.45rem);line-height:1.5;max-width:52ch;color:var(--ink)}
+  p.body + p.body{margin-top:1rem}
+  .lede{color:var(--muted)}
+  ul{list-style:none;margin-top:1rem;max-width:54ch}
+  li{position:relative;padding-left:1.8rem;margin:.75rem 0;font-size:clamp(1rem,1.7vw,1.35rem);line-height:1.45}
+  li::before{content:"";position:absolute;left:0;top:.55em;width:1.1rem;height:3px;background:var(--accent);
+    transform:skewX(-20deg)}
+  .big{font-family:var(--serif);font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;max-width:20ch}
+  .big .hl{color:var(--accent);font-style:italic}
+  .clause .tag{font-family:var(--sans);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.5rem}
+  .own{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.6rem;max-width:62ch}
+  .own .cell{border-left:3px solid var(--accent);padding:.4rem 0 .4rem 1rem}
+  .own .letter{font-family:var(--serif);font-size:2.4rem;color:var(--accent);line-height:1}
+  .own .name{font-weight:700;margin:.3rem 0}
+  .own .desc{color:var(--muted);font-size:.95rem;line-height:1.35}
+  .num{font-family:var(--serif);color:var(--rule);font-size:6rem;line-height:.8;position:absolute;top:6vh;right:9vw}
+  .footer{position:absolute;bottom:3.5vh;left:9vw;right:9vw;display:flex;justify-content:space-between;
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a6670;font-family:var(--sans)}
+  .disclaimer{color:#7a6670;font-size:.85rem;line-height:1.5;max-width:56ch;margin-top:1.8rem;font-family:var(--sans)}
+  .cta-line{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.9rem);color:var(--accent);margin-top:1.4rem}
+  .nav{position:absolute;bottom:3.2vh;right:9vw;z-index:5;display:flex;gap:.5rem;align-items:center}
+  .nav button{background:var(--panel);border:1px solid var(--rule);color:var(--ink);font-family:var(--sans);
+    font-size:1rem;width:2.4rem;height:2.4rem;border-radius:999px;cursor:pointer}
+  .nav button:hover{border-color:var(--accent);color:var(--accent)}
+  .count{color:var(--muted);font-size:.8rem;letter-spacing:.1em}
+  .progress{position:absolute;top:0;left:0;height:3px;background:var(--accent);width:0;transition:width .3s ease;z-index:6}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div id="deck"></div>
+<div class="nav">
+  <span class="count" id="count"></span>
+  <button id="prev" aria-label="Previous">&lsaquo;</button>
+  <button id="next" aria-label="Next">&rsaquo;</button>
+</div>
+
+<script>
+const S=[
+  {t:'title', k:'A masterclass for subcontractors', h:'Redline Like a Lawyer',
+   sub:'The five contract clauses quietly draining subcontractor profit, and how to OWN them before you sign.',
+   foot:['Megan Shapiro, Esq.','Construction Contract Coach']},
+
+  {t:'content', k:'Who this is for', h:'You do the work. The contract decides if you keep the money.',
+   b:['If you run a trade or a subcontracting business, you have almost certainly signed a prime or GC contract the way it was handed to you. Scope, payment, risk, all written by the other side, all pointed downhill at you.',
+      'This hour is about reading that document the way the lawyer on the other side reads it.']},
+
+  {t:'statement', k:'The real reframe',
+   big:'Most jobs don’t lose money on the jobsite. They lose it the day the <span class="hl">contract gets signed.</span>'},
+
+  {t:'content', k:'Part one · the core problem', h:'A subcontract is a risk-transfer document first, a work order second.',
+   b:['Every clause answers one question: when something goes wrong, who pays. Written untouched, the answer is almost always you. The margin you bid is real only if the contract lets you keep it.',
+      'You do not need a lawyer in the room for every job. You need to know where the money leaks.']},
+
+  {t:'list', k:'The five leaks', h:'Five clauses do most of the damage.',
+   pts:['Pay-when-paid and billing traps','Change orders and scope creep','Indemnity and third-party liability','Delay and disruption','Termination for convenience']},
+
+  {t:'clause', num:'01', tag:'Pay-when-paid', h:'You financed the job. You might not get paid for it.',
+   b:['A pay-when-paid or pay-if-paid clause moves the owner’s non-payment risk onto you. If the money never comes down the chain, the clause can say you never get paid, even though the work is in the ground.',
+      'The redline: turn an open-ended condition into a defined, time-bound payment obligation.']},
+
+  {t:'clause', num:'02', tag:'Change orders · scope creep', h:'Free work has a paper trail. So should paid work.',
+   b:['Loose change-order language lets extra scope arrive by email, by field direction, by "just handle it." If the contract requires written authorization before you proceed, you have leverage. If it doesn’t, you have a dispute.',
+      'The redline: define what a change is, who can authorize it, and how fast it gets priced.']},
+
+  {t:'clause', num:'03', tag:'Indemnity', h:'You can be made to pay for a mistake that was never yours.',
+   b:['Broad indemnity language can push liability for other parties’ negligence onto your shoulders and your policy. It is one of the most expensive clauses in the document and one of the least read.',
+      'The redline: narrow indemnity to your own work, your own fault, your own share.']},
+
+  {t:'clause', num:'04', tag:'Delay · disruption', h:'The schedule slips. The question is who eats the cost.',
+   b:['No-damages-for-delay language can leave you absorbing the cost of a delay you did not cause. Without a path to time and money, every slip on the project is a silent withdrawal from your margin.',
+      'The redline: preserve your right to an extension and to the cost of someone else’s delay.']},
+
+  {t:'clause', num:'05', tag:'Termination for convenience', h:'They can end the job for no reason. Make sure you land whole.',
+   b:['Termination for convenience lets the other side walk away without cause. The only protection is what the clause pays you when they do: your costs to date, your demobilization, and a fair piece of the work you were promised.',
+      'The redline: define exactly what you are owed on the way out.']},
+
+  {t:'own', k:'Part two · the method', h:'The OWN Approach',
+   b:['Three moves turn a stack of legalese into a contract you can actually negotiate.'],
+   own:[{l:'O',name:'Optimize',d:'Redline the provisions so they reflect the real project, not the other side’s wish list.'},
+        {l:'W',name:'Weigh',d:'Score each clause by risk, leverage, and downstream impact so you know what to fight for.'},
+        {l:'N',name:'Negotiate',d:'Communicate the changes strategically, so the redline lands instead of stalling the job.'}]},
+
+  {t:'content', k:'Optimize', h:'Mark up the document before it marks up your margin.',
+   b:['Optimize is the redline pass. You read for the five leaks, strike the language that shifts risk onto you, and write in terms that match how the work actually runs.',
+      'A clean copy is not the goal. A fair one is.']},
+
+  {t:'content', k:'Weigh', h:'Not every clause is worth the fight.',
+   b:['Weigh is where judgment comes in. You rank the changes by how much risk they carry, how much leverage you hold on this job, and what each one costs you downstream. You go in knowing your must-haves and your trades.']},
+
+  {t:'content', k:'Negotiate', h:'A redline only works if the other side says yes.',
+   b:['Negotiate is the conversation. You present changes as shared risk management, not as a fight, and you hold your position with the calm of someone who knows exactly what each clause means. That is how a sub gets taken seriously by a GC’s counsel.']},
+
+  {t:'content', k:'On the signed contract', h:'A sub who reads their own contracts stops bleeding on the ones they sign.',
+   b:['The pay terms get defined. The change orders get documented. The indemnity gets narrowed. Nothing about the work changes. What changes is how much of the money you bid you actually keep.',
+      'You do not become a lawyer. You stop signing like someone who isn’t.']},
+
+  {t:'content', k:'Why me', h:'I read these contracts from the other side of the table for fifteen years.',
+   b:['I am a construction attorney and a partner at Radoslovich Shapiro. I have negotiated and litigated these exact clauses on jobs from small builds to multi-million-dollar developments. Construction Contract Coach is where I teach the trades to do it for themselves.']},
+
+  {t:'statement', k:'The takeaway',
+   big:'Optimize. Weigh. Negotiate. <span class="hl">OWN your contracts.</span>'},
+
+  {t:'cta', k:'Your next step', h:'Bring the OWN Approach to your next contract.',
+   cta:'Work with me, or train your team inside the Construction Contract Academy.',
+   b:['Visit meganshapiro.com to start, grab the OWN Your Contracts Quick-Start Guide, or book a session for your crew.'],
+   disclaimer:'Educational only. This masterclass is general contract education, not legal advice, and does not create an attorney-client relationship. Review your own contracts with qualified counsel. No income, savings, or outcome guarantees are made; results vary by project, trade, and market.'}
+];
+
+const deck=document.getElementById('deck');
+function esc(s){return s;}
+S.forEach(s=>{
+  const el=document.createElement('section');
+  el.className='slide';
+  let html='';
+  if(s.k) html+='<div class="kicker">'+s.k+'</div>';
+  if(s.t==='title'){
+    html+='<h1>'+s.h+'</h1>';
+    if(s.sub) html+='<p class="sub">'+s.sub+'</p>';
+    if(s.foot) html+='<div class="footer"><span>'+s.foot[0]+'</span><span>'+s.foot[1]+'</span></div>';
+  } else if(s.t==='statement'){
+    html+='<p class="big">'+s.big+'</p>';
+  } else if(s.t==='list'){
+    html+='<h2>'+s.h+'</h2><ul>'+s.pts.map(p=>'<li>'+p+'</li>').join('')+'</ul>';
+  } else if(s.t==='clause'){
+    if(s.num) html+='<span class="num">'+s.num+'</span>';
+    html+='<div class="clause"><span class="tag">'+s.tag+'</span><h2>'+s.h+'</h2></div>';
+    (s.b||[]).forEach((p,idx)=>html+='<p class="body'+(idx===s.b.length-1?' lede':'')+'">'+p+'</p>');
+  } else if(s.t==='own'){
+    html+='<h2>'+s.h+'</h2>';
+    (s.b||[]).forEach(p=>html+='<p class="body lede">'+p+'</p>');
+    html+='<div class="own">'+s.own.map(c=>'<div class="cell"><div class="letter">'+c.l+'</div><div class="name">'+c.name+'</div><div class="desc">'+c.d+'</div></div>').join('')+'</div>';
+  } else if(s.t==='cta'){
+    html+='<h2>'+s.h+'</h2>';
+    if(s.cta) html+='<p class="cta-line">'+s.cta+'</p>';
+    (s.b||[]).forEach(p=>html+='<p class="body lede">'+p+'</p>');
+    if(s.disclaimer) html+='<p class="disclaimer">'+s.disclaimer+'</p>';
+  } else { /* content */
+    html+='<h2>'+s.h+'</h2>';
+    (s.b||[]).forEach((p,idx)=>html+='<p class="body'+(idx>0?' lede':'')+'">'+p+'</p>');
+  }
+  el.innerHTML=html;
+  deck.appendChild(el);
+});
+
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const prog=document.getElementById('prog');
+const count=document.getElementById('count');
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  prog.style.width=((i+1)/slides.length*100)+'%';
+  count.textContent=(i+1)+' / '+slides.length;
+}
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('prev').onclick=()=>show(i-1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(i+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);
+});
+show(0);
+</script>
+</body>
+</html>
