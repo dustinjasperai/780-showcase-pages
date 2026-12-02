@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Command the Room — a masterclass with Dave Aizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#fbfbf9;
+    --panel:#0a1624;
+    --ink:#1c2b3a;
+    --ink-soft:#4a5663;
+    --rule:#e6e2d8;
+    --accent:#e29f0d;
+    --accent2:#2176ff;
+  }
+  html,body{height:100%}
+  body{background:var(--panel);font-family:'Montserrat',-apple-system,sans-serif;color:var(--ink);overflow:hidden}
+  .stage{position:fixed;inset:0}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+    padding:9vh 11vw;background:var(--bg)}
+  .slide.on{display:flex}
+  .slide.dark{background:var(--panel);color:#f4f6f9}
+  .kick{font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+  h1{font-family:'Poppins',sans-serif;font-weight:700;font-size:62px;line-height:1.06;letter-spacing:-.015em}
+  h2{font-family:'Poppins',sans-serif;font-weight:600;font-size:44px;line-height:1.12;letter-spacing:-.01em}
+  .lede{font-size:26px;line-height:1.5;color:var(--ink-soft);margin-top:26px;max-width:40ch}
+  .slide.dark .lede{color:#c6cfdb}
+  .big{font-family:'Poppins',sans-serif;font-weight:700;font-size:80px;line-height:1.02;letter-spacing:-.02em}
+  .big .a{color:var(--accent)}
+  .sub{font-size:22px;color:var(--ink-soft);margin-top:30px;max-width:46ch;line-height:1.55}
+  .slide.dark .sub{color:#c6cfdb}
+  ul{list-style:none;margin-top:30px}
+  li{font-size:24px;line-height:1.5;color:var(--ink-soft);margin:16px 0;padding-left:34px;position:relative;max-width:46ch}
+  li::before{content:'';position:absolute;left:0;top:13px;width:14px;height:14px;border-radius:4px;background:var(--accent)}
+  .pill{display:inline-block;font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--panel);background:var(--accent);
+    border-radius:100px;padding:9px 20px;margin-bottom:28px}
+  .num{font-family:'Poppins',sans-serif;font-weight:700;font-size:150px;line-height:1;color:var(--accent);opacity:.9}
+  .row{display:flex;gap:56px;align-items:center;flex-wrap:wrap}
+  .cred{display:grid;grid-template-columns:1fr 1fr;gap:22px 48px;margin-top:34px;max-width:42ch}
+  .cred .n{font-family:'Poppins',sans-serif;font-weight:700;font-size:40px;color:var(--accent)}
+  .cred .l{font-size:18px;color:#c6cfdb;margin-top:4px;line-height:1.4}
+  .signature{font-family:'Poppins',sans-serif;font-weight:600;font-size:22px;color:#f4f6f9;margin-top:18px}
+  .disclaimer{font-size:14px;color:#aeb9c7;margin-top:36px;max-width:54ch;line-height:1.5;font-style:italic}
+  .cta-line{font-family:'Poppins',sans-serif;font-weight:600;font-size:26px;color:var(--accent);margin-top:28px}
+  .brandbar{position:fixed;bottom:22px;left:11vw;font-family:'Poppins',sans-serif;font-size:14px;
+    letter-spacing:.14em;text-transform:uppercase;color:#8a93a1;z-index:5}
+  .nav{position:fixed;bottom:20px;right:28px;font-family:'Poppins',sans-serif;font-size:14px;color:#8a93a1;z-index:5}
+  .three{display:flex;gap:20px;margin-top:40px;flex-wrap:wrap}
+  .three .c{flex:1;min-width:210px;border:2px solid #d8d2c6;border-radius:16px;padding:26px 24px}
+  .three .c .t{font-family:'Poppins',sans-serif;font-weight:700;font-size:26px;color:var(--panel)}
+  .three .c .d{font-size:17px;color:var(--ink-soft);margin-top:10px;line-height:1.45}
+  .three .c.gold{background:var(--accent);border-color:var(--accent)}
+  .three .c.gold .d{color:#3a2e12}
+  .three .c.navy{background:var(--panel);border-color:var(--panel)}
+  .three .c.navy .t{color:#fff}
+  .three .c.navy .d{color:#c6cfdb}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="brandbar">Dave Aizer · daveaizer.com</div>
+<div class="nav"><span id="pos">1</span> / <span id="tot"></span> · use arrow keys</div>
+<script>
+const S = [
+  {t:'title', dark:true, kick:'A live masterclass with Dave Aizer',
+    big:'Command the <span class="a">Room</span>.',
+    sub:'Executive presence the way a live television host performs it. On camera, on stage, under pressure, in real time.'},
+  {t:'point', kick:'Who this is for', h:'You got promoted for being good at the work.',
+    sub:'Now you are judged on how you communicate it. In the boardroom, on the keynote stage, on camera, and in the moment a hard question lands. This is for executives, founders and leaders who have to be the one speaking.'},
+  {t:'point', kick:'The trap', h:'Nobody ever trained you to perform live.',
+    sub:'You were trained to be right. Being right and being compelling are two different skills, and the second one is the one the room remembers. Most leaders have had zero coaching on it, so they white-knuckle through it and call it nerves.'},
+  {t:'title', dark:true, kick:'The reframe',
+    big:'It is not stage fright.<br>It is a <span class="a">skill gap</span>.',
+    sub:'Freezing on camera is not a personality flaw and it is not permanent. It is what untrained delivery feels like. Trained delivery feels completely different, and it is learnable in weeks, not years.'},
+  {t:'section', dark:true, kick:'Part One', h:'Why great talks feel rare'},
+  {t:'point', kick:'The core problem', h:'Information got cheap. Presence did not.',
+    sub:'A room can read a slide on its own. What it cannot do on its own is feel something and decide to act. That is the part that is still entirely human, and it is the part no one trains you for.'},
+  {t:'point', kick:'The core problem', h:'The room decides in your first 30 seconds.',
+    sub:'Long before your best point, people have already judged whether you own the space. Most speakers spend their prep on the content and almost none on the thing that is actually being graded.'},
+  {t:'point', kick:'The core problem', h:'Your worst 20 seconds become the whole memory.',
+    sub:'One freeze, one lost train of thought, one question that rattles you, and that is the clip people replay in their heads afterward. Untrained speakers have no way to recover in the moment, so the stumble defines the talk.'},
+  {t:'section', dark:true, kick:'Part Two', h:'The method: Preparation, Poise, Performance'},
+  {t:'pillar', n:'01', h:'Preparation', sub:'You build a talk, you do not wing it.',
+    items:['Open with a first 30 seconds you know cold','Read the audience before you write a word','Plan the one story they will repeat later','Rehearse out loud, on your feet, not in your head']},
+  {t:'pillar', n:'02', h:'Poise', sub:'Train the nerves and the body, on purpose.',
+    items:['Breathing and pacing that settle you in real time','Presence that holds when the room goes quiet','Q and A and the hostile question without losing your footing','Recover from a stumble so fast no one clocks it']},
+  {t:'pillar', n:'03', h:'Performance', sub:'Deliver like a broadcaster, live.',
+    items:['Energy and pacing that carry a room, not just a point','Storytelling that lands instead of informs','Body language and eye contact that read as certainty','Reading the room and adjusting while you are in it']},
+  {t:'section', dark:true, kick:'Part Three', h:'What a trained speaker actually does differently'},
+  {t:'point', kick:'What changes', h:'You stop performing and start connecting.',
+    sub:'When the preparation is done and the nerves are trained, your attention is finally free to be on the people in the room instead of on yourself. That is the moment speaking stops feeling like a threat and starts feeling like a tool.'},
+  {t:'beforeafter', kick:'Before and after', h:'The same person, trained.',
+    before:'Reads the slides. Races to the end. Dreads the Q and A. Hopes it went fine.',
+    after:'Owns the first 30 seconds. Tells one story that sticks. Welcomes the hard question. Knows it landed.',
+    sub:'None of that is talent. It is the three moves, rehearsed with feedback until they are yours.'},
+  {t:'cred', dark:true, kick:'Why me', h:'I have done this live for 25 years.',
+    stats:[['25+ yrs','hosting live television, unscripted, on camera'],['5,000+','professionals and teams coached'],['Live TV','morning news, national shows, red-carpet hosting'],['Teams','leaders from Bacardi, Postmates and MassMutual']],
+    sub:'I did not learn this from a book. I learned it doing it live, every day, where there is no second take. That is how I teach it.'},
+  {t:'point', kick:'The whole method, in one line', h:'Prepare it. Hold your poise. Perform it.',
+    sub:'Build the talk instead of winging it. Train the body so nerves do not run the show. Deliver like someone who has done it a thousand times, because by then you have rehearsed it like one.'},
+  {t:'cta', dark:true, kick:'Your next step', h:"Let's build your presence.",
+    sub:'If you have a keynote, a media hit, a board presentation or an all-hands coming up, we can start there. The first step is a complimentary 30-minute strategy call where we find exactly what to work on.',
+    ctaLine:'Book your complimentary strategy call at daveaizer.com',
+    name:'Dave Aizer',
+    disclaimer:'This masterclass is educational. No specific result is guaranteed. Results vary and depend on your own practice and circumstances.'}
+];
+
+function slideHTML(s){
+  const dark = s.dark ? ' dark' : '';
+  switch(s.t){
+    case 'title': return `<div class="slide${dark}">
+      <div class="kick">${s.kick}</div>
+      <div class="big">${s.big}</div>
+      <div class="sub">${s.sub}</div></div>`;
+    case 'section': return `<div class="slide${dark}">
+      <div class="kick">${s.kick}</div><h1>${s.h}</h1></div>`;
+    case 'point': return `<div class="slide${dark}">
+      <div class="kick">${s.kick}</div><h2>${s.h}</h2>
+      <div class="lede">${s.sub}</div></div>`;
+    case 'pillar': return `<div class="slide${dark}">
+      <div class="row"><div class="num">${s.n}</div>
+        <div><div class="pill">Pillar ${s.n}</div><h2>${s.h}</h2>
+        <div class="sub" style="margin-top:18px">${s.sub}</div></div></div>
+      <ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
+    case 'beforeafter': return `<div class="slide${dark}">
+      <div class="kick">${s.kick}</div><h2>${s.h}</h2>
+      <div class="three">
+        <div class="c navy"><div class="t">Before</div><div class="d">${s.before}</div></div>
+        <div class="c gold"><div class="t">After</div><div class="d">${s.after}</div></div></div>
+      <div class="sub">${s.sub}</div></div>`;
+    case 'cred': return `<div class="slide${dark}">
+      <div class="kick">${s.kick}</div><h2>${s.h}</h2>
+      <div class="cred">${s.stats.map(st=>`<div><div class="n">${st[0]}</div><div class="l">${st[1]}</div></div>`).join('')}</div>
+      <div class="sub">${s.sub}</div></div>`;
+    case 'cta': return `<div class="slide${dark}">
+      <div class="kick">${s.kick}</div><h1>${s.h}</h1>
+      <div class="sub">${s.sub}</div>
+      <div class="cta-line">${s.ctaLine}</div>
+      <div class="signature">${s.name}</div>
+      <div class="disclaimer">${s.disclaimer}</div></div>`;
+  }
+  return '';
+}
+
+const stage = document.getElementById('stage');
+stage.innerHTML = S.map(slideHTML).join('');
+const slides = Array.from(stage.querySelectorAll('.slide'));
+document.getElementById('tot').textContent = slides.length;
+let i = 0;
+function show(n){
+  i = Math.max(0, Math.min(slides.length-1, n));
+  slides.forEach((el,x)=>el.classList.toggle('on', x===i));
+  document.getElementById('pos').textContent = i+1;
+}
+show(0);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') show(i+1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') show(i-1);
+});
+document.addEventListener('click',()=>show(i+1));
+</script>
+</body>
+</html>
