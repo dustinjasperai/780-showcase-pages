@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Composed Room | We Are Funny Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3fb;        /* from brand #f5f0fd pale-lavender panel */
+    --panel:#ffffff;
+    --ink:#2f2847;       /* brand dominant indigo (uses 84) */
+    --muted:#6a6482;
+    --rule:#2f2847;
+    --accent:#01b1c9;    /* brand teal/cyan (uses 83) */
+    --display:'Roboto',system-ui,sans-serif;
+    --body:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #stage{width:100vw;height:100vh;position:relative}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;
+    justify-content:center;padding:7vh 9vw;animation:fade .4s ease}
+  .slide.on{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .kicker{font-family:var(--display);font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;font-size:.78rem;color:var(--accent);margin-bottom:1.1rem}
+  h1{font-family:var(--display);font-weight:900;font-size:clamp(2rem,5.4vw,4rem);
+    line-height:1.04;letter-spacing:-.015em}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.8vw,2.7rem);
+    line-height:1.1;letter-spacing:-.01em;margin-bottom:1.4rem}
+  p{font-size:clamp(1.05rem,1.9vw,1.5rem);line-height:1.5;max-width:30ch;color:var(--ink)}
+  p.lead{max-width:34ch}
+  .big{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.32;max-width:24ch;font-weight:700}
+  .sub{color:var(--muted);font-size:clamp(1rem,1.7vw,1.3rem);margin-top:1.1rem;max-width:34ch}
+  ul{list-style:none;margin-top:.6rem}
+  li{font-size:clamp(1.05rem,1.9vw,1.45rem);line-height:1.45;padding:.55rem 0 .55rem 1.6rem;
+    position:relative;border-top:1px solid #e7e1f2;max-width:36ch}
+  li:first-child{border-top:none}
+  li::before{content:"";position:absolute;left:0;top:1.15rem;width:.7rem;height:.7rem;
+    background:var(--accent);border-radius:2px}
+  .pillar{font-family:var(--display);font-weight:700;color:var(--ink)}
+  .pillar b{color:var(--accent)}
+  .mic{display:inline-block;width:54px;height:54px;border-radius:50%;
+    background:var(--accent);position:relative;margin-bottom:1.6rem}
+  .mic::after{content:"";position:absolute;left:50%;top:48px;width:6px;height:34vh;
+    max-height:150px;background:var(--ink);transform:translateX(-50%)}
+  .tag{font-family:var(--display);font-weight:700;color:var(--muted);
+    letter-spacing:.04em;font-size:.95rem}
+  .panel{background:var(--panel);border:1px solid #e7e1f2;border-radius:14px;
+    padding:clamp(1.4rem,3vw,2.4rem);max-width:40ch;box-shadow:0 10px 40px rgba(47,40,71,.07)}
+  .num{font-family:var(--display);font-weight:900;font-size:clamp(3rem,9vw,6rem);
+    color:var(--accent);line-height:.9}
+  .foot{position:absolute;left:9vw;bottom:4.5vh;font-family:var(--display);
+    font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rule{width:66px;height:4px;background:var(--accent);margin:1.4rem 0;border-radius:2px}
+  .disc{font-size:.9rem;color:var(--muted);max-width:52ch;margin-top:1.4rem;line-height:1.4}
+  .cta-line{font-family:var(--display);font-weight:800;color:var(--accent);
+    font-size:clamp(1.2rem,2.6vw,1.9rem);margin-top:1rem}
+  #nav{position:fixed;right:18px;bottom:16px;font-family:var(--display);font-size:.82rem;
+    color:var(--muted);user-select:none}
+  #bar{position:fixed;left:0;top:0;height:4px;background:var(--accent);width:0;transition:width .3s}
+  .hint{position:fixed;left:18px;bottom:16px;font-size:.74rem;color:var(--muted);font-family:var(--display)}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"></div>
+<div id="nav"></div>
+<div class="hint">Use arrow keys</div>
+<script>
+const S=[
+  {t:'title'},
+  {t:'promise',k:'The promise',h2:'What you walk out with',
+   list:['A way to stay in command when a conversation goes off-script',
+         'A method to reset after a setback so it never reaches the next room',
+         'The read on a room that turns nerves into authority']},
+  {t:'audience',k:'For the room that decides it',h2:'This is for the people whose words carry the weight',
+   list:['Partners, directors and team leaders in law, accountancy and insurance',
+         'People, culture and L&D leads shaping how teams show up',
+         'Client-facing and sales teams working under real pressure']},
+  {t:'trap',k:'The trap',big:'You mastered the technical craft. Nobody trained you for the live room.',
+   sub:'The pitch, the hard question, the silence after your number. That is the moment the work is won or lost, and it is the one moment no one rehearsed you for.'},
+  {t:'reframe',k:'The reframe',big:'The most expensive skill gap in professional services is not knowledge. It is composure.',
+   sub:'The best prepared person in the room can still lose it the second the room turns.'},
+  {t:'part1',k:'Part one',h2:'Why competence collapses under live pressure',
+   list:['The off-script moment: one unplanned question and the whole plan leaves the building',
+         'Carryover: a bad exchange poisons the next three conversations',
+         'Nerves get read as a lack of authority, even when you know more than anyone in the room']},
+  {t:'part1b',k:'Part one',big:'A comedian cannot pause the room, reread their notes, or email a follow up.',
+   sub:'They have seconds, a live audience, and no second take. So the craft that holds them up is the purest version of the skill you actually need.'},
+  {t:'part1c',k:'Part one',num:'1 take',big:'There is only ever one take in the room that matters.',
+   sub:'Every high-stakes conversation is live. The question is whether you trained for live, or only for the version on paper.'},
+  {t:'method',k:'The method',h2:'What a comedian knows that most professionals were never told',
+   sub:'Across 1,800 live shows I watched roughly 7,000 performers learn one thing: how to stay in command of a room of strangers. Nobody here is asked to perform stand-up. We teach the craft underneath it.'},
+  {t:'p1',k:'Pillar 01',h2:'BOMB PROOF',big:'Reset after the setback so it never reaches the next call.',
+   sub:'How a performer survives a cold room, drops the carryover, and walks into the next moment with steady energy and judgement.'},
+  {t:'p1b',k:'Pillar 01 in practice',big:'The bad exchange is over the moment you decide it is.',
+   sub:'A repeatable reset the room cannot see, so your energy and judgement stay level across a long, high-volume day.'},
+  {t:'p2',k:'Pillar 02',h2:'Confident Client Engagement',big:'Authority, a read on the room, and a clean recovery from the question you did not see coming.',
+   sub:'Showing up with presence, building trust faster, and sounding like yourself under pressure rather than like a script.'},
+  {t:'p2b',k:'Pillar 02 in practice',big:'The unexpected question is not the threat. Fumbling it is.',
+   sub:'How to take the hard question, hold the room, and answer like someone in command rather than someone caught out.'},
+  {t:'p3',k:'Pillar 03',h2:'Developing Stronger Ideas',big:'Comedy has the fastest feedback loop there is. Borrow it.',
+   sub:'A practical way to find, test and sharpen the message so the work is stronger before it ever reaches the room.'},
+  {t:'p4',k:'Pillar 04',h2:'The Levity Works',big:'Used well, lightness is not the opposite of serious. It is how trust moves faster.',
+   sub:'How appropriate warmth and timing lower defensiveness, open a room, and make the hard conversation land.'},
+  {t:'part3',k:'Part three',h2:'What changes in the room',
+   list:['The hard question becomes a moment you own, not one you dread',
+         'A setback stays in the last conversation instead of following you into the next',
+         'Presence reads as authority, and the room leans in',
+         'Your team sounds human, which is what clients actually buy']},
+  {t:'part3b',k:'Part three',big:'Clients do not buy flawless. They buy the person who stays composed when it is not.',
+   sub:'That is the moment that earns the trust, and it is a trainable craft, not a personality you were either born with or not.'},
+  {t:'whyme',k:'Why this, from here',h2:'A front-row seat to exactly this',
+   sub:'Twenty-five years across BBC journalism, television production and live comedy, and fifteen years producing more than 1,800 shows. A front row seat to what creates ease between one person and a room full of strangers, now built into a method for teams.'},
+  {t:'recap',k:'The one idea to keep',big:'Train for the live room, because the live room is where the work is actually won.',
+   sub:'Everything else you already have. This is the piece nobody handed you.'},
+  {t:'cta',disc:'Educational content only. This masterclass teaches communication skills. No specific business, revenue or client result is guaranteed. Results vary by team and context.'}
+];
+const stage=document.getElementById('stage');
+S.forEach((s,i)=>{
+  const d=document.createElement('div');d.className='slide';
+  if(s.t==='title'){
+    d.innerHTML=`<div class="mic"></div>
+      <div class="kicker">We Are Funny Project &middot; A live masterclass</div>
+      <h1>The Composed Room</h1>
+      <div class="rule"></div>
+      <p class="lead">What 1,800 comedy nights teach about staying in command when the conversation matters most.</p>
+      <div class="foot">Presented by Alfie Noakes</div>`;
+  } else if(s.t==='cta'){
+    d.innerHTML=`<div class="kicker">Bring it into your rooms</div>
+      <h2>Bring the composed room to your team</h2>
+      <p class="lead">If this is the gap you have been feeling in pitches, client rooms and high-stakes conversations, the workshop is where we build it in.</p>
+      <div class="cta-line">Book a discovery call with We Are Funny Project</div>
+      <p class="disc">${s.disc}</p>
+      <div class="foot">We Are Funny Project &middot; Alfie Noakes</div>`;
+  } else {
+    let inner=`<div class="kicker">${s.k||''}</div>`;
+    if(s.h2) inner+=`<h2>${s.h2}</h2>`;
+    if(s.big) inner+=`<p class="big">${s.big}</p>`;
+    if(s.list){inner+='<ul>'+s.list.map(x=>`<li>${x}</li>`).join('')+'</ul>';}
+    if(s.sub) inner+=`<p class="sub">${s.sub}</p>`;
+    d.innerHTML=inner;
+  }
+  stage.appendChild(d);
+});
+let cur=0;const slides=[...document.querySelectorAll('.slide')];
+const nav=document.getElementById('nav'),bar=document.getElementById('bar');
+function show(n){cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  nav.textContent=(cur+1)+' / '+slides.length;
+  bar.style.width=((cur)/(slides.length-1)*100)+'%';}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){show(cur+1);e.preventDefault();}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1);e.preventDefault();}
+  if(e.key==='Home'){show(0);}if(e.key==='End'){show(slides.length-1);}});
+stage.addEventListener('click',()=>show(cur+1));
+show(0);
+</script>
+</body>
+</html>
