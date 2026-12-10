@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Innovation Partnerships Fail, and the Win-Win Design That Fixes It</title>
+<link href="https://fonts.googleapis.com/css2?family=Neuton:ital,wght@0,400;0,700;0,800;1,400&family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffbee;        /* brand cream */
+  --panel:#f0efeb;     /* brand light ground */
+  --rule:#ccd4d5;      /* brand cool grey */
+  --ink:#161e2a;       /* brand navy */
+  --muted:#595959;     /* brand grey */
+  --accent:#0e595d;    /* brand teal */
+  --flag:#cd1719;      /* brand red, used sparingly */
+  --head:'Neuton',Georgia,serif;
+  --body:'Josefin Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--panel);color:var(--ink);font-family:var(--body)}
+.deck{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
+.slide{background:var(--bg);border:1px solid var(--rule);border-radius:16px;
+  padding:72px 72px;margin:0 0 30px;min-height:560px;display:flex;flex-direction:column;
+  justify-content:center;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(22,30,42,.06)}
+.kick{font-size:15px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+h1{font-family:var(--head);font-weight:800;font-size:60px;line-height:1.05;letter-spacing:-.01em}
+h2{font-family:var(--head);font-weight:700;font-size:44px;line-height:1.1;margin-bottom:10px}
+.sub{font-size:25px;line-height:1.45;color:var(--muted);margin-top:24px;max-width:90%}
+.lede{font-size:30px;line-height:1.4;font-weight:400;max-width:92%}
+.lede .a{color:var(--accent);font-weight:600}
+ul{list-style:none;margin-top:30px}
+li{font-size:24px;line-height:1.4;margin:0 0 20px;padding-left:40px;position:relative}
+li::before{content:'';position:absolute;left:0;top:12px;width:18px;height:18px;border-radius:5px;
+  border:2.5px solid var(--accent)}
+li b{font-weight:600}
+.reframe{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.reframe .kick{color:#8fb7b9}
+.reframe h1{font-size:64px}
+.reframe .sub{color:#d9dee7}
+.part{align-items:flex-start}
+.part .pnum{font-family:var(--head);font-size:150px;font-weight:800;color:var(--accent);opacity:.18;line-height:.8}
+.part h2{font-size:52px;margin-top:10px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.q{border:2px solid var(--accent);border-radius:12px;padding:26px 28px;background:rgba(14,89,93,.05)}
+.q .qt{font-family:var(--head);font-size:28px;font-weight:700;color:var(--accent)}
+.q .qd{font-size:19px;color:var(--muted);margin-top:8px}
+.stat{display:flex;gap:40px;flex-wrap:wrap;margin-top:34px}
+.stat div{flex:1;min-width:180px}
+.stat .n{font-family:var(--head);font-size:52px;font-weight:800;color:var(--accent);line-height:1}
+.stat .l{font-size:19px;color:var(--muted);margin-top:10px}
+.foot{position:absolute;bottom:26px;left:72px;right:72px;display:flex;justify-content:space-between;
+  font-size:14px;letter-spacing:.06em;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+.cta-slide{background:var(--ink);color:var(--bg);border-color:var(--ink);text-align:left}
+.cta-slide .kick{color:#8fb7b9}
+.cta-slide h1{color:var(--bg)}
+.cta-slide .sub{color:#d9dee7}
+.cta-box{margin-top:30px;font-size:26px;font-weight:600;color:var(--bg);background:var(--accent);
+  display:inline-block;padding:16px 30px;border-radius:100px}
+.disc{margin-top:34px;font-size:15px;line-height:1.5;color:#aab4c0;max-width:90%}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const S = [
+  {t:'title', kick:'A live masterclass with Piet Verhoeve, Origanius',
+   h:'Why Innovation Partnerships Fail, and the Win-Win Design That Fixes It',
+   sub:'How to turn promising partners, consortia and ecosystems into real results, on purpose, not by luck.'},
+
+  {t:'who', kick:'Who this is for',
+   h:'You lead innovation across organisations you do not control.',
+   sub:'Innovation managers, open-innovation and R&D leaders, consortium and ecosystem builders who depend on partners to get anything shipped.'},
+
+  {t:'trap', kick:'The trap',
+   h:'Months spent forming the partnership. Then it quietly stalls.',
+   sub:'Proposals get rejected after real effort. A partner disengages halfway. The team loses motivation, and nobody can say exactly where it went wrong.'},
+
+  {t:'reframe', kick:'The shift nobody designed for',
+   h:'Innovation is no longer built. It is composed.',
+   sub:'Solutions now connect many organisations with different incentives. The partnership is not a soft skill around the work. The partnership IS the work.'},
+
+  {t:'part', pnum:'1', kick:'Part one', h:'Why good partnerships fail'},
+
+  {t:'lede', kick:'The hidden cause',
+   h:'Partners fail because they are silently in different modes.',
+   lede:'Three modes of working get called <span class="a">collaboration</span>, and teams rarely say out loud which one they are actually in.'},
+
+  {t:'list', kick:'The three modes', h:'Name the mode before the project, not after it.',
+   items:[
+     '<b>Subcontracting.</b> Transactional. One party defines the problem, the other delivers against a spec.',
+     '<b>Contribution based.</b> Partners bring ingredients, but nobody owns integrating them into one result.',
+     '<b>True collaboration.</b> Partners co-design the solution and share ownership of the uncertainty.']},
+
+  {t:'lede', kick:'The failure',
+   h:'The damage happens in silence.',
+   lede:'One partner thinks it is <span class="a">true collaboration</span>, the other is quietly subcontracting. Both are right about their own mode, and the project breaks on the gap between them.'},
+
+  {t:'part', pnum:'2', kick:'Part two', h:'The Win-Win Canvas'},
+
+  {t:'lede', kick:'The method', h:'Make every goal and boundary explicit, before the shared project exists.',
+   lede:'A practical four step approach: download the canvas, complete it together, analyse it to surface the risks and opportunities, and strengthen the plan before you commit.'},
+
+  {t:'quad', kick:'The Win-Win Canvas', h:'Four honest categories, for every partner.',
+   quads:[
+     {qt:'Must-haves', qd:'The outcomes this partner cannot walk away without.'},
+     {qt:'Nice-to-haves', qd:'Wanted, but not the reason they are at the table.'},
+     {qt:'Not-relevants', qd:'Named out loud so no one wastes effort there.'},
+     {qt:"No-go's", qd:'The lines that, if crossed, end the partnership.'}]},
+
+  {t:'list', kick:'Alignment, in five dimensions', h:'Alignment is built, not assumed.',
+   items:[
+     '<b>Shared ambition</b> and the <b>success criteria</b> each partner is really measured on.',
+     '<b>Constraints</b> and the <b>decision logic</b> you will use when the plan meets reality.',
+     '<b>Interaction rhythm:</b> how often, how deep, and how you handle the inevitable drift.']},
+
+  {t:'part', pnum:'3', kick:'Part three', h:'The Collaboration Blueprint'},
+
+  {t:'lede', kick:'The system', h:'Collaboration that holds under pressure is designed.',
+   lede:'Five pillars turn a hopeful partnership into infrastructure you can rely on when the stakes and the stress rise.'},
+
+  {t:'list', kick:'The five pillars, one', h:'Partners, Alignment, Governance.',
+   items:[
+     '<b>Partners.</b> Chosen deliberately for fit, not convenience or proximity.',
+     '<b>Alignment.</b> Assumptions and expectations made explicit, in the partners own words.',
+     '<b>Governance.</b> Clarity on who decides what, especially under uncertainty.']},
+
+  {t:'list', kick:'The five pillars, two', h:'Interaction, Feedback.',
+   items:[
+     '<b>Interaction.</b> Decoding communication and stress styles so pressure does not become conflict.',
+     '<b>Feedback.</b> Detecting drift early, while it is still a conversation and not a breakdown.',
+     'Together they make collaboration a repeatable capability, not a lucky personality match.']},
+
+  {t:'quad', kick:'What it looks like', h:'From proximity to purposeful collaboration.',
+   quads:[
+     {qt:'Before', qd:'Partners near each other, hoping connection turns into results.'},
+     {qt:'After', qd:'A designed collaboration with explicit goals and governance.'},
+     {qt:'The canvas', qd:'Every partner aligned on must-haves and no-go-s up front.'},
+     {qt:'The blueprint', qd:'Five pillars holding the work together under pressure.'}]},
+
+  {t:'whyme', kick:'Why learn this here', h:'Three decades inside real collaborations.',
+   stats:[
+     {n:'30+', l:'years designing innovation collaborations'},
+     {n:'500+', l:'innovation teams supported, from small projects to 100+ partner ecosystems'},
+     {n:'2x', l:'Best Open Innovation Practice Award, World Open Innovation Conference'}],
+   sub:'Contributor to the ISO 56000 innovation management standard and author of Win-Winnovatie.'},
+
+  {t:'recap', kick:'The one idea', h:'Collaboration is designed, not lucky.',
+   sub:'Name the mode. Fill the canvas. Build on the five pillars. Do that, and promising partners become real, repeatable results.'},
+
+  {t:'cta', kick:'Your next step inside the academy', h:'Go deeper inside The Collaboration Academy.',
+   sub:'Bring the Win-Win Canvas and the Collaboration Blueprint into your own partnerships, with guided practice on your real projects.',
+   box:'The Collaboration Academy, origanius.com',
+   disc:'This masterclass is educational. No specific result or outcome is guaranteed. Results vary by organisation, context and effort. Nothing here is financial, legal or professional advice.'}
+];
+
+const foot = (i)=>`<div class="foot"><span>Origanius &middot; Piet Verhoeve</span><span>${i+1} / ${S.length}</span></div>`;
+function render(){
+  const deck = document.getElementById('deck');
+  deck.innerHTML = S.map((s,i)=>{
+    let inner = '';
+    const kick = s.kick?`<div class="kick">${s.kick}</div>`:'';
+    if(s.t==='title'){inner=`${kick}<h1>${s.h}</h1>${s.sub?`<div class="sub">${s.sub}</div>`:''}`;}
+    else if(s.t==='reframe'){return `<section class="slide reframe">${kick}<h1>${s.h}</h1><div class="sub">${s.sub}</div>${foot(i)}</section>`;}
+    else if(s.t==='part'){inner=`<div class="pnum">${s.pnum}</div>${kick}<h2>${s.h}</h2>`;return `<section class="slide part">${inner}${foot(i)}</section>`;}
+    else if(s.t==='lede'){inner=`${kick}<h2>${s.h}</h2><div class="lede">${s.lede}</div>`;}
+    else if(s.t==='list'){inner=`${kick}<h2>${s.h}</h2><ul>${s.items.map(it=>`<li>${it}</li>`).join('')}</ul>`;}
+    else if(s.t==='quad'){inner=`${kick}<h2>${s.h}</h2><div class="quad">${s.quads.map(q=>`<div class="q"><div class="qt">${q.qt}</div><div class="qd">${q.qd}</div></div>`).join('')}</div>`;}
+    else if(s.t==='whyme'){inner=`${kick}<h2>${s.h}</h2><div class="stat">${s.stats.map(x=>`<div><div class="n">${x.n}</div><div class="l">${x.l}</div></div>`).join('')}</div>${s.sub?`<div class="sub">${s.sub}</div>`:''}`;}
+    else if(s.t==='cta'){return `<section class="slide cta-slide">${kick}<h1>${s.h}</h1><div class="sub">${s.sub}</div><div class="cta-box">${s.box}</div><div class="disc">${s.disc}</div>${foot(i)}</section>`;}
+    else{inner=`${kick}<h2>${s.h}</h2>${s.sub?`<div class="sub">${s.sub}</div>`:''}`;}
+    return `<section class="slide">${inner}${foot(i)}</section>`;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>
