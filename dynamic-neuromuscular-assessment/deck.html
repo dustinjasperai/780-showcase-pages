@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Find the Prime Driver · Dynamic Neuromuscular Assessment · Joseph Schwartz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#ffffff; --panel:#f0f0f0; --rule:#e2e2e2;
+    --acc:#0066ff; --idx:#0066ff; --ink:#191919;
+    --chalk:#f7f8fa; --grey:#555555; --dim:#8a8a8a;
+  }
+  html,body{height:100%}
+  body{background:#e7e8ec;font-family:'Source Sans 3',-apple-system,sans-serif;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+  .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#e7e8ec}
+  .deck{position:relative;width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;background:var(--bg);overflow:hidden}
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease;
+    display:flex;flex-direction:column;justify-content:center;padding:7.2% 8.4%}
+  .slide.active{opacity:1;visibility:visible}
+  .kicker{font-family:'Source Sans 3',sans-serif;font-size:1.02vw;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:2.4vh}
+  h1{font-family:'Spectral',Georgia,serif;font-weight:600;color:var(--ink);line-height:1.17;letter-spacing:-.005em}
+  .t-title h1{font-size:4.2vw;max-width:92%;font-weight:700}
+  .t-normal h1{font-size:3.05vw;max-width:85%}
+  .t-normal .body{font-family:'Source Sans 3',sans-serif;font-size:1.5vw;color:var(--grey);margin-top:2.6vh;max-width:75%;line-height:1.55;font-weight:400}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:1.72vw;color:var(--grey);margin-top:3.2vh;max-width:80%;line-height:1.46;font-weight:400}
+  .t-section{align-items:flex-start}
+  .t-section .idx{font-family:'Source Sans 3',sans-serif;font-size:1.3vw;font-weight:700;color:var(--idx);margin-bottom:2vh;letter-spacing:.16em;text-transform:uppercase}
+  .t-section h1{font-size:4.7vw;max-width:92%}
+  .t-section .rule{width:16vw;height:3px;background:linear-gradient(90deg,var(--acc),transparent);margin-top:3.4vh}
+  .t-dark{background:#191919;align-items:center;text-align:center}
+  .t-dark h1{font-size:3.55vw;max-width:88%;color:var(--chalk);font-weight:600}
+  .t-cta{background:linear-gradient(135deg,#0b2d66 0%,#191919 70%);align-items:center;text-align:center}
+  .t-cta h1{font-size:3.9vw;max-width:86%;color:var(--chalk)}
+  .chips{display:flex;gap:1vw;margin-top:4vh;flex-wrap:wrap;justify-content:center}
+  .chip{border:1.5px solid #5aa0ff;color:#cfe2ff;border-radius:100px;padding:1.3vh 1.7vw;font-family:'Source Sans 3',sans-serif;font-size:1.22vw;font-weight:600}
+  .disc{position:absolute;left:8.4%;right:8.4%;bottom:4.2vh;font-family:'Source Sans 3',sans-serif;font-size:.92vw;color:#cbd4e2;font-style:italic;text-align:center;line-height:1.4}
+  .t-title .disc,.t-normal .disc{text-align:left;color:var(--dim)}
+  .chain-motif{position:absolute;pointer-events:none}
+  .title-chain{right:6.5%;bottom:9%;width:26vw}
+  .corner-chain{right:6%;bottom:7.5%;width:12vw;opacity:.6}
+  .brandline{font-family:'Source Sans 3',sans-serif;font-size:1.28vw;color:var(--grey);margin-top:3.4vh;font-weight:500;letter-spacing:.02em}
+  .brandline b{color:var(--acc);font-weight:700}
+  .hud{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgba(25,25,25,.08);z-index:20}
+  .hud > i{display:block;height:100%;background:var(--acc);width:0;transition:width .35s ease}
+  .count{position:fixed;bottom:14px;right:18px;font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.14em;color:var(--dim);z-index:20;font-weight:600}
+  .brand-foot{position:fixed;bottom:12px;left:18px;font-family:'Source Sans 3',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);z-index:20;font-weight:700}
+  .nav{position:fixed;top:0;bottom:0;width:22%;z-index:15;cursor:pointer}
+  .nav.prev{left:0}.nav.next{right:0;width:78%}
+  .hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);font-family:'Source Sans 3',sans-serif;font-size:11px;color:var(--dim);z-index:20;letter-spacing:.08em;transition:opacity .5s}
+  @media(max-width:640px){
+    .kicker{font-size:2.6vw}.t-title h1{font-size:7.4vw}.t-normal h1{font-size:5.2vw}.t-normal .body{font-size:3vw}
+    .sub{font-size:3.4vw}.t-section h1{font-size:7vw}.t-dark h1{font-size:6vw}
+    .t-cta h1{font-size:6.6vw}.chip{font-size:2.6vw}
+  }
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck"></div></div>
+<div class="nav prev" id="prev"></div>
+<div class="nav next" id="next"></div>
+<div class="hud"><i id="bar"></i></div>
+<div class="count" id="count">01 / 21</div>
+<div class="brand-foot">DNA · Joseph Schwartz</div>
+<div class="hint" id="hint">&rarr; click or arrow keys</div>
+
+<!-- kinetic-chain motif: five linked nodes along one chain, echoing The 5 Primary Kinetic Chains; the lit node is the prime driver -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="chain" viewBox="0 0 300 120">
+  <g fill="none" stroke="#0066ff" stroke-width="2.4" stroke-linecap="round">
+    <path d="M30 60 L90 60 L150 60 L210 60 L270 60" opacity="0.3"/>
+    <circle cx="30" cy="60" r="8" opacity="0.28"/>
+    <circle cx="90" cy="60" r="8" opacity="0.28"/>
+    <circle cx="210" cy="60" r="8" opacity="0.28"/>
+    <circle cx="270" cy="60" r="8" opacity="0.28"/>
+    <circle cx="150" cy="60" r="13" stroke-width="3" opacity="0.95"/>
+    <circle cx="150" cy="60" r="4.5" fill="#0066ff" stroke="none" opacity="0.95"/>
+  </g>
+</symbol>
+</defs></svg>
+
+<script>
+const S = [
+ {t:'title',title:'Find the Prime Driver',sub:'Why the place that hurts is rarely the thing driving it, and how to assess for the one cause instead of chasing the compensations. A live masterclass for manual therapists.',brand:true,chain:'title'},
+ {t:'normal',k:'Who this is for',title:'You can tell there is more going on than the spot your client points to.',body:'You are a hands-on therapist, a bodyworker, massage therapist, physical therapist, chiropractor, or movement coach, and you get results. But some clients keep coming back with the same complaint, and you can feel the real cause is somewhere you have not looked yet.'},
+ {t:'dark',title:'The place that hurts is almost never the place that is driving it.'},
+
+ {t:'section',idx:'Part One',title:'Why Assessment Misleads Us'},
+ {t:'normal',k:'The symptom trap',title:'Chasing the loudest symptom keeps you one step behind the body.',body:'Pain is noisy. It pulls your attention to where it shouts, which is usually downstream of the actual problem. Treat the loud spot and it quiets for a day, then the body routes the same dysfunction somewhere new and the client is back.'},
+ {t:'normal',k:'Secondary compensation',title:'The compensation is distracting you from the prime driver.',body:'The body protects itself by compensating, and those compensations stack. Map them one by one and you can trace symptom to cause, instead of pulling out a compensation the client actually needs and destabilizing the whole system.'},
+ {t:'normal',k:'The testing problem',title:'Manual muscle testing will give you skewed results if you let it.',body:'Manual muscle testing is a powerful read of the nervous system, but your own expectations and the client\'s false positives and negatives distort it. Without a way to account for that, your test reads the compensation, not the cause.'},
+ {t:'dark',title:'If your test is reading the compensation, your correction treats the wrong thing.'},
+
+ {t:'section',idx:'Part Two',title:'The DNA Method'},
+ {t:'normal',k:'The 5 Primary Kinetic Chains',title:'A map of how the body actually loads and moves.',body:'The 5 Primary Kinetic Chains are the kinesiology framework underneath everything in DNA. They give you a shared map for how force travels through the body, so an assessment finding in one region makes sense in the context of the whole chain.'},
+ {t:'normal',k:'Global, Local, Global',title:'Assess the whole, isolate the part, then put it back in context.',body:'Start with a global movement to see how the system behaves. Drop to the local tissue or joint to isolate what is failing. Then return to the global movement to confirm it changed. This is how you vet out dysfunction fast instead of testing everything at random.'},
+ {t:'normal',k:'Map to the driver',title:'Refine the test, map the presentation, then correct the one thing.',body:'DNA runs in three layers. Refine the manual muscle test so you trust what the nervous system is telling you. Map the client\'s unique presentation to its primary cause. Then apply a corrective strategy aimed at the prime driver, not the symptom.'},
+ {t:'normal',k:'Keep the container safe',title:'Displace the old pattern, do not just rip it out.',body:'A compensation is a coping strategy the nervous system chose for a reason. You build safety by displacing it with a better option rather than replacing it with a void, so you never leave a gap the body fills with something equally unhelpful.'},
+ {t:'normal',k:'Work with the body, not against it',title:'Cue the nervous system precisely and let it do the rest.',body:'The SAID principle is your ally in efficiency. When your mapping and your corrective are specific to what the body is adapting to, small, precise input produces lasting change, instead of forcing a result that fades by the next session.'},
+ {t:'dark',title:'When you correct the driver, the compensations let go on their own.'},
+
+ {t:'section',idx:'Part Three',title:'When You Find the Driver'},
+ {t:'normal',k:'In the treatment room',title:'Less guessing, faster to the real cause, results that hold.',body:'You stop chasing symptoms around the body session after session. You find the prime driver, you correct it with intent, and the compensations release. Clients feel the difference, and so does your confidence in what you are seeing.'},
+ {t:'normal',k:'Why Joseph Schwartz',title:'A method built over three decades of hands-on practice.',body:'I have spent more than thirty years in movement and somatic therapy and roughly twenty-five of them using manual muscle testing as a diagnostic strategy. I developed Dynamic Neuromuscular Assessment and The 5 Primary Kinetic Chains out of that work, and I teach it to therapists who want to assess with that same precision.'},
+
+ {t:'section',idx:'Your Next Step',title:'Go Deeper With DNA'},
+ {t:'normal',k:'Where to go from here',title:'Train the method, then keep refining it with support.',body:'A DNA Seminar takes you through the assessment hands-on, with the manual and the tools. The mentorship keeps you sharp afterward, one to one, as you bring the method into your own practice and your own hardest cases.'},
+ {t:'cta',title:'Ready to find the driver instead of chasing the symptom?',chips:['Join a DNA Seminar','Ask about the mentorship'],disc:'Educational content for manual therapists and movement professionals. Nothing here is medical advice, and no clinical or practice outcome is guaranteed. Results vary by practitioner, client, and the work you put in.'},
+];
+
+const deck=document.getElementById('deck');
+function chain(kind){return `<svg class="chain-motif ${kind==='title'?'title-chain':'corner-chain'}" viewBox="0 0 300 120"><use href="#chain"/></svg>`}
+S.forEach((s,i)=>{
+  const d=document.createElement('div');
+  d.className='slide t-'+s.t;
+  let h='';
+  if(s.k) h+=`<div class="kicker">${s.k}</div>`;
+  if(s.t==='section'){ h=`<div class="idx">${s.idx}</div><h1>${s.title}</h1><div class="rule"></div>`; }
+  else {
+    h+=`<h1>${s.title}</h1>`;
+    if(s.sub) h+=`<div class="sub">${s.sub}</div>`;
+    if(s.body) h+=`<div class="body">${s.body}</div>`;
+    if(s.brand) h+=`<div class="brandline">Dynamic <b>Neuromuscular Assessment</b> · Joseph Schwartz</div>`;
+    if(s.chips) h+=`<div class="chips">`+s.chips.map(c=>`<div class="chip">${c}</div>`).join('')+`</div>`;
+  }
+  if(s.chain) h+=chain(s.chain);
+  else if(s.t==='title') h+=chain('title');
+  if(s.disc) h+=`<div class="disc">${s.disc}</div>`;
+  d.innerHTML=h;
+  deck.appendChild(d);
+});
+
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;const bar=document.getElementById('bar');const count=document.getElementById('count');const hint=document.getElementById('hint');
+function pad(n){return String(n).padStart(2,'0')}
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  bar.style.width=((cur+1)/slides.length*100)+'%';
+  count.textContent=pad(cur+1)+' / '+pad(slides.length);
+  if(cur>0)hint.style.opacity=0;}
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  if(e.key==='Home')go(0); if(e.key==='End')go(slides.length-1);
+});
+go(0);
+</script>
+</body>
+</html>
