@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Some Games Feel Incredible and Most Fall Flat - Game Design Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Palette traceable to 01-deep-research.md ## Palette (Funsmith forge world; probe captured charcoal #313131 only) */
+    --bg:#16161a;        /* deep forge-charcoal ground, deepened from captured #313131 */
+    --panel:#232329;     /* raised charcoal panel */
+    --rule:#34343c;      /* hairline rule */
+    --ink:#ece9e4;       /* warm off-white body */
+    --muted:#9a9aa4;     /* muted text */
+    --accent:#ff7a33;    /* molten-ember orange (Funsmith forge metaphor) */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0d0d10;color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .deck{max-width:960px;margin:0 auto;padding:40px 20px}
+  .slide{position:relative;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:64px 60px;min-height:540px;margin:0 0 28px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+  .kicker{font-family:'Sora',sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--accent);margin-bottom:20px}
+  h1{font-family:'Sora',sans-serif;font-weight:700;font-size:46px;line-height:1.08;letter-spacing:-.01em;margin-bottom:20px}
+  h2{font-family:'Sora',sans-serif;font-weight:600;font-size:32px;line-height:1.14;margin-bottom:18px}
+  .lead{font-size:20px;line-height:1.5;color:var(--ink);max-width:40ch}
+  .sub{font-size:17px;line-height:1.6;color:var(--muted);max-width:52ch;margin-top:8px}
+  ul{list-style:none;margin-top:14px;max-width:54ch}
+  li{position:relative;padding-left:26px;margin:14px 0;font-size:18px;line-height:1.5}
+  li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
+  .pill{display:inline-block;font-family:'Sora',sans-serif;font-size:13px;font-weight:600;color:var(--bg);background:var(--accent);padding:5px 12px;border-radius:999px;margin-bottom:22px;letter-spacing:.02em}
+  .big{font-family:'Sora',sans-serif;font-weight:700;font-size:40px;line-height:1.12;max-width:24ch}
+  .meta{margin-top:30px;font-size:15px;color:var(--muted)}
+  .credits{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .credits span{font-family:'Sora',sans-serif;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);padding:8px 14px;border-radius:8px}
+  .num{font-family:'Sora',sans-serif;color:var(--accent);font-weight:700;font-size:15px;position:absolute;right:28px;bottom:22px;opacity:.7}
+  .disc{font-size:13px;color:var(--muted);margin-top:26px;max-width:56ch;line-height:1.5}
+  .cta-line{font-family:'Sora',sans-serif;font-weight:600;font-size:22px;color:var(--accent);margin-top:18px}
+  @media(max-width:640px){.slide{padding:40px 26px;min-height:0}h1{font-size:34px}h2{font-size:26px}.big{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const S = [
+  {t:'title', kicker:'A Game Design Skills Masterclass', h:'Why Some Games Feel Incredible and Most Fall Flat',
+   lead:'The craft behind satisfying play, taught from first principles by a 25-year AAA and indie designer.',
+   meta:'With Alexander Brazie - World of Warcraft, League of Legends, Ori and the Will of the Wisps'},
+
+  {t:'trap', kicker:'Who this is for', h:'You can build it. You are not sure why it is not fun.',
+   lead:'For aspiring and junior game designers who have shipped a prototype, finished the tutorials, and still cannot explain why their game does not hold a player.',
+   sub:'If you have ever watched someone put your game down after two minutes and had no idea what to change, this is for you.'},
+
+  {t:'reframe', pill:'The reframe', big:'Your engine skills are not the bottleneck. Your design judgment is.',
+   sub:'Nobody quits a great game because the code was written in the wrong engine. They quit because the moment-to-moment play did not feel good. That is a design problem, and design is teachable.'},
+
+  {t:'part', kicker:'Part One', h:'The core problem',
+   lead:'Almost every course teaches you the tools - the engine, the pipeline, the asset workflow. Almost none teach you the reasoning behind why a mechanic is satisfying.',
+   sub:'So you end up fluent in the software and still guessing at the part that actually decides whether anyone keeps playing.'},
+
+  {t:'content', kicker:'Part One', h:'What a tool-first path costs you',
+   items:['Prototypes that technically work but feel flat after the first minute',
+          'Feedback you cannot act on because you cannot name what is wrong',
+          'Portfolios full of finished projects that do not show design thinking',
+          'Interviews where you can build a feature but cannot defend a decision']},
+
+  {t:'part', kicker:'Part Two', h:'The pillars of satisfying design',
+   lead:'Satisfying games are not an accident of talent. They are built from a small set of repeatable principles you can learn, apply, and talk about like a professional.',
+   sub:'This is the heart of the First Principles of Game Design method. Five of its pillars:'},
+
+  {t:'pillar', kicker:'Pillar 1', h:'First Principles',
+   lead:'Design the reason, not the tutorial.',
+   sub:'When you understand the fundamentals of why a mechanic works, you can design for any genre, engine, or team - instead of copying what worked in the last game you played.'},
+
+  {t:'pillar', kicker:'Pillar 2', h:'The Three Cs: Character, Controller, Camera',
+   lead:'The three things that decide whether moment-to-moment play feels good.',
+   sub:'Game feel lives in how the character moves, how the controls respond, and what the camera shows. Get these three in tune and a simple mechanic feels great. Miss one and nothing else can save it.'},
+
+  {t:'pillar', kicker:'Pillar 3', h:'Scale and Depth',
+   lead:'Mechanics that are still fun in hour ten, not just minute one.',
+   sub:'Depth is what keeps a player experimenting long after the novelty wears off. You will learn to design mechanics that reward mastery - and how to communicate that depth clearly to the rest of a team.'},
+
+  {t:'pillar', kicker:'Pillar 4', h:'Directing Satisfaction',
+   lead:'Amplify the emotional impact of a prototype on purpose.',
+   sub:'Intuitive controls, smooth cameras, characters players connect with, and a skill curve that stays fair. These are the levers you pull to turn a working prototype into one that feels alive.'},
+
+  {t:'pillar', kicker:'Pillar 5', h:'Encounter Design',
+   lead:'Build the moments players remember.',
+   sub:'Challenge, pacing, and reward combine into encounters that land. This is how you turn a flat sequence of rooms into a stretch of play people talk about afterward.'},
+
+  {t:'reframe', pill:'How they stack', big:'Each pillar is a lever. Together they are a system you can run on any project.',
+   sub:'You stop guessing and start diagnosing: when a prototype feels off, you know which pillar to reach for.'},
+
+  {t:'part', kicker:'Part Three', h:'How a flat prototype comes alive',
+   lead:'Take a prototype that plays flat. Tune the Three Cs so movement responds. Add depth so the core mechanic rewards a second look. Direct the camera and pacing so a fight feels like a moment.',
+   sub:'Same idea, same engine, same assets. The difference is design judgment, applied in order.'},
+
+  {t:'content', kicker:'Part Three', h:'The skill most designers never build',
+   lead:'Designing it well is half the job. The other half is being able to explain, out loud, why your decision is right.',
+   items:['Name what a mechanic is doing and why it works',
+          'Defend a design choice in a team review or an interview',
+          'Turn vague playtest feedback into a specific change',
+          'Show the thinking behind your portfolio, not just the result']},
+
+  {t:'credibility', kicker:'Why learn this from me', h:'25 years of shipping the games you have played',
+   lead:'I have spent my career on the systems and combat that make games feel good, at the studios that set the bar.',
+   credits:['World of Warcraft (Blizzard)','League of Legends (Riot Games)','Ori and the Will of the Wisps','AAA and indie, 25+ years'],
+   sub:'I now teach the same reasoning I used on those teams, and consult with studios on their projects.'},
+
+  {t:'content', kicker:'Who this is working for', h:'From tutorials to a real design portfolio',
+   lead:'Designers who learn the pillars stop shipping flat prototypes and start building work they can defend.',
+   sub:'Members have used the method to rebuild their portfolios around design thinking and to pursue roles at game studios. Your results depend on the work you put in.'},
+
+  {t:'content', kicker:'Recap', h:'The five pillars',
+   items:['First Principles - design the reason, not the tutorial',
+          'The Three Cs - Character, Controller, Camera',
+          'Scale and Depth - fun that lasts past minute one',
+          'Directing Satisfaction - amplify emotional impact on purpose',
+          'Encounter Design - build the moments players remember']},
+
+  {t:'cta', kicker:'Your next step', h:'Learn to design games that feel incredible.',
+   cta:'Start with First Principles of Game Design at gamedesignskills.com',
+   sub:'A guided path through the pillars, with live weekly office hours and a community of designers leveling up alongside you.',
+   disc:'This masterclass is educational. No specific job, income, or result is guaranteed. Results vary and depend on your own effort.'}
+];
+
+const deck = document.getElementById('deck');
+S.forEach((s,i)=>{
+  const el = document.createElement('section');
+  el.className = 'slide';
+  let h = '';
+  if(s.kicker) h += '<div class="kicker">'+s.kicker+'</div>';
+  if(s.pill) h += '<span class="pill">'+s.pill+'</span>';
+  if(s.big) h += '<div class="big">'+s.big+'</div>';
+  if(s.h) h += (s.t==='title' ? '<h1>'+s.h+'</h1>' : '<h2>'+s.h+'</h2>');
+  if(s.lead) h += '<p class="lead">'+s.lead+'</p>';
+  if(s.cta) h += '<div class="cta-line">'+s.cta+'</div>';
+  if(s.items){ h += '<ul>'; s.items.forEach(it=> h += '<li>'+it+'</li>'); h += '</ul>'; }
+  if(s.credits){ h += '<div class="credits">'; s.credits.forEach(c=> h += '<span>'+c+'</span>'); h += '</div>'; }
+  if(s.sub) h += '<p class="sub">'+s.sub+'</p>';
+  if(s.meta) h += '<div class="meta">'+s.meta+'</div>';
+  if(s.disc) h += '<p class="disc">'+s.disc+'</p>';
+  h += '<div class="num">'+(i+1)+' / '+S.length+'</div>';
+  el.innerHTML = h;
+  deck.appendChild(el);
+});
+</script>
+</body>
+</html>
