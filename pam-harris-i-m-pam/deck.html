@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Is Figure-Out-Able | A Masterclass with Pam Harris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9f0f3;
+    --panel:#ffffff;
+    --rule:#cfe0e6;
+    --ink:#161e2a;
+    --muted:#4a5a66;
+    --accent:#14597a;
+    --pop:#85ad00;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Karla",system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;
+  }
+  .deck{width:min(960px,94vw)}
+  .slide{
+    display:none;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    border-left:7px solid var(--accent);
+    border-radius:10px;
+    padding:56px 60px;
+    min-height:540px;
+    box-shadow:0 10px 34px rgba(22,30,42,.07);
+    flex-direction:column;justify-content:center;
+  }
+  .slide.active{display:flex}
+  h1{font-family:"Zilla Slab",serif;font-weight:700;font-size:48px;line-height:1.08;letter-spacing:-.3px}
+  h2{font-family:"Zilla Slab",serif;font-weight:700;font-size:34px;line-height:1.14;margin-bottom:20px}
+  .kicker,h3{font-family:"Zilla Slab",serif;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:2px}
+  h3{font-size:19px;margin-bottom:14px}
+  .kicker{font-size:15px;letter-spacing:2.5px;margin-bottom:18px}
+  p{font-size:20px;line-height:1.55;color:var(--muted);max-width:44ch}
+  p.lead{font-size:23px;color:var(--ink)}
+  .pop{color:var(--accent);font-weight:700}
+  .pop u{text-decoration:none;box-shadow:inset 0 -10px 0 rgba(133,173,0,.35)}
+  ul{list-style:none;margin-top:10px}
+  li{font-size:19px;line-height:1.5;color:var(--ink);padding:10px 0 10px 30px;position:relative;max-width:56ch}
+  li:before{content:"";position:absolute;left:0;top:19px;width:11px;height:11px;border-radius:50%;background:var(--pop)}
+  .steps{display:flex;align-items:center;gap:0;margin-top:26px;flex-wrap:wrap}
+  .node{display:flex;flex-direction:column;align-items:center}
+  .dot{width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;font-family:"Zilla Slab";font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .link{width:38px;height:3px;background:var(--pop)}
+  .node small{margin-top:8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .big{font-family:"Zilla Slab";font-weight:700;font-size:58px;color:var(--accent);line-height:1}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:14px}
+  .card{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:22px 24px}
+  .card h4{font-family:"Zilla Slab";font-weight:700;font-size:18px;margin-bottom:8px}
+  .card.bad h4{color:#8a5a2b}
+  .card.good h4{color:var(--accent)}
+  .card p{font-size:16px;max-width:none}
+  .disc{font-size:13px;color:var(--muted);margin-top:26px;max-width:62ch;line-height:1.5}
+  .by{margin-top:30px;font-size:17px;color:var(--ink)}
+  .by b{font-family:"Zilla Slab";font-weight:700}
+  .note{font-size:18px;color:var(--ink);margin-top:16px}
+  .cta-note{font-size:18px;color:var(--accent);margin-top:12px;font-weight:700}
+  .nav{position:fixed;bottom:18px;right:22px;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+  .nav button{font-family:"Karla";border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:14px}
+  .count{position:fixed;bottom:22px;left:22px;font-size:13px;color:var(--muted);letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<div class="count" id="count"></div>
+<div class="nav"><button onclick="go(-1)">Prev</button><span id="pos"></span><button onclick="go(1)">Next</button></div>
+<script>
+const S=[
+ {t:'title',kicker:'A free masterclass for K-12 math teachers',
+  h1:'Math Is <span class="pop"><u>Figure-Out-Able</u></span>',
+  lead:'How to teach math your students reason their way through, instead of memorizing steps they forget by Friday.',
+  by:'with <b>Pam Harris</b> &middot; Math is Figure-Out-Able'},
+
+ {t:'list',kick:'Who this is for',
+  h2:'You care, you plan, you work hard. And a lot of students still freeze.',
+  bullets:[
+   'You teach because you want students to actually understand math.',
+   'You are tired of unrealistic expectations and students who seem unprepared.',
+   'You keep getting handed new methods and models to teach.',
+   'You put in enormous effort, and the results do not match it.']},
+
+ {t:'text',kick:'The trap',
+  h2:'Memorized steps look like learning. Until the problem changes.',
+  lead:'A student who only knows the steps can follow a worked example and still freeze when the numbers, the context, or the question shift even slightly.',
+  note:'We call that "good at math." It is really good at mimicking.'},
+
+ {t:'text',kick:'What it costs',
+  h2:'This is where "I am just not a math person" is born.',
+  lead:'When steps are the whole game, a student who forgets a step has nothing left to reason with. So they decide the problem is them.',
+  note:'It almost never is.'},
+
+ {t:'title',kicker:'The reframe',
+  h1:'The problem was never your students.',
+  lead:'It is that math has been taught as a set of steps to copy, not a web of <span class="pop">relationships</span> to reason about. Change that, and "I am not a math person" starts to disappear.'},
+
+ {t:'part',big:'Part One',h2:'Real math vs. fake math',
+  lead:'Why teaching faster, cleaner steps keeps producing students who cannot think.'},
+
+ {t:'cards',kick:'Two very different things',
+  cards:[
+   {cls:'bad',h4:'Fake math',p:'Memorize a procedure. Repeat it. Hope the test looks like the practice. No relationships, nothing to fall back on.'},
+   {cls:'good',h4:'Real math (mathematizing)',p:'Notice relationships between numbers. Use what you know to figure out what you do not. Reason, adjust, and stay flexible.'}],
+  note:'Your students can do the second one. They have just rarely been asked to.'},
+
+ {t:'part',big:'Part Two',h2:'Developing Mathematical Reasoning',
+  lead:'A progression you can teach on purpose, in any grade band.'},
+
+ {t:'steps',kick:'The reasoning progression',
+  h2:'Reasoning is built, not born. And it builds in order.',
+  steps:[['1','Additive'],['2','Multiplicative'],['3','Proportional'],['4','Functional']],
+  note:'Each level gives the next one something to stand on. That is the map for every grade band.'},
+
+ {t:'text',kick:'Why students stall',
+  h2:'A missing level does not announce itself.',
+  lead:'A sixth grader who never built multiplicative reasoning will struggle with ratios and never know why. The fix is rarely more practice on ratios. It is going back and building the level underneath.'},
+
+ {t:'list',kick:'The core routine',
+  h2:'Problem Strings',
+  lead:'A short, deliberately ordered series of problems, about 10 to 15 minutes, where each problem nudges students to build the next relationship.',
+  bullets:[
+   'The order is the lesson. It is designed, not random.',
+   'Students do the reasoning out loud. You make their thinking visible.',
+   'The goal is a relationship they own, not an answer they copied.']},
+
+ {t:'steps',kick:'What it feels like',
+  h2:'One String, built on purpose',
+  steps:[['7+7','known'],['7+8','one more'],['70+80','scale it'],['68+80','adjust']],
+  note:'Nobody memorized 68 plus 80. They reasoned to it from something they already knew. That is the whole move, and it works from early number sense to high school.'},
+
+ {t:'list',kick:'The supporting routines',
+  h2:'More ways to make reasoning a daily habit',
+  bullets:[
+   '<b>Problem Talks</b> to surface and compare the strategies students already have.',
+   '<b>"I Have, You Need"</b> to build the number relationships students lean on everywhere.',
+   'Open arrays and ratio tables to represent thinking for multiplicative and proportional work.']},
+
+ {t:'part',big:'Part Three',h2:'Monday morning, in your room'},
+
+ {t:'cards',kick:'The shift you will see',
+  cards:[
+   {cls:'bad',h4:'Before',p:'"I do not get it." Hands up for every new problem type. Rules forgotten over the weekend.'},
+   {cls:'good',h4:'After',p:'Students try something. They argue about strategies. They solve problems they have never seen, because they are reasoning, not recalling.'}],
+  note:'Same students. Same you. A different kind of math.'},
+
+ {t:'text',kick:'What changes for you',
+  h2:'You stop being the keeper of the steps.',
+  lead:'Teaching reasoning means you plan the String, then listen. The hard part moves from performing procedures to noticing thinking, and that is the part that made you want to teach.'},
+
+ {t:'list',kick:'Why listen to me',
+  h2:'I am Pam Harris, and I empower teachers to be the teacher they want to be.',
+  bullets:[
+   '20+ years as a classroom teacher, university instructor, and teacher trainer.',
+   'Author of "Developing Mathematical Reasoning: Avoiding the Trap of Algorithms" and the Building Powerful Numeracy books.',
+   'Thousands of educators trained, and a weekly podcast casting a vision for math that is figure-out-able.']},
+
+ {t:'list',kick:'What you walk away with',
+  h2:'Not a pep talk. A way to teach on Monday.',
+  bullets:[
+   'The reasoning progression, so you know what to build and when.',
+   'Problem Strings you can run in 10 minutes tomorrow.',
+   'A clear reason students stall, and a concrete first move to fix it.']},
+
+ {t:'cta',kicker:'Your next step',
+  h1:'See it with your own students.',
+  lead:'Take the free Developing Mathematical Reasoning workshop and experience the shift yourself, then keep going with the Journey community for support all year.',
+  ctanote:'mathisfigureoutable.com/freeworkshop',
+  disclaimer:'Educational content only. No specific score, growth, or result is guaranteed. Results vary by classroom, teacher, implementation, and students.'}
+];
+const deck=document.getElementById('deck');
+function stepsHTML(arr){
+ return '<div class="steps">'+arr.map((n,ix)=>`<div class="node"><div class="dot">${n[0]}</div><small>${n[1]}</small></div>${ix<arr.length-1?'<div class="link"></div>':''}`).join('')+'</div>';
+}
+function cardsHTML(arr){
+ return '<div class="two">'+arr.map(c=>`<div class="card ${c.cls}"><h4>${c.h4}</h4><p>${c.p}</p></div>`).join('')+'</div>';
+}
+function slideHTML(s){
+ let h='';
+ if(s.kicker)h+=`<div class="kicker">${s.kicker}</div>`;
+ if(s.kick)h+=`<h3>${s.kick}</h3>`;
+ if(s.big)h+=`<div class="big">${s.big}</div>`;
+ if(s.h1)h+=`<h1${s.big?' style="margin-top:14px"':''}>${s.h1}</h1>`;
+ if(s.h2)h+=`<h2${s.big?' style="margin-top:14px"':''}>${s.h2}</h2>`;
+ if(s.lead)h+=`<p class="lead"${(s.kicker||s.h1)?' style="margin-top:20px"':''}>${s.lead}</p>`;
+ if(s.steps)h+=stepsHTML(s.steps);
+ if(s.cards)h+=cardsHTML(s.cards);
+ if(s.bullets)h+='<ul>'+s.bullets.map(b=>`<li>${b}</li>`).join('')+'</ul>';
+ if(s.note)h+=`<p class="note">${s.note}</p>`;
+ if(s.ctanote)h+=`<p class="cta-note">${s.ctanote}</p>`;
+ if(s.by)h+=`<div class="by">${s.by}</div>`;
+ if(s.disclaimer)h+=`<p class="disc">${s.disclaimer}</p>`;
+ return h;
+}
+let i=0;
+function render(){
+ deck.innerHTML=S.map((s,n)=>`<section class="slide ${n===i?'active':''}">${slideHTML(s)}</section>`).join('');
+ document.getElementById('count').textContent='Math is Figure-Out-Able';
+ document.getElementById('pos').textContent=(i+1)+' / '+S.length;
+}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render()}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+render();
+</script>
+</body>
+</html>
