@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leading Transformation Without Leading It Alone</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7;
+  --panel:#0e1b2a;
+  --rule:#d9d2c2;
+  --accent:#b69a3a;
+  --ink:#0e1b2a;
+  --text:#212529;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:#efe9df;font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--text);
+  display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+#stage{width:min(960px,96vw);aspect-ratio:16/10;background:var(--bg);position:relative;
+  box-shadow:0 30px 80px rgba(14,27,42,.22);overflow:hidden}
+.slide{position:absolute;inset:0;padding:72px 80px;display:none;flex-direction:column;justify-content:center}
+.slide.on{display:flex}
+.kick{font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:22px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:62px;line-height:1.05;color:var(--ink);letter-spacing:-.01em}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:46px;line-height:1.1;color:var(--ink);margin-bottom:26px}
+p.lead{font-size:24px;line-height:1.5;color:#4a4f5c;margin-top:26px;max-width:40ch}
+p.body{font-size:21px;line-height:1.55;color:#4a4f5c;margin-top:16px;max-width:46ch}
+.by{margin-top:40px;font-size:18px;color:var(--ink);font-weight:600}
+.by span{color:#8a8177;font-weight:400}
+ul{margin-top:18px;list-style:none}
+li{font-size:22px;line-height:1.4;color:var(--text);padding:14px 0 14px 40px;position:relative;border-bottom:1px solid var(--rule)}
+li:last-child{border-bottom:none}
+li::before{content:'';position:absolute;left:0;top:22px;width:16px;height:16px;border:2.5px solid var(--accent);border-radius:4px}
+.big{font-family:'Cormorant Garamond',Georgia,serif;font-size:50px;line-height:1.12;color:var(--ink);font-weight:600;max-width:24ch}
+.big em{color:var(--accent);font-style:italic}
+/* panel (part dividers + hook) */
+.slide.panel{background:var(--panel);justify-content:center}
+.slide.panel .kick{color:var(--accent)}
+.slide.panel h1,.slide.panel h2,.slide.panel .big{color:#f5f1e8}
+.slide.panel .big em{color:var(--accent)}
+.slide.panel p.lead{color:#c9cfd8}
+.part-no{font-family:'Cormorant Garamond',Georgia,serif;font-size:120px;line-height:1;color:var(--accent);opacity:.9;margin-bottom:8px}
+/* pillars grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.cell{border:1.5px solid var(--rule);border-top:4px solid var(--accent);border-radius:8px;padding:18px 18px;background:#fffdf9}
+.cell .n{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--accent);font-weight:700}
+.cell .t{font-size:18px;font-weight:600;color:var(--ink);margin-top:4px}
+.cell .d{font-size:14px;color:#6c6256;margin-top:6px;line-height:1.35}
+.quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:42px;line-height:1.22;color:var(--ink);max-width:24ch}
+.quote .a{color:var(--accent)}
+.disc{margin-top:28px;font-size:14px;color:#8a8177;max-width:60ch;line-height:1.5}
+.cta-step{margin-top:24px;font-size:24px;font-weight:600;color:var(--ink)}
+.cta-step span{display:block;font-size:18px;color:#6c6256;font-weight:400;margin-top:8px}
+#nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:16px;align-items:center;
+  background:#fff;border:1px solid var(--rule);border-radius:100px;padding:8px 18px;box-shadow:0 8px 24px rgba(14,27,42,.14);z-index:9}
+#nav button{border:none;background:var(--ink);color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+#nav #count{font-size:14px;color:#6c6256;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
+.footmark{position:absolute;bottom:26px;left:80px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#b8ad9a;font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="nav"><button id="prev" aria-label="Previous">&#8249;</button><span id="count"></span><button id="next" aria-label="Next">&#8250;</button></div>
+<script>
+const S = [
+ {t:'title', kick:'A live masterclass for transformation leaders',
+  h:'Leading Transformation Without Leading It Alone',
+  lead:'Why the programmes that fail rarely fail on the technology, and what the people accountable for them do differently.',
+  by:'Tony Lockwood|Founder, The Transformation Leaders Hub'},
+
+ {t:'bullets', kick:'What you will leave with',
+  h:'Three things, in the next hour',
+  items:[
+   'A clear read on why transformation programmes really stall, past the usual delivery excuses.',
+   'The Nine Pillars every transformation leader has to hold at once, and where yours is thin.',
+   'A practical way to stop making high-stakes calls alone.']},
+
+ {t:'bullets', kick:'Who this is for',
+  h:'If you carry the accountability',
+  items:[
+   'Emerging leaders stepping into their first transformation role.',
+   'Transformation leaders running complex, high-stakes programmes.',
+   'Senior strategists shaping how the discipline is done.']},
+
+ {t:'big', kick:'The trap',
+  big:'You were handed the accountability nobody actually <em>prepared you for</em>.'},
+
+ {t:'panel-quote', kick:'The reframe',
+  q:'Most programmes do not fail because of weak technology or weak delivery teams. They fail because the person <span class="a">accountable</span> is deciding alone.'},
+
+ {t:'part', no:'01', kick:'Part one', h:'The real problem is isolation'},
+
+ {t:'split', kick:'The feeling you know',
+  big:'<em>"I know something is wrong, but I have nowhere to work it through."</em>',
+  body:'Every transformation leader hits it. The signal is there, the stakes are high, and the one thing missing is a trusted place to think out loud before you commit.'},
+
+ {t:'bullets', kick:'What deciding alone costs',
+  h:'The quiet failure mode',
+  items:[
+   'Decisions get made under pressure, with no one to pressure-test them.',
+   'Doubts go unspoken until they show up as a slipped date or a stalled benefit.',
+   'The leader burns out holding it all, long before the programme does.']},
+
+ {t:'split', kick:'Why the usual help misses',
+  big:'Advisory firms sell <em>delivery</em>. You needed a <em>thinking partner</em>.',
+  body:'Another set of hands on the plan is not the same as a room of peers who have stood exactly where you are standing and will tell you the truth.'},
+
+ {t:'part', no:'02', kick:'Part two', h:'The Nine Pillars of transformation maturity'},
+
+ {t:'pillars', kick:'The framework',
+  h:'Nine capabilities, held at once',
+  cells:[
+   {n:'1',t:'Vision',d:'Clarity of purpose and a story people move toward.'},
+   {n:'2',t:'Business Model',d:'How the organisation creates value, and where change pays.'},
+   {n:'3',t:'Operating Model',d:'Turning ambition into structures and ways of working.'},
+   {n:'4',t:'Digital & Data',d:'Using data and AI toward real business outcomes.'},
+   {n:'5',t:'Stakeholders',d:'Reading competing interests and building trust.'},
+   {n:'6',t:'Culture',d:'The conditions that make change last.'},
+   {n:'7',t:'People',d:'Engaging and mobilising the capability you need.'},
+   {n:'8',t:'Governance',d:'Proportionate oversight under real uncertainty.'},
+   {n:'9',t:'Financial',d:'Credible cases and honest benefit tracking.'}]},
+
+ {t:'split', kick:'Maturity, not maturity theatre',
+  big:'Score where you actually are.',
+  body:'The Transforma Maturity Index reads your programme against all nine pillars, so the weak pillar stops being a blind spot and becomes the next thing you work on.'},
+
+ {t:'split', kick:'The Body of Knowledge',
+  big:'Decisions get easier when the discipline is <em>mapped</em>.',
+  body:'The Transformation Leaders Body of Knowledge distils 25 years of delivery into applied guidance across the pillars, so you are not reinventing the answer each time the pressure lands.'},
+
+ {t:'split', kick:'Judgement, supported',
+  big:'AI for the pattern. People for the <em>call</em>.',
+  body:'A decision-support partner surfaces what similar programmes did, and a room of peers helps you weigh it, so you keep both speed and judgement when complexity is highest.'},
+
+ {t:'part', no:'03', kick:'Part three', h:'From alone to supported'},
+
+ {t:'bullets', kick:'A fortnight as a member',
+  h:'From alone to supported',
+  items:[
+   'Run the maturity assessment and see your nine pillars honestly.',
+   'Work the live sessions and the Academy on the pillar that is thinnest.',
+   'Bring the real decision to the room before you commit to it.']},
+
+ {t:'split', kick:'Why this, from me',
+  big:'Twenty-five years, and a question I kept hearing.',
+  body:'I have delivered transformations across sectors and studied why programmes succeed or fail. The same line came back from leaders everywhere: there was no trusted space to work it through. The Hub is the answer I wished I had.'},
+
+ {t:'bullets', kick:'The three shifts',
+  h:'What changes',
+  items:[
+   'From blaming delivery to naming the real problem: deciding alone.',
+   'From a vague sense of risk to a clear read across nine pillars.',
+   'From carrying it solo to a room that has stood where you stand.']},
+
+ {t:'cta', kick:'Your next step',
+  h:'Start with where you actually are',
+  step:'Take the free Transformation Maturity assessment, then join #TLH.|See your nine pillars, then step into the room, the Academy and the Body of Knowledge.',
+  disc:'This masterclass is educational. It shares frameworks and practice from transformation leadership work; it is not consulting advice for your specific programme, and no particular result or outcome is guaranteed. Results vary with your context, your team and your execution.'}
+];
+
+const stage = document.getElementById('stage');
+function slideHTML(s){
+  let inner = '';
+  const kick = s.kick ? `<div class="kick">${s.kick}</div>` : '';
+  if(s.t==='title'){
+    const [n,r] = s.by.split('|');
+    inner = `${kick}<h1>${s.h}</h1><p class="lead">${s.lead}</p><div class="by">${n} <span>&middot; ${r}</span></div><div class="footmark">The Transformation Leaders Hub</div>`;
+    return {cls:'', inner};
+  }
+  if(s.t==='bullets'){
+    inner = `${kick}<h2>${s.h}</h2><ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+    return {cls:'', inner};
+  }
+  if(s.t==='big'){
+    inner = `${kick}<div class="big">${s.big}</div>`;
+    return {cls:'', inner};
+  }
+  if(s.t==='split'){
+    inner = `${kick}<div class="big">${s.big}</div><p class="body">${s.body}</p>`;
+    return {cls:'', inner};
+  }
+  if(s.t==='part'){
+    inner = `<div class="part-no">${s.no}</div>${kick}<h1>${s.h}</h1>`;
+    return {cls:'panel', inner};
+  }
+  if(s.t==='panel-quote'){
+    inner = `${kick}<div class="quote">${s.q}</div>`;
+    return {cls:'panel', inner};
+  }
+  if(s.t==='pillars'){
+    inner = `${kick}<h2>${s.h}</h2><div class="grid">${s.cells.map(c=>`<div class="cell"><div class="n">${c.n}</div><div class="t">${c.t}</div><div class="d">${c.d}</div></div>`).join('')}</div>`;
+    return {cls:'', inner};
+  }
+  if(s.t==='cta'){
+    const [a,b] = s.step.split('|');
+    inner = `${kick}<h1>${s.h}</h1><div class="cta-step">${a}<span>${b}</span></div><div class="disc">${s.disc}</div><div class="footmark">The Transformation Leaders Hub</div>`;
+    return {cls:'', inner};
+  }
+  return {cls:'', inner:kick};
+}
+stage.innerHTML = S.map((s,i)=>{const {cls,inner}=slideHTML(s);return `<section class="slide ${cls}" data-i="${i}">${inner}</section>`;}).join('');
+let cur = 0;
+const slides = [...document.querySelectorAll('.slide')];
+const count = document.getElementById('count');
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((el,x)=>el.classList.toggle('on',x===cur));count.textContent=(cur+1)+' / '+slides.length;}
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+show(0);
+</script>
+</body>
+</html>
