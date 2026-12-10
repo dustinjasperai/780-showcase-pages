@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Culture You Can't See | A masterclass with Brittany Drozd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg:#f5f1e8;
+    --panel:#fffcf5;
+    --rule:#e4ddcc;
+    --ink:#0a0a0a;
+    --ink-soft:#3e3e3e;
+    --muted:#777777;
+    --accent:#f8da30;
+    --accent-ink:#e3b800;
+  }
+  html,body { height:100%; }
+  body {
+    font-family:'Lora', Georgia, serif;
+    background:var(--bg);
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stage { width:100%; max-width:1040px; aspect-ratio:16/9; position:relative; }
+  .slide {
+    position:absolute; inset:0;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    padding:7% 8%;
+    display:none;
+    flex-direction:column; justify-content:center;
+    overflow:hidden;
+  }
+  .slide.active { display:flex; }
+  .kicker { font-family:'Jost',sans-serif; font-weight:600; font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--muted); margin-bottom:1.4rem; }
+  .kicker .dot { color:var(--accent-ink); }
+  h1 { font-family:'Jost',sans-serif; font-weight:700; font-size:3.2rem; line-height:1.04; letter-spacing:-0.015em; color:var(--ink); }
+  h2 { font-family:'Jost',sans-serif; font-weight:600; font-size:2.15rem; line-height:1.1; letter-spacing:-0.01em; color:var(--ink); margin-bottom:1.1rem; }
+  .sub { font-size:1.35rem; color:var(--ink-soft); margin-top:1.4rem; max-width:46ch; }
+  .body { font-size:1.2rem; color:var(--ink-soft); line-height:1.6; max-width:52ch; }
+  .body strong { color:var(--ink); font-weight:600; }
+  ul { list-style:none; margin-top:1.3rem; max-width:52ch; }
+  ul li { font-size:1.18rem; color:var(--ink-soft); padding-left:1.6rem; position:relative; margin-bottom:0.85rem; line-height:1.45; }
+  ul li::before { content:""; position:absolute; left:0; top:0.6em; width:0.7rem; height:0.7rem; background:var(--accent); }
+  .partnum { font-family:'Jost',sans-serif; font-weight:700; font-size:1rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:1rem; }
+  .rule { width:68px; height:5px; background:var(--accent); margin-top:2rem; }
+  .pill { font-family:'Jost',sans-serif; font-weight:700; font-size:4.6rem; color:var(--accent); line-height:1; margin-bottom:0.6rem; }
+  .quote { font-family:'Lora',serif; font-style:italic; font-size:1.9rem; line-height:1.35; color:var(--ink); max-width:40ch; }
+  .cta-box { font-family:'Jost',sans-serif; font-weight:600; font-size:1.25rem; display:inline-block; margin-top:1.8rem; padding:0.85rem 1.6rem; background:var(--ink); color:var(--panel); }
+  .disclaimer { font-family:'Jost',sans-serif; font-size:0.82rem; color:var(--muted); margin-top:2.2rem; max-width:56ch; line-height:1.5; }
+  .credrow { display:flex; gap:2.2rem; margin-top:1.6rem; flex-wrap:wrap; }
+  .credrow div { font-family:'Jost',sans-serif; }
+  .credrow .n { font-weight:700; font-size:1.9rem; color:var(--ink); }
+  .credrow .l { font-size:0.9rem; color:var(--muted); letter-spacing:0.04em; }
+  .nav { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); font-family:'Jost',sans-serif; font-size:0.8rem; color:var(--muted); display:flex; align-items:center; gap:16px; }
+  .nav button { font-family:'Jost',sans-serif; font-size:0.8rem; border:1px solid var(--rule); background:var(--panel); color:var(--ink-soft); padding:5px 12px; cursor:pointer; }
+  .nav button:hover { border-color:var(--accent-ink); color:var(--ink); }
+  @media (max-width:720px){ h1{font-size:2.1rem;} h2{font-size:1.5rem;} .sub{font-size:1.1rem;} .body,ul li{font-size:1rem;} .pill{font-size:3rem;} .quote{font-size:1.4rem;} }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="nav">
+  <button onclick="go(-1)">Prev</button>
+  <span id="counter">1 / 1</span>
+  <button onclick="go(1)">Next</button>
+</div>
+<script>
+const S = [
+  {t:'title', kicker:'A live masterclass with Brittany Drozd', title:"The Culture You Can't See", sub:"Why your team behaves the way it does, and how to change it from the inside out."},
+  {t:'content', kicker:'Who this is for', h:"If you run the company, this one is on you", body:"For founders and CEOs who can feel the culture slipping and can't quite name why. You have smart people. You have a mission on the wall. And somehow the way things actually get done keeps drifting away from what you intended."},
+  {t:'content', kicker:'The trap', h:"The usual fixes don't hold", body:"Most leaders try to fix culture with perks, a new mission statement, or an off-site. It feels good for two weeks. Then the old behavior comes back, because none of that touched the thing that drives behavior in the first place."},
+  {t:'quote', kicker:'The reframe', quote:"You don't have a culture problem. You have a behavior problem you can't see yet."},
+  {t:'section', part:'Part One', h:"What culture actually is"},
+  {t:'content', kicker:'Definition', h:"How we do things around here", body:"Culture is the shared values, beliefs and norms that decide how people behave when no one is watching. It exists whether you wrote it down or not. The question is never whether you have a culture. It is whether the one you have is the one you want."},
+  {t:'content', kicker:'The signal', h:"Behavior is the evidence", body:"Imagine someone observing your company for a day without hearing a single word anyone says. What would they conclude about what you reward, what you tolerate, and who really has influence? That silent read is your culture. Everything else is a slogan."},
+  {t:'list', kicker:'Where it shows', h:"Culture leaves fingerprints", items:["The customer story your team retells months later","The meeting where the real decision happened before anyone spoke","The quiet exit of a person you could not afford to lose","The rule everybody follows that is written down nowhere"]},
+  {t:'section', part:'Part Two', h:"The method"},
+  {t:'pillar', n:'01', kicker:'Pillar one', h:"Manage yourself first", body:"Before you can manage your team successfully, you have to start managing yourself. Your own blind spots set the ceiling for the whole company. The work starts with the leader, not the org chart."},
+  {t:'pillar', n:'02', kicker:'Pillar two', h:"Diagnose before you change", body:"We run individual interviews across the team and turn them into a written culture report: what is actually working, what isn't, and where the gaps between stated values and real behavior sit. You do not reorganize anything until you can see it clearly."},
+  {t:'list', kicker:'What the report surfaces', h:"The diagnostic", items:["The gap between the values you claim and the behavior you reward","The handful of norms doing the most damage","Where trust is actually breaking, in people's own words","The one or two changes that move the most"]},
+  {t:'pillar', n:'03', kicker:'Pillar three', h:"Renovate, don't always rebuild", body:"Not every culture needs a tear-down. Some need a renovation, a targeted repair of a few load-bearing behaviors. Some need a full transformation. Knowing which one you are in saves you a year of wasted effort and a lot of good people."},
+  {t:'pillar', n:'04', kicker:'Pillar four', h:"Build psychological safety", body:"Your best people leave quietly, long before they resign, the moment it stops being safe to tell the truth. Psychological safety is not softness. It is the performance lever that decides whether problems reach you while they are still small."},
+  {t:'section', part:'Part Three', h:"When the culture finally holds"},
+  {t:'list', kicker:'The outcome', h:"A company that holds together", items:["Top talent stays, and the ones you want start referring their friends","Decisions get made closer to the work, without you in every room","The behavior you intended is the behavior you actually see","A culture that shows up on the bottom line, not just the wall"]},
+  {t:'content', kicker:'The approach', h:"Science, not slogans", body:"This is evidence based. In-depth assessments, concrete and research backed solutions, and someone willing to tell you the hard truths and hold you accountable the whole way through. Culture and behavioral change is the hardest work you will do. It is also the work with the highest return."},
+  {t:'cred', kicker:'Why me', h:"I walk the talk", body:"I came to this from psychology, not from a business book.", creds:[["Psychotherapist","to Culture Change-Maker"],["Harvard","Organizational Behavior"],["10+ yrs","leading in healthcare and business"]]},
+  {t:'content', kicker:'Recap', h:"What you can take from today", body:"Culture is behavior, not words. You see it by watching, not asking. You change it by starting with yourself, diagnosing before you act, choosing renovation or transformation on purpose, and making it safe to tell the truth."},
+  {t:'cta', kicker:'Your next step', h:"Let's look at your culture together", body:"Book a 90-minute leadership consultation. We will find your real blind spots and map the first changes that would move your team and your results.", button:"Schedule your consultation", disclaimer:"This masterclass is educational. No specific business result is guaranteed, and results vary from one company to the next based on your team, your market, and your own follow through."}
+];
+
+const stage = document.getElementById('stage');
+const counter = document.getElementById('counter');
+let i = 0;
+
+function esc(x){ return (x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function render(s){
+  if(s.t==='title') return `<div class="kicker">${esc(s.kicker)}</div><h1>${esc(s.title)}</h1><div class="sub">${esc(s.sub)}</div><div class="rule"></div>`;
+  if(s.t==='section') return `<div class="partnum">${esc(s.part)}</div><h1>${esc(s.h)}</h1><div class="rule"></div>`;
+  if(s.t==='content') return `<div class="kicker"><span class="dot">/</span> ${esc(s.kicker)}</div><h2>${esc(s.h)}</h2><div class="body">${esc(s.body)}</div>`;
+  if(s.t==='list') return `<div class="kicker"><span class="dot">/</span> ${esc(s.kicker)}</div><h2>${esc(s.h)}</h2><ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(s.t==='quote') return `<div class="kicker"><span class="dot">/</span> ${esc(s.kicker)}</div><div class="quote">${esc(s.quote)}</div><div class="rule"></div>`;
+  if(s.t==='pillar') return `<div class="pill">${esc(s.n)}</div><div class="kicker">${esc(s.kicker)}</div><h2>${esc(s.h)}</h2><div class="body">${esc(s.body)}</div>`;
+  if(s.t==='cred') return `<div class="kicker"><span class="dot">/</span> ${esc(s.kicker)}</div><h2>${esc(s.h)}</h2><div class="body">${esc(s.body)}</div><div class="credrow">${s.creds.map(c=>`<div><div class="n">${esc(c[0])}</div><div class="l">${esc(c[1])}</div></div>`).join('')}</div>`;
+  if(s.t==='cta') return `<div class="kicker"><span class="dot">/</span> ${esc(s.kicker)}</div><h2>${esc(s.h)}</h2><div class="body">${esc(s.body)}</div><div class="cta-box">${esc(s.button)}</div><div class="disclaimer">${esc(s.disclaimer)}</div>`;
+  return '';
+}
+
+function draw(){
+  stage.innerHTML = S.map((s,idx)=>`<div class="slide ${idx===i?'active':''}">${render(s)}</div>`).join('');
+  counter.textContent = (i+1)+' / '+S.length;
+}
+function go(d){ i=Math.max(0,Math.min(S.length-1,i+d)); draw(); }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ')go(1); if(e.key==='ArrowLeft')go(-1); });
+stage.addEventListener('click',()=>go(1));
+draw();
+</script>
+</body>
+</html>
