@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems With Soul — a live masterclass with Anke Herrmann</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eff5;      /* cool pale tint of her #cdd7e0 / #778da5 blues */
+    --panel:#ffffff;
+    --rule:#cdd7e0;    /* her pale blue-grey, verbatim */
+    --ink:#435362;     /* her verbatim H1/header slate-blue */
+    --accent:#bd7374;  /* her verbatim dusty-rose soul accent */
+    --deep:#778da5;    /* her verbatim secondary slate-blue */
+    --muted:#6b7682;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:'Open Sans',sans-serif;-webkit-font-smoothing:antialiased}
+  .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:6vh 7vw}
+  .slide{display:none;width:100%;max-width:960px}
+  .slide.on{display:block;animation:f .4s ease}
+  @keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kick{font-family:'Lexend Deca';font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:14px;color:var(--accent);margin-bottom:20px}
+  h1{font-family:'Lexend Deca';font-weight:600;font-size:clamp(34px,6vw,64px);line-height:1.08;letter-spacing:-.01em}
+  h2{font-family:'Lexend Deca';font-weight:600;font-size:clamp(26px,4.4vw,42px);line-height:1.14;margin-bottom:22px}
+  .lede{font-size:clamp(18px,2.4vw,24px);line-height:1.5;color:var(--muted);margin-top:22px;max-width:40ch}
+  p.big{font-size:clamp(20px,2.7vw,28px);line-height:1.5;max-width:46ch}
+  .accent{color:var(--accent)}
+  .byline{margin-top:40px;font-size:16px;color:var(--muted)}
+  .byline b{color:var(--ink);font-weight:600}
+  ul{list-style:none;margin-top:10px}
+  li{position:relative;padding-left:34px;margin:16px 0;font-size:clamp(17px,2.2vw,21px);line-height:1.46;max-width:48ch}
+  li::before{content:'';position:absolute;left:0;top:.5em;width:14px;height:14px;border:2.5px solid var(--accent);border-radius:4px}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .card{background:var(--panel);border:1.5px solid var(--rule);border-radius:16px;padding:26px 24px}
+  .card .n{font-family:'Lexend Deca';font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font-family:'Lexend Deca';font-weight:600;font-size:22px;margin:10px 0 10px}
+  .card p{font-size:16px;line-height:1.46;color:var(--muted)}
+  .pull{border-left:4px solid var(--accent);padding-left:24px;margin-top:10px}
+  .threeA{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .threeA div{background:var(--panel);border:1.5px solid var(--rule);border-radius:14px;padding:22px}
+  .threeA b{font-family:'Lexend Deca';color:var(--ink);display:block;margin-bottom:8px;font-size:19px}
+  .threeA span{color:var(--muted);font-size:15px;line-height:1.45}
+  .cta-box{background:var(--panel);border:1.5px solid var(--rule);border-radius:18px;padding:34px 32px;margin-top:26px;max-width:52ch}
+  .cta-box .step{font-family:'Lexend Deca';font-weight:600;font-size:20px;color:var(--ink);margin-bottom:8px}
+  .disc{margin-top:26px;font-size:13px;line-height:1.55;color:var(--muted);max-width:60ch}
+  .nav{position:fixed;bottom:22px;right:26px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--muted);z-index:5}
+  .nav button{font:inherit;background:var(--panel);border:1.5px solid var(--rule);color:var(--ink);border-radius:100px;width:40px;height:40px;cursor:pointer}
+  .nav button:hover{border-color:var(--accent);color:var(--accent)}
+  .prog{position:fixed;top:0;left:0;height:4px;background:var(--accent);transition:width .3s;z-index:5}
+  .foot-brand{position:fixed;bottom:24px;left:28px;font-size:13px;color:var(--muted);letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="stage" id="stage"></div>
+<div class="foot-brand">Anke Herrmann &middot; Taming the Tech Monster</div>
+<div class="nav"><span id="count"></span><button onclick="go(-1)">&#8249;</button><button onclick="go(1)">&#8250;</button></div>
+<script>
+const S = [
+  {t:'title', html:`<div class="kick">A live masterclass</div>
+    <h1>Systems With <span class="accent">Soul</span></h1>
+    <p class="lede">How purpose-driven solopreneurs turn scattered offers and tangled tech into one calm system that actually sells.</p>
+    <div class="byline">Hosted live by <b>Anke Herrmann</b> &middot; author of <b>Taming the Tech Monster</b></div>`},
+
+  {t:'audience', html:`<div class="kick">Who this is for</div>
+    <h2>You got into this for the love of your craft.</h2>
+    <p class="big">Coaches, authors, experts, dog pros. Brilliant at what you do, and in it for the work itself, not the software. This hour is for you if your business grew faster than your systems did.</p>`},
+
+  {t:'trap', html:`<div class="kick">The honest part</div>
+    <h2>Somewhere along the way, the tech started running you.</h2>
+    <ul>
+      <li>Six tools that half-talk to each other, and a few that don't.</li>
+      <li>Offers living in your head, hard for anyone else to buy.</li>
+      <li>Every launch feels like building the plane while flying it.</li>
+      <li>You are busy, but it does not feel like steady progress.</li>
+    </ul>`},
+
+  {t:'reframe', html:`<div class="kick">The reframe</div>
+    <h2>Being brilliant at your craft isn't enough to build a flourishing business.</h2>
+    <div class="pull"><p class="big">But the answer was never more hustle. It is <span class="accent">fewer, calmer systems</span>, built with soul, so the business keeps moving even when you step away.</p></div>`},
+
+  {t:'part', html:`<div class="kick">Part one</div>
+    <h1>The real problem is tool chaos, not effort.</h1>
+    <p class="lede">You are not behind because you aren't working hard enough. You are tired because the work has no system to rest on.</p>`},
+
+  {t:'content', html:`<div class="kick">The overwhelm loop</div>
+    <h2>What tool chaos quietly costs you</h2>
+    <ul>
+      <li>Decisions get re-made every week because nothing is written down.</li>
+      <li>Good leads slip through because follow-up depends on you remembering.</li>
+      <li>You avoid the next offer because the last setup was so painful.</li>
+    </ul>`},
+
+  {t:'content', html:`<div class="kick">A first calm move</div>
+    <h2>The 80/20 Tech Filter</h2>
+    <p class="big">Most of your stack earns its keep in a fifth of its features. We find the 20% that moves the business and quietly retire the rest. Less to maintain, less to fear, more that actually works.</p>`},
+
+  {t:'part', html:`<div class="kick">Part two</div>
+    <h1>The Peaceful Path</h1>
+    <p class="lede">Three calm moves that take a solopreneur from scattered to sold, without the burnout.</p>`},
+
+  {t:'pillars', html:`<h2>One method, three moves</h2>
+    <div class="pillars">
+      <div class="card"><div class="n">Move one</div><h3>Clarify &amp; Create</h3><p>Turn messy ideas into one magnetic offer with messaging a stranger can understand and buy.</p></div>
+      <div class="card"><div class="n">Move two</div><h3>Sell &amp; Serve</h3><p>Build the systems that let people buy and work with you smoothly, so selling stops being a scramble.</p></div>
+      <div class="card"><div class="n">Move three</div><h3>Grow &amp; Flourish</h3><p>Repeatable habits that bring the next client in steadily, through calm action instead of hustle.</p></div>
+    </div>`},
+
+  {t:'content', html:`<div class="kick">Move two, up close</div>
+    <h2>The Silent Salesperson</h2>
+    <p class="big">A simple, well-built path that sells for you while you sleep: the right page, the right follow-up, the right next step. It works quietly in the background so you are not the only salesperson in your business.</p>`},
+
+  {t:'content', html:`<div class="kick">The foundation under it</div>
+    <h2>The Boutique Business Blueprint</h2>
+    <div class="threeA">
+      <div><b>Architecture</b><span>The structure of your offers, systems and marketing, designed to fit together.</span></div>
+      <div><b>Approach</b><span>Steady, step-by-step progress. Small moves that compound, never a frantic sprint.</span></div>
+      <div><b>Attitude</b><span>A mindset of flow, curiosity and trust, so building feels light instead of heavy.</span></div>
+    </div>`},
+
+  {t:'part', html:`<div class="kick">Part three</div>
+    <h1>What a calm business actually feels like</h1>`},
+
+  {t:'content', html:`<div class="kick">A steady week</div>
+    <h2>Steady action, smart systems, offers that sell</h2>
+    <ul>
+      <li>New people find your offer and understand it without a sales call.</li>
+      <li>Follow-up happens on its own, whether or not you are at your desk.</li>
+      <li>You spend your best hours on your craft, not on wrangling tools.</li>
+      <li>Growth feels like a quiet, repeatable rhythm.</li>
+    </ul>`},
+
+  {t:'why', html:`<div class="kick">Why me</div>
+    <h2>I have lived both sides of this.</h2>
+    <p class="big">I was a software developer before I was a coach, and a flamenco-costume maker before that, so I know what it is to love a craft and dread the admin. I wrote <span class="accent">Taming the Tech Monster</span> to give purpose-driven solopreneurs a calmer way through, and it is what I build with my clients every day.</p>`},
+
+  {t:'recap', html:`<div class="kick">To recap</div>
+    <h2>The path, in one breath</h2>
+    <ul>
+      <li>The problem is tool chaos, not a lack of effort.</li>
+      <li>Clarify &amp; Create, Sell &amp; Serve, Grow &amp; Flourish.</li>
+      <li>Built on Architecture, Approach and Attitude.</li>
+      <li>Steady, soulful systems beat hustle every time.</li>
+    </ul>`},
+
+  {t:'cta', html:`<div class="kick">Your next step</div>
+    <h2>Ready to build your Systems With Soul?</h2>
+    <div class="cta-box">
+      <div class="step">Come and build it with me.</div>
+      <p style="color:var(--muted);line-height:1.5">Join <b>The Peaceful Progress Studio</b> for live weekly focus sessions, the full course library and calm, steady support, or grab the free <b>Systems-Savvy Solopreneur Roadmap</b> to start today.</p>
+    </div>
+    <p class="disc">This masterclass is educational. No specific business result, revenue or income is guaranteed. Results vary and depend on your own effort, offer and circumstances.</p>`}
+];
+
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>`<div class="slide${i===0?' on':''}" data-i="${i}">${s.html}</div>`).join('');
+let cur=0;const slides=[...document.querySelectorAll('.slide')];
+function render(){slides.forEach((el,i)=>el.classList.toggle('on',i===cur));
+  document.getElementById('prog').style.width=((cur+1)/S.length*100)+'%';
+  document.getElementById('count').textContent=(cur+1)+' / '+S.length;}
+function go(d){cur=Math.max(0,Math.min(S.length-1,cur+d));render();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});
+render();
+</script>
+</body>
+</html>
