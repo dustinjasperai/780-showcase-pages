@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Formula to Success, a masterclass with Trudy Simmons</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf5f3; --panel:#efd8d0; --rule:#c19496; --accent:#d5006e; --ink:#161e2a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Poppins',sans-serif}
+  #stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6vh 7vw}
+  .slide{display:none;width:100%;max-width:960px}
+  .slide.on{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{font-family:'Quicksand',sans-serif;font-weight:700;font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.01em}
+  h2{font-family:'Quicksand',sans-serif;font-weight:700;font-size:clamp(26px,4.4vw,46px);line-height:1.1}
+  .kick{font-family:'Quicksand',sans-serif;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-size:15px;margin-bottom:22px}
+  .sub{font-size:clamp(18px,2.4vw,24px);line-height:1.5;margin-top:26px;max-width:46ch;color:#3a3a40}
+  .big{font-size:clamp(22px,3vw,30px);line-height:1.45;margin-top:22px;max-width:40ch}
+  ul{margin-top:26px;list-style:none;max-width:46ch}
+  li{font-size:clamp(17px,2.2vw,22px);line-height:1.45;padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--rule)}
+  li:before{content:'';position:absolute;left:0;top:20px;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+  .pillar{display:inline-block;font-family:'Quicksand',sans-serif;font-weight:700;color:var(--accent);font-size:15px;letter-spacing:.14em;text-transform:uppercase;background:var(--panel);padding:8px 16px;border-radius:999px;margin-bottom:18px}
+  .card{background:var(--panel);border-radius:18px;padding:34px 38px;margin-top:26px;max-width:48ch}
+  .foot{font-size:13px;color:#8a7a76;margin-top:40px;letter-spacing:.04em}
+  .by{font-family:'Quicksand',sans-serif;font-weight:600;margin-top:36px;font-size:18px}
+  .disc{font-size:13px;color:#8a7a76;margin-top:28px;max-width:52ch;line-height:1.5}
+  .nav{position:fixed;bottom:22px;left:0;right:0;display:flex;gap:14px;justify-content:center;align-items:center}
+  .nav button{font-family:'Poppins',sans-serif;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer}
+  .nav .count{font-size:13px;color:#8a7a76;min-width:58px;text-align:center}
+  .motif{width:70px;height:28px;margin-bottom:26px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="nav"><button onclick="go(-1)">Back</button><span class="count" id="count"></span><button onclick="go(1)">Next</button></div>
+<script>
+const S = [
+  {t:'title', kick:'A free masterclass with Trudy Simmons', h:'The Formula to Success', sub:'How to go from pulled in every direction to one clear next step, without another course or longer hours.', by:'Trudy Simmons · The Daisy Chain Group'},
+  {t:'promise', kick:'What you will leave with', h:'A calmer, clearer way to run your business', items:['The real reason more effort keeps making the overwhelm worse','A simple three part formula you can use the same afternoon','One next step you can actually see, instead of fourteen you cannot']},
+  {t:'who', kick:'Who this is for', h:'You have the ideas and the energy', big:'You are a woman running a business, you care deeply, and you are busy from the moment you wake up. You are not short of effort. You are short of a clear line between where you are and where you want to be.'},
+  {t:'trap', kick:'The trap', h:'So you try harder', big:'Another course. Another planner. Another early start. Each one promises the missing piece, and each one adds to the pile. The harder you push, the more pulled apart the day feels.'},
+  {t:'reframe', kick:'The honest bit', h:'Busy is not the same as clear', big:'Overwhelm is not a time problem. You do not need more hours or more discipline. You need to know, out of everything in front of you, what actually matters this week. That is a clarity problem, and it has a clarity answer.'},
+  {t:'part', kick:'Part one', h:'Why the to-do list keeps winning'},
+  {t:'point', kick:'The scatter cost', h:'Everything feels equally urgent', big:'When every task carries the same weight, your attention splits evenly across all of them. Fourteen half-finished ideas feel like progress and deliver almost none. The list grows faster than you can clear it.'},
+  {t:'point', kick:'The quiet toll', h:'And it is not just the business', big:'The scattered day follows you home. It costs your evenings, your energy, and slowly your sense that you are good at this. Most women do not leave because the work is too hard. They leave because it never feels finished.'},
+  {t:'part', kick:'Part two', h:'The Formula to Success'},
+  {t:'pillar', p:'Pillar one', h:'Clarity', big:'Get honest about where you are going and why it matters. Not a vague wish, a specific outcome you could describe to a stranger. Clarity is the filter everything else runs through.'},
+  {t:'pillar', p:'Pillar two', h:'Direction', big:'Turn that outcome into the ordered steps that actually move you toward it. Not forty things. The few that carry weight, in the order they belong.'},
+  {t:'pillar', p:'Pillar three', h:'Focus', big:'Protect your attention for the one thing in front of you, and let the rest wait its turn. Focus is what finally lets you finish, and finishing is what builds momentum.'},
+  {t:'point', kick:'How they fit', h:'A week on the Formula', big:'Clarity names the outcome. Direction picks this week step. Focus guards the hours you give it. Run those three in order and the fourteen open loops quietly close, one at a time.'},
+  {t:'point', kick:'From my book', h:'Doubt less, do more', big:'Self doubt and procrastination are not character flaws. They are what happens when the path is unclear. Give the week a clear shape and the doubt has far less to grab on to.'},
+  {t:'point', kick:'The reset', h:'Cure your chronic procrastination', big:'When a task keeps slipping, it is almost always too big or too vague. Shrink it until the next action is obvious, start a seven step reset, and let a small finished thing pull the next one along.'},
+  {t:'part', kick:'Part three', h:'Your week, redrawn'},
+  {t:'looks', kick:'A normal Tuesday', h:'Fewer things, actually done', big:'You open the day knowing the one outcome that matters this week and the single step in front of you. The rest is parked, on purpose, where it is not nagging you. You finish, and you go home lighter.'},
+  {t:'whyme', kick:'Why me', h:'I have walked hundreds of women through this', big:'I am Trudy Simmons. I founded The Daisy Chain Group in 2010 and I have spent more than twenty years helping women entrepreneurs trade overwhelm for momentum, through the Hampshire Women community, the Shine on You Crazy Daisy podcast, and my book Doubt less, Do More.'},
+  {t:'cta', kick:'Your next step', h:'Come and do this with me', big:'If today gave you one clearer step, imagine a whole season of them. The Happy Business Mastermind is where we run the Formula together, every month, with the accountability that makes it stick. Join the waitlist or book a free call and we will find the right fit.', disc:'This masterclass is educational. No specific business or income result is guaranteed. Results vary and depend on your own effort, market and circumstances.', by:'Trudy Simmons · thedaisychaingroup.com'}
+];
+const stage = document.getElementById('stage');
+const count = document.getElementById('count');
+let i = 0;
+function render(){
+  stage.innerHTML = '';
+  const s = S[i];
+  const d = document.createElement('div');
+  d.className = 'slide on';
+  let html = '';
+  if(s.kick) html += '<div class="kick">'+s.kick+'</div>';
+  if(s.p) html += '<span class="pillar">'+s.p+'</span>';
+  if(s.h) html += (s.t==='title' ? '<h1>'+s.h+'</h1>' : '<h2>'+s.h+'</h2>');
+  if(s.sub) html += '<div class="sub">'+s.sub+'</div>';
+  if(s.big) html += '<div class="big">'+s.big+'</div>';
+  if(s.items){ html += '<ul>'; s.items.forEach(x=>html+='<li>'+x+'</li>'); html += '</ul>'; }
+  if(s.disc) html += '<div class="disc">'+s.disc+'</div>';
+  if(s.by) html += '<div class="by">'+s.by+'</div>';
+  d.innerHTML = html;
+  stage.appendChild(d);
+  count.textContent = (i+1)+' / '+S.length;
+}
+function go(n){ i = Math.max(0, Math.min(S.length-1, i+n)); render(); }
+document.addEventListener('keydown', e=>{ if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
+render();
+</script>
+</body>
+</html>
