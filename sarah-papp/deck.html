@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It's a Story, Not a Strategy — a live masterclass with Sarah Papp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Palette derived from brand.json: ground #f7f5f1 (light), ink #161e2a (her navy),
+     accent #0e5c67 (her teal, ranked #2). Light scheme because her site is light. */
+  :root{
+    --bg:#f7f5f1; --panel:#eef2f1; --ink:#161e2a; --soft:#44505c; --muted:#7c8690;
+    --rule:#dcd7cf; --accent:#0e5c67;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:#e7e3db;font-family:'Instrument Sans',-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+    padding:9vh 10vw;background:var(--bg)}
+  .slide.on{display:flex}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  h1{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,76px);line-height:1.04;letter-spacing:-.01em}
+  h1 .a{color:var(--accent);font-style:italic}
+  h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;font-size:clamp(28px,4.2vw,52px);line-height:1.1;margin-bottom:26px}
+  .lede{font-size:clamp(18px,2vw,26px);color:var(--soft);line-height:1.5;max-width:40ch}
+  .sub{font-size:clamp(16px,1.6vw,21px);color:var(--muted);margin-top:26px;max-width:46ch;line-height:1.5}
+  p.body{font-size:clamp(17px,1.7vw,22px);color:var(--soft);line-height:1.55;max-width:44ch;margin-bottom:16px}
+  .part{font-family:'Bodoni Moda',Georgia,serif;font-size:clamp(15px,1.4vw,19px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .big{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;font-size:clamp(40px,7vw,96px);line-height:1.02}
+  ul.list{list-style:none;margin-top:14px}
+  ul.list li{font-size:clamp(17px,1.8vw,23px);color:var(--soft);padding:14px 0 14px 34px;border-bottom:1px solid var(--rule);position:relative;max-width:48ch}
+  ul.list li:before{content:'';position:absolute;left:0;top:22px;width:14px;height:14px;border:2px solid var(--accent);border-radius:50%}
+  .steps{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px;max-width:60ch}
+  .step{border:1.5px solid var(--rule);border-radius:12px;padding:16px 20px;background:var(--panel);min-width:150px}
+  .step .n{font-family:'Bodoni Moda',serif;font-size:26px;color:var(--accent);font-weight:700}
+  .step .t{font-size:16px;color:var(--soft);margin-top:4px}
+  .credit{display:flex;gap:40px;flex-wrap:wrap;margin-top:24px}
+  .credit div{font-size:clamp(15px,1.5vw,20px);color:var(--soft)}
+  .credit b{color:var(--ink);font-weight:600}
+  .cta-box{margin-top:30px;border-top:1px solid var(--rule);padding-top:26px}
+  .cta-box .go{display:inline-block;font-family:'Instrument Sans';font-size:17px;font-weight:600;color:#fff;background:var(--accent);border-radius:100px;padding:15px 30px}
+  .disclaimer{font-size:12px;color:var(--muted);margin-top:34px;max-width:60ch;line-height:1.5}
+  .nav{position:fixed;bottom:18px;right:24px;font-size:12px;color:var(--muted);font-weight:500;z-index:10}
+  .title-foot{margin-top:40px;font-size:clamp(14px,1.4vw,18px);color:var(--muted)}
+  .title-foot b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="nav"><span id="pg">1</span> / <span id="pt">1</span> &nbsp;·&nbsp; arrow keys</div>
+<script>
+const S = [
+  {t:'title'},
+  {t:'who'},
+  {t:'trap'},
+  {t:'hook'},
+  {t:'part', part:'Part One', h:'The real problem'},
+  {t:'story'},
+  {t:'runs'},
+  {t:'more'},
+  {t:'part', part:'Part Two', h:'The shift'},
+  {t:'identity'},
+  {t:'path'},
+  {t:'mindbody'},
+  {t:'compassion'},
+  {t:'part', part:'Part Three', h:'Living from what is true'},
+  {t:'changes'},
+  {t:'day'},
+  {t:'whyme'},
+  {t:'recap'},
+  {t:'cta', disclaimer:'This masterclass is for education only. It is not therapy or medical advice. No specific result is guaranteed. Results vary from person to person.'}
+];
+
+function render(s){
+  switch(s.t){
+    case 'title': return `
+      <div class="kicker">A live masterclass for ambitious women</div>
+      <h1>It's a <span class="a">story</span>,<br>not a strategy.</h1>
+      <div class="sub">Why doing more keeps capable women stuck, and the shift that finally moves you out of overwhelm.</div>
+      <div class="title-foot">with <b>Sarah Papp</b>, Master Certified Coach (ICF PCC)</div>`;
+    case 'who': return `
+      <div class="kicker">Who this is for</div>
+      <h2>You're ambitious, capable, and quietly exhausted.</h2>
+      <p class="body">You carry a lot, and you carry it well. From the outside it looks like it's working.</p>
+      <p class="body">Inside, there's a low hum of "is this it?", and the sense that you've been living by everyone's rules but your own.</p>`;
+    case 'trap': return `
+      <div class="kicker">The trap</div>
+      <h2>You've already tried doing more.</h2>
+      <ul class="list">
+        <li>The planners and the productivity systems</li>
+        <li>The 5am routine, the discipline, the push</li>
+        <li>The next certification, the next goal, the next fix</li>
+      </ul>
+      <div class="sub">And you're more tired, not more free.</div>`;
+    case 'hook': return `
+      <div class="big">The problem was<br>never your <span style="color:var(--accent)">strategy</span>.</div>
+      <div class="sub">So a better plan was never going to fix it.</div>`;
+    case 'part': return `
+      <div class="part">${s.part}</div>
+      <h1 style="margin-top:14px">${s.h}</h1>`;
+    case 'story': return `
+      <div class="kicker">The real problem</div>
+      <h2>It's not a strategy issue.<br>It's a story issue.</h2>
+      <p class="body">Underneath the plans is a story about who you are and what you're allowed to want. That story runs the show.</p>
+      <p class="body">Change the strategy and the story stays. Change the story and everything downstream moves.</p>`;
+    case 'runs': return `
+      <div class="kicker">How the story runs you</div>
+      <h2>Listen for the old lines.</h2>
+      <ul class="list">
+        <li>"I should be able to handle this."</li>
+        <li>"If I slow down, it all falls apart."</li>
+        <li>"Who am I to want something different?"</li>
+      </ul>
+      <div class="sub">These aren't the truth. They're a story you learned.</div>`;
+    case 'more': return `
+      <div class="kicker">Why more backfires</div>
+      <h2>Effort on top of the old story just makes a tired version of the same life.</h2>
+      <p class="body">That's why the wins don't land, and why the finish line keeps moving.</p>`;
+    case 'identity': return `
+      <div class="kicker">The shift</div>
+      <h2>From who you've been<br>to who you're becoming.</h2>
+      <p class="body">This is identity-level work. Not talk therapy, not hustle coaching. You shift how you see yourself first, and the next step becomes obvious.</p>`;
+    case 'path': return `
+      <div class="kicker">The Alive &amp; Aligned path</div>
+      <h2>How the shift unfolds.</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div class="t">Name the story running you</div></div>
+        <div class="step"><div class="n">02</div><div class="t">Come back to your inner guidance</div></div>
+        <div class="step"><div class="n">03</div><div class="t">Rebuild self-trust</div></div>
+        <div class="step"><div class="n">04</div><div class="t">Choose from alignment, not fear</div></div>
+        <div class="step"><div class="n">05</div><div class="t">Take the next aligned step</div></div>
+      </div>`;
+    case 'mindbody': return `
+      <div class="kicker">Mind and body</div>
+      <h2>Your body knew before your mind did.</h2>
+      <p class="body">Overwhelm disconnects you from your own guidance. You'll practice coming back to it, and using the body as an anchor when life feels like a rollercoaster.</p>`;
+    case 'compassion': return `
+      <div class="kicker">The posture</div>
+      <h2>This is done with self-compassion, not self-pressure.</h2>
+      <p class="body">You don't change by shaming yourself into it. Truth, self-trust, and the courage to keep choosing alignment do the work.</p>`;
+    case 'changes': return `
+      <div class="kicker">What changes</div>
+      <h2>Clarity, self-trust, and aligned action.</h2>
+      <ul class="list">
+        <li>You stop auditioning for a life you already have the right to</li>
+        <li>You make decisions from guidance, not fear</li>
+        <li>You feel alive in your own life again</li>
+      </ul>`;
+    case 'day': return `
+      <div class="kicker">A day on the other side</div>
+      <h2>Still ambitious. No longer abandoning yourself.</h2>
+      <p class="body">The drive is still there. What's gone is the proving, the apology, and the quiet exhaustion of living someone else's rules.</p>`;
+    case 'whyme': return `
+      <div class="kicker">Why me</div>
+      <h2>Sarah Papp</h2>
+      <p class="body">Master Certified Coach (ICF PCC), 13+ years helping women reclaim power, purpose, and presence.</p>
+      <div class="credit">
+        <div><b>Trained by</b><br>Martha Beck, PhD</div>
+        <div><b>Instructor</b><br>Wayfinder Coach Training</div>
+        <div><b>Has coached</b><br>Fortune 100 leaders</div>
+        <div><b>Has trained</b><br>hundreds of new coaches</div>
+      </div>`;
+    case 'recap': return `
+      <div class="kicker">The whole thing in one line</div>
+      <div class="big">It's a <span style="color:var(--accent)">story</span>,<br>not a strategy.</div>
+      <div class="sub">And the story can change.</div>`;
+    case 'cta': return `
+      <div class="kicker">Your next move</div>
+      <h2>Ready to come home to yourself?</h2>
+      <p class="body">If this is the work you've been circling, let's talk about what it looks like for you.</p>
+      <div class="cta-box">
+        <span class="go">Book an alignment call with Sarah</span>
+      </div>
+      <div class="disclaimer">${s.disclaimer}</div>`;
+  }
+  return '';
+}
+
+const stage=document.getElementById('stage');
+stage.innerHTML = S.map((s,i)=>`<section class="slide${i===0?' on':''}" data-i="${i}">${render(s)}</section>`).join('');
+document.getElementById('pt').textContent = S.length;
+let i=0; const slides=[...document.querySelectorAll('.slide')];
+function go(n){ i=Math.max(0,Math.min(S.length-1,n)); slides.forEach((el,k)=>el.classList.toggle('on',k===i)); document.getElementById('pg').textContent=i+1; }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ')go(i+1); if(e.key==='ArrowLeft')go(i-1); });
+stage.addEventListener('click',()=>go(i+1));
+</script>
+</body>
+</html>
