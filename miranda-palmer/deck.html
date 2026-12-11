@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full and Still Broke — a live class for therapists · zynnyme</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#161318;        /* deep charcoal ground, derived from brand #1a1a1a */
+    --panel:#221d24;     /* raised panel */
+    --rule:rgba(255,255,255,0.12);
+    --ink:#ece9ef;       /* off-white body */
+    --muted:#a79fb0;     /* muted */
+    --accent:#e4007d;    /* zynnyme magenta (dominant brand accent) */
+    --accent2:#2bbab8;   /* zynnyme teal (secondary) */
+    --head:'Montserrat',Georgia,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+  .deck{display:flex;flex-direction:column}
+  .slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
+    padding:9vh 9vw;position:relative;border-bottom:1px solid var(--rule)}
+  .deck{scroll-snap-type:y mandatory;height:100vh;overflow-y:auto}
+  .kick{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+  h1{font-family:var(--head);font-weight:800;font-size:clamp(34px,6vw,76px);line-height:1.04;letter-spacing:-.01em}
+  h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,4.4vw,52px);line-height:1.1;letter-spacing:-.01em}
+  .accent{color:var(--accent)}
+  .accent2{color:var(--accent2)}
+  .sub{font-size:clamp(18px,2.1vw,26px);line-height:1.5;color:var(--muted);margin-top:26px;max-width:40ch}
+  .lead{font-size:clamp(22px,2.6vw,34px);line-height:1.4;max-width:24ch;font-weight:500}
+  ul{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:18px;max-width:46ch}
+  li{display:flex;gap:16px;font-size:clamp(17px,1.9vw,23px);line-height:1.4}
+  li::before{content:'';flex:none;width:12px;height:12px;margin-top:9px;border-radius:3px;background:var(--accent)}
+  li.t2::before{background:var(--accent2)}
+  .num{font-family:var(--head);font-weight:800;font-size:clamp(40px,7vw,96px);color:var(--panel);
+    -webkit-text-stroke:2px var(--accent);line-height:.9}
+  .fw{display:flex;gap:28px;align-items:flex-start}
+  .fw .num{flex:none}
+  .fwtext h2{margin-bottom:14px}
+  .fwtext p{font-size:clamp(17px,2vw,24px);line-height:1.5;color:var(--muted);max-width:42ch}
+  .presenter{margin-top:46px;font-family:var(--head);font-weight:600;font-size:clamp(16px,1.8vw,21px);color:var(--ink)}
+  .presenter span{color:var(--muted);font-weight:500}
+  .tag{position:absolute;top:6vh;right:9vw;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted)}
+  .cta-box{margin-top:30px;display:flex;flex-direction:column;gap:14px;max-width:40ch}
+  .cta-step{font-family:var(--head);font-weight:700;font-size:clamp(19px,2.2vw,27px)}
+  .cta-step .accent2{display:block;font-weight:600;font-size:.72em;color:var(--accent2);margin-top:4px}
+  .disc{margin-top:40px;font-size:14px;line-height:1.5;color:var(--muted);max-width:52ch;border-top:1px solid var(--rule);padding-top:18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin-top:30px;max-width:52ch}
+  .grid2 .cell{font-size:clamp(16px,1.8vw,22px);line-height:1.4}
+  .grid2 .cell b{font-family:var(--head);color:var(--accent2);display:block;font-weight:700;margin-bottom:4px}
+  .stat{font-family:var(--head);font-weight:800;color:var(--accent)}
+  .foot{position:absolute;bottom:5vh;left:9vw;font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const S = [
+  {t:'title', k:'A live class for therapists in private practice',
+    h:'Full and Still <span class="accent">Broke</span>.',
+    sub:'The clinician’s path to a private practice that pays you well, without more clients and without burning out.',
+    presenter:'Miranda Palmer, LMFT  ·  <span>zynnyme · Business Coaching for Therapists</span>' },
+
+  {t:'content', k:'Who this is for',
+    h:'You’re booked out. You’re still underpaid.',
+    body:['You are a licensed therapist with a real caseload.',
+          'You care deeply about your clients and your clinical work.',
+          'And at the end of the month, the numbers still do not add up.'] },
+
+  {t:'content', k:'The trap',
+    h:'You were trained to be a great clinician.',
+    lead:'Nobody trained you to run the business.',
+    body:['So you took insurance to feel safe.',
+          'You kept your fee low so you wouldn’t scare anyone off.',
+          'You added more hours instead of more income.'] },
+
+  {t:'statement', k:'The reframe',
+    h:'A broke, burned-out therapist is <span class="accent">not</span> a more ethical one.',
+    sub:'Financial health is not the opposite of good care. It is what makes good care sustainable.' },
+
+  {t:'section', k:'Part One', h:'Why a full caseload <span class="accent2">still</span> leaves you broke.' },
+
+  {t:'content', k:'The core problem',
+    h:'Two things break at once. Most help fixes only one.',
+    body:['The external structure: your niche, your fee, cash-pay versus insurance, how the practice is built.',
+          'The internal block: the money story and the nervous-system fear that keep your fee where it is.',
+          'Fix the spreadsheet without the block and the fee creeps back down. Fix the mindset without the structure and nothing changes on paper.'] },
+
+  {t:'content', k:'The external leaks',
+    h:'Where the money quietly goes.',
+    body:['A fee set years ago and never revisited.',
+          'Insurance panels paying a fraction of your worth.',
+          'No clear niche, so marketing never compounds.',
+          'A full schedule that caps your income at your own stamina.'] },
+
+  {t:'content', k:'The internal block',
+    h:'The part no business course touches.',
+    lead:'Raising your fee is a nervous-system event, not a math problem.',
+    body:['The fear that charging more makes you greedy.',
+          'The story that good therapists don’t think about money.',
+          'The freeze that shows up the moment you try to say the new number out loud.'] },
+
+  {t:'section', k:'Part Two', h:'The <span class="accent">zynnyme</span> method.' },
+
+  {t:'framework', k:'Framework 1', num:'01',
+    h:'Financial Health Improves Clinical Outcomes',
+    p:'A therapist who is paid well sees an ethical caseload, takes real time off, and shows up rested. The money is clinical infrastructure. We treat it that way.' },
+
+  {t:'framework', k:'Framework 2', num:'02',
+    h:'Internal and External, held together',
+    p:'We are licensed clinicians, not business coaches who happen to work with therapists. Seven of our coaches are Brainspotting-trained. We work the money block and the business strategy in the same room, at the same time.' },
+
+  {t:'framework', k:'Framework 3', num:'03',
+    h:'A plan for your Stage, not everyone’s',
+    p:'Starting Out, Building, or Scaling. Each stage has one bottleneck that matters now. The plan meets you where your practice actually is, instead of a one-size-fits-all curriculum.' },
+
+  {t:'framework', k:'Framework 4', num:'04',
+    h:'Built around your whole life',
+    p:'Your business should honor your life, not deplete it. We design for sustainable income and real capacity, not a grind-until-you-quit model. Growth is supposed to feel like relief.' },
+
+  {t:'section', k:'Part Three', h:'What changes, in your numbers and your week.' },
+
+  {t:'content', k:'The levers',
+    h:'A handful of decisions, made on purpose.',
+    body:['A niche that actually pays, not just one you can tolerate.',
+          'A fee your market will bear, raised in a sequence you can hold.',
+          'Cash-pay versus insurance, decided for your market, not from fear.',
+          'A group practice only if you want one. Time off without losing income.'] },
+
+  {t:'grid', k:'What becomes possible', h:'The shape of the change.',
+    cells:[['Rates','Members have moved from <span class="stat">$95 to $200</span>, and <span class="stat">$120 to $280</span>.'],
+           ['Panels','Clinicians moving off insurance panels onto private pay, on their terms.'],
+           ['Income','One member reports <span class="stat">$17k/month</span> after expenses.'],
+           ['Time','A full, balanced caseload instead of an endless one.']],
+    note:'These are members’ own reported results. Your practice and market are your own; results vary.' },
+
+  {t:'content', k:'Why trust this',
+    h:'We have done this with 2,000+ therapists since 2010.',
+    body:['Miranda Palmer, LMFT and Kelly Higdon, LMFT, both licensed clinicians who built cash-pay practices from scratch.',
+          'Authors of Therapist Burnout and Beyond the Hour; hosts of the Starting a Private Practice podcast.',
+          'An APA-approved continuing-education provider. Fifteen years, one method, refined with real practices.'] },
+
+  {t:'statement', k:'The whole class in one line',
+    h:'Fix <span class="accent">both</span>. In that order.',
+    sub:'The structure that lets your practice pay you, and the internal block that keeps your fee too low. Neither works alone.' },
+
+  {t:'cta', k:'Your next step',
+    h:'Ready to build the practice that pays you?',
+    steps:[['Book a Business Breakthrough Session','A focused 1:1 assessment and a 30-day action plan for your stage.'],
+           ['Or enroll in Business School for Therapists','The 12-month program: coaching, community, and 32 CE credits.']],
+    disc:'This class is educational. It is not therapy, financial advice, or a promise of income. Results vary with your practice, your market, and the work you put in. Nothing here is a guarantee.' }
+];
+
+const deck = document.getElementById('deck');
+S.forEach((s, i) => {
+  const el = document.createElement('section');
+  el.className = 'slide';
+  let inner = '';
+  if (s.k) inner += `<div class="kick">${s.k}</div>`;
+  if (s.t === 'title') {
+    inner += `<h1>${s.h}</h1>`;
+    if (s.sub) inner += `<div class="sub">${s.sub}</div>`;
+    if (s.presenter) inner += `<div class="presenter">${s.presenter}</div>`;
+  } else if (s.t === 'section') {
+    inner += `<h1>${s.h}</h1>`;
+  } else if (s.t === 'statement') {
+    inner += `<h1>${s.h}</h1>`;
+    if (s.sub) inner += `<div class="sub">${s.sub}</div>`;
+  } else if (s.t === 'framework') {
+    inner += `<div class="fw"><div class="num">${s.num}</div><div class="fwtext"><h2>${s.h}</h2><p>${s.p}</p></div></div>`;
+  } else if (s.t === 'grid') {
+    inner += `<h2>${s.h}</h2><div class="grid2">` +
+      s.cells.map(c => `<div class="cell"><b>${c[0]}</b>${c[1]}</div>`).join('') + `</div>`;
+    if (s.note) inner += `<div class="disc">${s.note}</div>`;
+  } else if (s.t === 'cta') {
+    inner += `<h1>${s.h}</h1><div class="cta-box">` +
+      s.steps.map(st => `<div class="cta-step">${st[0]}<span class="accent2">${st[1]}</span></div>`).join('') + `</div>`;
+    if (s.disc) inner += `<div class="disc">${s.disc}</div>`;
+  } else {
+    inner += `<h2>${s.h}</h2>`;
+    if (s.lead) inner += `<div class="lead" style="margin-top:20px">${s.lead}</div>`;
+    if (s.body) inner += `<ul>` + s.body.map((b, j) => `<li class="${j % 2 ? 't2' : ''}">${b}</li>`).join('') + `</ul>`;
+  }
+  inner += `<div class="tag">zynnyme</div>`;
+  inner += `<div class="foot">${String(i + 1).padStart(2, '0')} / ${String(S.length).padStart(2, '0')}</div>`;
+  el.innerHTML = inner;
+  deck.appendChild(el);
+});
+</script>
+</body>
+</html>
