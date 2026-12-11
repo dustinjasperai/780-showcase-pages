@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Five Questions | A Masterclass with Ashley Strong Smith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg: #f6f1e6;
+    --panel: #efe6d4;
+    --ink: #012b30;
+    --ink-soft: #3c4a3f;
+    --accent: #012b30;
+    --rule: #ddd0b6;
+  }
+  html,body { height:100%; }
+  body {
+    font-family:'Inter',-apple-system,sans-serif;
+    background:var(--ink);
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh;
+  }
+  #stage {
+    width:100%; max-width:960px; aspect-ratio:16/9; position:relative;
+    background:var(--bg); overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+  }
+  .slide {
+    position:absolute; inset:0; padding:64px 72px;
+    display:none; flex-direction:column; justify-content:center;
+  }
+  .slide.on { display:flex; }
+  .kicker { font-family:'Inter',sans-serif; font-size:13px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); opacity:.75; margin-bottom:20px; }
+  h1 { font-family:'Cardo',Georgia,serif; font-weight:700; font-size:58px; line-height:1.08; color:var(--ink); letter-spacing:-.01em; }
+  h2 { font-family:'Cardo',Georgia,serif; font-weight:700; font-size:40px; line-height:1.15; color:var(--ink); }
+  .lead { font-family:'Cardo',Georgia,serif; font-size:34px; line-height:1.3; color:var(--ink); font-style:italic; }
+  p.body { font-size:21px; line-height:1.6; color:var(--ink-soft); margin-top:22px; max-width:46ch; }
+  .promise { font-size:22px; color:var(--ink-soft); margin-top:24px; }
+  .part { font-family:'Inter',sans-serif; font-size:15px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .part-title { font-family:'Cardo',Georgia,serif; font-size:48px; line-height:1.12; color:var(--ink); margin-top:14px; }
+  .q { font-family:'Cardo',Georgia,serif; font-size:52px; line-height:1.1; color:var(--ink); }
+  .qn { font-family:'Inter',sans-serif; font-size:15px; font-weight:600; letter-spacing:.14em; color:var(--accent); opacity:.7; margin-bottom:18px; }
+  ul.look { margin-top:26px; list-style:none; }
+  ul.look li { font-size:22px; color:var(--ink-soft); padding:10px 0 10px 28px; position:relative; border-bottom:1px solid var(--rule); max-width:42ch; }
+  ul.look li::before { content:""; position:absolute; left:0; top:20px; width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  .accent-panel { background:var(--panel); }
+  .disclaimer { margin-top:30px; font-size:13px; color:var(--ink-soft); opacity:.75; max-width:52ch; font-family:'Inter',sans-serif; }
+  .cta-step { font-size:24px; color:var(--ink-soft); margin-top:20px; max-width:44ch; }
+  .footer { position:absolute; bottom:26px; left:72px; right:72px; display:flex; justify-content:space-between; font-family:'Inter',sans-serif; font-size:12px; color:var(--ink-soft); opacity:.6; letter-spacing:.04em; }
+  #nav { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); display:flex; gap:14px; align-items:center; font-family:'Inter',sans-serif; font-size:13px; color:#cfc7b5; }
+  #nav button { background:transparent; border:1px solid #4a5a56; color:#e9e2d2; border-radius:6px; padding:6px 12px; cursor:pointer; }
+  @media (max-width:640px){ h1{font-size:38px;} h2{font-size:28px;} .q{font-size:34px;} .slide{padding:40px 36px;} .part-title{font-size:32px;} }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="nav"><button onclick="go(-1)">Prev</button><span id="count"></span><button onclick="go(1)">Next</button></div>
+<script>
+const S = [
+  {t:'title', kicker:'A live masterclass with Ashley Strong Smith', h:'The Five Questions', promise:'Building an intentional life one small practice at a time.'},
+  {t:'who', kicker:'Who this is for', lead:'For the woman who knows there is more to her life than getting through the day.'},
+  {t:'trap', kicker:'The trap', h2:'You keep waiting for the big moment', body:'The clean slate. The new you. The season when everything finally changes. It keeps not coming, and the days keep passing anyway.'},
+  {t:'hook', accent:true, lead:'You do not need a new version of yourself. You need space to hear the one that is already there.'},
+  {t:'part', part:'Part One', title:'Why a "new you" never arrives'},
+  {t:'point', h2:'Reinvention runs on pressure', body:'Pressure always fades. What it leaves behind is the same life you started with, plus a quiet layer of guilt for not changing it.'},
+  {t:'point', h2:'Intention is not a destination', body:'It is not a place you arrive once and keep. It is a practice you return to, on ordinary days, in small and repeatable ways.'},
+  {t:'thesis', accent:true, lead:'Small choices become practices. Practices become patterns. Patterns shape a life.'},
+  {t:'part', part:'Part Two', title:'The Heart-Centered Foundation'},
+  {t:'point', h2:'Ground before you decide', body:'Before any choice, you return to what you actually value. Choices made from alignment hold. Choices made from pressure quietly fall apart.'},
+  {t:'framework', kicker:'The framework', h2:'Five questions you learn to live by', body:'A simple compass you can return to at any crossroads, big or small. You will learn each one in the class.'},
+  {t:'q', qn:'Question One', q:'What matters to me?'},
+  {t:'q', qn:'Question Two', q:'What do I want to make space for?'},
+  {t:'q', qn:'Question Three', q:'What feels true?'},
+  {t:'q', qn:'Question Four', q:'What is asking for my attention?'},
+  {t:'q', qn:'Question Five', q:'What is the next courageous step?'},
+  {t:'part', part:'Part Three', title:'What a week of practice looks like'},
+  {t:'look', h2:'Nothing dramatic. Everything different.', items:['A morning pause before the day takes over','One of the five questions, answered honestly','One boundary kept, without apology','One small courageous step, taken']},
+  {t:'why', kicker:'Why me', h2:'I am Ashley Strong Smith', body:'Intentional-living coach, retreat host, yoga teacher and host of the Living an Intentional Life podcast. My work is helping women slow down, listen inward, and build a life that feels genuinely their own.'},
+  {t:'cta', kicker:'Your next step', h:'Ready to go deeper?', step:'Book a connection call and we will find your next courageous step together.', disclaimer:'This masterclass is for educational and informational purposes only. Results vary from person to person, and nothing shared here is a guarantee of any specific outcome.'}
+];
+
+const stage = document.getElementById('stage');
+stage.innerHTML = S.map((s,i)=>{
+  let inner='';
+  const foot = '<div class="footer"><span>Ashley Strong Smith</span><span>Intentional Living</span></div>';
+  if(s.t==='title') inner = `<div class="kicker">${s.kicker}</div><h1>${s.h}</h1><div class="promise">${s.promise}</div>`;
+  else if(s.t==='who') inner = `<div class="kicker">${s.kicker}</div><div class="lead">${s.lead}</div>`;
+  else if(s.t==='trap') inner = `<div class="kicker">${s.kicker}</div><h2>${s.h2}</h2><p class="body">${s.body}</p>`;
+  else if(s.t==='hook'||s.t==='thesis') inner = `<div class="lead">${s.lead}</div>`;
+  else if(s.t==='part') inner = `<div class="part">${s.part}</div><div class="part-title">${s.title}</div>`;
+  else if(s.t==='point') inner = `<h2>${s.h2}</h2><p class="body">${s.body}</p>`;
+  else if(s.t==='framework') inner = `<div class="kicker">${s.kicker}</div><h2>${s.h2}</h2><p class="body">${s.body}</p>`;
+  else if(s.t==='q') inner = `<div class="qn">${s.qn}</div><div class="q">${s.q}</div>`;
+  else if(s.t==='look') inner = `<h2>${s.h2}</h2><ul class="look">${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  else if(s.t==='why') inner = `<div class="kicker">${s.kicker}</div><h2>${s.h2}</h2><p class="body">${s.body}</p>`;
+  else if(s.t==='cta') inner = `<div class="kicker">${s.kicker}</div><h1>${s.h}</h1><div class="cta-step">${s.step}</div><div class="disclaimer">${s.disclaimer}</div>`;
+  return `<section class="slide${s.accent?' accent-panel':''}" data-i="${i}">${inner}${foot}</section>`;
+}).join('');
+
+let cur=0; const slides=[...document.querySelectorAll('.slide')];
+function show(n){ slides.forEach((el,i)=>el.classList.toggle('on',i===n)); document.getElementById('count').textContent=`${n+1} / ${S.length}`; }
+function go(d){ cur=Math.max(0,Math.min(S.length-1,cur+d)); show(cur); }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ')go(1); if(e.key==='ArrowLeft')go(-1); });
+stage.addEventListener('click',()=>go(1));
+show(0);
+</script>
+</body>
+</html>
