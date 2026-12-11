@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booked From the Front of the Room, Get Speaking Gigs</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf6;
+    --panel:#e8edf3;
+    --ink:#0a2338;
+    --accent:#c9a227;
+    --rule:#d9dee6;
+    --muted:#5b6b7b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--ink);
+    font-family:"Source Sans 3",system-ui,sans-serif;
+    color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;
+  }
+  #stage{
+    width:min(96vw,1040px);
+    aspect-ratio:16/9;
+    background:var(--bg);
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+    border-radius:4px;
+  }
+  .slide{
+    position:absolute;inset:0;
+    padding:7% 8%;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .slide.on{display:flex}
+  h1,h2,h3,.k,.n{font-family:"Libre Franklin",sans-serif}
+  .k{
+    text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;
+    font-weight:700;color:var(--accent);margin-bottom:1.1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.04;letter-spacing:-.01em}
+  h2{font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:700;line-height:1.1;margin-bottom:1.1rem}
+  .sub{font-size:clamp(1rem,1.7vw,1.35rem);color:var(--muted);margin-top:1.2rem;max-width:42ch;font-weight:500}
+  p.lead{font-size:clamp(1.05rem,1.9vw,1.5rem);line-height:1.5;max-width:46ch;margin-top:.3rem}
+  .big p.lead{font-size:clamp(1.3rem,2.6vw,2rem);font-weight:600;max-width:40ch}
+  ul{list-style:none;margin-top:1.4rem;display:grid;gap:.85rem;max-width:52ch}
+  li{position:relative;padding-left:1.7rem;font-size:clamp(.98rem,1.5vw,1.2rem);line-height:1.4}
+  li::before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
+  .pillar-n{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;color:var(--accent);line-height:1}
+  .pillar-n .lab{display:block;font-family:"Source Sans 3";font-size:.8rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:.4rem}
+  .prow{display:grid;grid-template-columns:auto 1fr;gap:2.4rem;align-items:center}
+  .foot{position:absolute;left:8%;bottom:5.4%;font-family:"Libre Franklin";font-weight:700;font-size:.82rem;letter-spacing:.04em;color:var(--ink)}
+  .foot .bar{display:inline-block;width:1.6rem;height:.18rem;background:var(--accent);vertical-align:middle;margin-right:.6rem}
+  .cta-box{background:var(--ink);color:#fff;padding:.9rem 1.5rem;border-radius:3px;display:inline-block;font-family:"Libre Franklin";font-weight:700;margin-top:1.8rem;font-size:1.05rem}
+  .note{position:absolute;left:8%;right:8%;bottom:5.2%;font-size:.72rem;color:var(--muted);line-height:1.4;max-width:60ch}
+  .title-wrap{border-left:5px solid var(--accent);padding-left:1.6rem}
+  .credit{margin-top:1.6rem;font-family:"Libre Franklin";font-weight:700;color:var(--accent)}
+  #nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;color:#cdd5df;font-family:"Source Sans 3";font-size:.85rem}
+  #nav button{background:rgba(255,255,255,.1);color:#fff;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+  #prog{position:absolute;top:0;left:0;height:4px;background:var(--accent);transition:width .25s}
+</style>
+</head>
+<body>
+<div id="stage"><div id="prog"></div></div>
+<div id="nav"><button id="prev">‹</button><span id="count"></span><button id="next">›</button></div>
+<script>
+const S = [
+  {t:'title', k:'A live masterclass with Tim David', h:'Booked From the Front of the Room', s:'How a non-corporate speaker lands high-fee corporate gigs from scratch', f:'Get Speaking Gigs'},
+  {t:'who', k:'Who this is for', h:'This room is for you if', items:['You are good in front of a room but stuck taking free or low-fee gigs','You have expertise a corporate audience needs but no corporate title','You are tired of emailing organizers and hearing nothing back']},
+  {t:'statement', k:'The trap', h:'The grind you already know', p:'You send another message to another event organizer. You wait. You hear nothing. So you take the free gig again, and hope it turns into something.'},
+  {t:'statement', big:true, h:'The problem was never your talk.', p:'It is that you are prospecting like a salesperson instead of booking like a speaker.'},
+  {t:'content', k:'Part one', h:'Why the cold-pitch grind fails', items:['Organizers ignore cold outreach from people they have never seen speak','The belief that you need a corporate topic keeps you off corporate stages','Free gigs lead nowhere when nothing is built to convert them']},
+  {t:'statement', k:'The part nobody tells you', h:'The rooms are already open', p:'A specific, knowable set of organizations hires brand-new speakers all the time. They are not hard to reach. They are hard to reach the way most speakers try.'},
+  {t:'statement', k:'Part two', big:true, h:'The Get Speaking Gigs system', p:'Five moves that turn a speaker into a booked speaker.'},
+  {t:'pillar', n:'01', h:'Network from the front of the room', p:'If you are going to network, do it with a mic in your hand. Every talk, even a free one, is where your next booking is sitting in the audience. You stop cold-pitching and let the room come to you.'},
+  {t:'pillar', n:'02', h:'Go where new speakers get hired', p:'There is a short, specific list of the kinds of organizations that book speakers who have never spoken for them before. Know who they are and what they want to hear, and you stop guessing and start getting invited.'},
+  {t:'pillar', n:'03', h:'Turn free gigs into paid ones', p:'A free talk is not charity, it is a pipeline. The right offer from the stage, the right follow-up, and the right proof turn one unpaid room into the next paid corporate booking.'},
+  {t:'pillar', n:'04', h:'Build a topic a buyer will book', p:'You do not need a corporate background to get booked by corporate buyers. You need a topic framed around the result they care about. A magician did it, and so can you.'},
+  {t:'pillar', n:'05', h:'Say it so it sells', p:'Clear beats clever. Quality beats quantity. Be brief. The words you use before, during, and after the talk decide whether the room leans in and whether the buyer calls you back.'},
+  {t:'statement', k:'Part three', h:'What it actually looks like', p:'Fewer gigs. Higher fees. A calendar you chose. The goal was never more stages, it was the right ones at the right fee.'},
+  {t:'content', h:'The path, in order', items:['Pick the topic a corporate buyer will book','Get your one-sheet and proof ready to send','Speak where new speakers actually get hired','Convert every free gig into a paid one','Raise your fee as the calendar fills']},
+  {t:'credibility', k:'Why listen to me', h:'From the back of a magic show to the corporate stage', p:'I spent years as a full-time magician doing more than 300 shows a year. When I moved into professional speaking I made about three times the income doing less than a tenth of the gigs. I built Get Speaking Gigs to hand other speakers the same system.', f:'Tim David'},
+  {t:'statement', k:'The mistake', h:'Do not wait to feel ready', p:'Readiness is not fame or a decade of experience. Readiness is a bookable topic, a one-sheet, and a room. You can have all three faster than you think.'},
+  {t:'content', h:'What you walk away with', items:['A clear, bookable corporate topic','A way to find the rooms that hire new speakers','A method to turn free talks into paid bookings','The confidence to raise your fee']},
+  {t:'cta', k:'Your next step', h:'Ready to get booked?', p:'If you want help turning this into your own calendar of paid corporate gigs, the next step is a short conversation with me.', cta:'Book a call with Tim', note:'This masterclass is educational only. No income, fee, or booking results are guaranteed; outcomes vary with effort, topic, and market.'}
+];
+
+const stage = document.getElementById('stage');
+const prog = document.getElementById('prog');
+function esc(x){return (x||'')}
+function render(){
+  document.querySelectorAll('.slide').forEach(e=>e.remove());
+  S.forEach((s,i)=>{
+    const d = document.createElement('section');
+    d.className = 'slide' + (s.big?' big':'') + (i===0?' on':'');
+    let inner = '';
+    if(s.k) inner += `<div class="k">${esc(s.k)}</div>`;
+    if(s.t==='title'){
+      inner = `<div class="title-wrap"><div class="k">${esc(s.k)}</div><h1>${esc(s.h)}</h1><div class="sub">${esc(s.s)}</div></div>`;
+    } else if(s.t==='who' || s.t==='content'){
+      inner += `<h2>${esc(s.h)}</h2><ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    } else if(s.t==='statement'){
+      inner += `<h1>${esc(s.h)}</h1><p class="lead">${esc(s.p)}</p>`;
+    } else if(s.t==='pillar'){
+      inner += `<div class="prow"><div class="pillar-n">${esc(s.n)}<span class="lab">Move</span></div><div><h2>${esc(s.h)}</h2><p class="lead">${esc(s.p)}</p></div></div>`;
+    } else if(s.t==='credibility'){
+      inner += `<h2>${esc(s.h)}</h2><p class="lead">${esc(s.p)}</p><div class="credit">${esc(s.f)}</div>`;
+    } else if(s.t==='cta'){
+      inner += `<h1>${esc(s.h)}</h1><p class="lead">${esc(s.p)}</p><div class="cta-box">${esc(s.cta)}</div><div class="note">${esc(s.note)}</div>`;
+    }
+    if(s.f && s.t!=='credibility' && s.t!=='title'){ /* no-op */ }
+    if(s.t!=='cta') inner += `<div class="foot"><span class="bar"></span>Get Speaking Gigs</div>`;
+    d.innerHTML = inner;
+    stage.appendChild(d);
+  });
+}
+let cur = 0;
+function show(n){
+  const slides = document.querySelectorAll('.slide');
+  cur = Math.max(0, Math.min(slides.length-1, n));
+  slides.forEach((e,i)=>e.classList.toggle('on', i===cur));
+  prog.style.width = ((cur+1)/slides.length*100)+'%';
+  document.getElementById('count').textContent = (cur+1)+' / '+slides.length;
+}
+render();
+show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')show(cur+1);
+  if(e.key==='ArrowLeft')show(cur-1);
+});
+</script>
+</body>
+</html>
