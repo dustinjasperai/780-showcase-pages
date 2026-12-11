@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Practice That Runs Without You | Elevated Dietetics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf7f8;
+    --panel:#f5ece9;
+    --rule:#e7ded9;
+    --ink:#25273b;
+    --accent:#a8445a;
+    --muted:#6c6e80;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:6vh 7vw}
+  .slide{display:none;width:100%;max-width:960px}
+  .slide.on{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kicker{font-size:14px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  h1{font-family:'Libre Bodoni',Georgia,serif;font-weight:600;font-size:56px;line-height:1.08;letter-spacing:-.01em}
+  h2{font-family:'Libre Bodoni',Georgia,serif;font-weight:600;font-size:40px;line-height:1.14;margin-bottom:18px}
+  .sub{font-size:23px;line-height:1.5;color:var(--muted);margin-top:22px;max-width:40ch}
+  .body{font-size:22px;line-height:1.6;color:#3a3c4a;margin-top:18px;max-width:46ch}
+  .big{font-family:'Libre Bodoni',Georgia,serif;font-size:72px;line-height:1.05;color:var(--accent)}
+  .partnum{font-family:'Libre Bodoni',Georgia,serif;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  ul{margin-top:22px;list-style:none}
+  li{font-size:22px;line-height:1.45;color:#3a3c4a;padding-left:30px;position:relative;margin-bottom:16px;max-width:44ch}
+  li::before{content:'';position:absolute;left:0;top:11px;width:12px;height:12px;border-radius:3px;background:var(--accent)}
+  .pill{display:inline-block;font-family:'Libre Bodoni',serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);border-radius:100px;padding:7px 16px;margin-bottom:20px}
+  .name{font-weight:700;color:var(--ink)}
+  .disc{font-size:15px;color:var(--muted);margin-top:26px;max-width:52ch;line-height:1.5}
+  .foot{position:fixed;left:7vw;right:7vw;bottom:3.4vh;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+  .foot b{color:var(--ink);font-weight:600}
+  .nav{position:fixed;right:7vw;bottom:3.4vh;font-size:13px;color:var(--muted)}
+  .cta-box{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:40px 44px;box-shadow:0 20px 50px rgba(37,39,59,.08)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="foot"><b>Elevated Dietetics</b><span>with Jodie Sheraton, APD</span></div>
+<div class="nav" id="nav"></div>
+<script>
+const S = [
+  {t:'title', kicker:'A live masterclass for private practice dietitians',
+   h:'The Practice That Runs Without You',
+   sub:'Building a team-based dietetics clinic using the Elevated Method and the Five Pillars to Growth. Presented live by Jodie Sheraton, APD.'},
+
+  {t:'who', kicker:'Who this is for',
+   h:'The fully booked owner',
+   body:'You run a clinic-based private practice. Your calendar is full, your clients get great care, and the only way you can see to grow is to add more of your own hours. This hour is for you.'},
+
+  {t:'trap', kicker:'The trap',
+   h:'More clients is not a growth plan',
+   body:'Most dietitians reach for the same lever: see more clients, add more sessions, work more evenings. It feels like growth. It is really just a busier version of the same ceiling.'},
+
+  {t:'reframe', kicker:'The reframe',
+   h:'You cannot out-hour a full calendar',
+   big:'It is a team problem.',
+   sub:'The practices that keep growing are not the ones with the busiest owner. They are the ones that run on a team and a set of systems, so the owner stops being the bottleneck.'},
+
+  {t:'part', part:'Part One', h:'Why the ceiling is real',
+   body:'The problem is not effort. It is that the whole practice lives in one head, which means it can only ever be as big as one person.'},
+
+  {t:'point', kicker:'The real ceiling',
+   h:'Everything routes through you',
+   items:['Every clinical decision waits for you','Every system is in your memory, not on paper','Every new hire needs you to train them from scratch']},
+
+  {t:'point', kicker:'The cost',
+   h:'What that quietly costs',
+   body:'You cannot take leave without the revenue stopping. You cannot raise your fees because you are the product. And the business is worth very little without you in the room every day.'},
+
+  {t:'part', part:'Part Two', h:'The Five Pillars to Growth',
+   body:'My framework for building a practice that grows on a team, not on your hours. Each pillar is a lever you work in turn, not all at once.'},
+
+  {t:'pillar', pill:'Pillar One', h:'Integrity', body:'Values-based positioning. Get clear on who you serve and what you stand for, so every later decision has something to measure against.'},
+
+  {t:'pillar', pill:'Pillar Two', h:'Innovation', body:'Service and delivery models that are not just you in a room. Group programs, pathways, and offers a team can deliver to your standard.'},
+
+  {t:'pillar', pill:'Pillar Three', h:'Impact', body:'Client outcomes that hold without you personally. Shared protocols and standards so every clinician on the team delivers the same quality of care.'},
+
+  {t:'pillar', pill:'Pillar Four', h:'Influence', body:'Visibility and referrals that bring people to the practice, not just to you. A reputation the clinic owns, so leads do not depend on your personal time.'},
+
+  {t:'pillar', pill:'Pillar Five', h:'Income', body:'Pricing, profit and financial confidence. Build the numbers so the next hire pays for itself and the practice funds its own growth.'},
+
+  {t:'part', part:'Part Three', h:'The clinic without the bottleneck',
+   body:'A practice that keeps its standards while the owner steps back from being the whole engine.'},
+
+  {t:'point', kicker:'The team-based clinic',
+   h:'Built on a team, not on you',
+   items:['Clinicians own their own client outcomes','The systems live on paper, not in your head','The first hire, and the next, pays for itself','You work on the practice, not only in it']},
+
+  {t:'whyme', kicker:'Why trust this',
+   h:'I built one of these',
+   body:'I started Optimum Intake Dietetics in 2007 with a borrowed laptop, then founded Myrtle Oak Clinic in 2015. Today that is a team of 30-plus dietitians, psychologists and coordinators across two locations. I teach the build I actually ran.',
+   note:'Dietitians Australia Quality in Primary Care Award, 2021 and 2025.'},
+
+  {t:'point', kicker:'Your next step',
+   h:'If this is the practice you want',
+   body:'The Elevate Your Practice programme is where we do this together over six months, one to one, through the Five Pillars. The next step is a short, no-pressure fit call.'},
+
+  {t:'cta', kicker:'Book a fit call',
+   h:'Build the practice that runs without you',
+   body:'Book a free 20-minute call with Jodie to see if Elevate Your Practice is the right fit for where your clinic is now.',
+   disc:'This masterclass is educational. Nothing here is a guarantee of any specific financial result or outcome. Results vary with your market, your effort, and your practice.'}
+];
+
+const stage = document.getElementById('stage');
+const nav = document.getElementById('nav');
+let i = 0;
+function esc(s){return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'):''}
+function render(s){
+  let h = '';
+  if(s.kicker) h += `<div class="kicker">${esc(s.kicker)}</div>`;
+  if(s.pill) h += `<div class="pill">${esc(s.pill)}</div>`;
+  if(s.partnum||s.part) h += `<div class="partnum">${esc(s.part||s.partnum)}</div>`;
+  if(s.h) h += (s.t==='title') ? `<h1>${esc(s.h)}</h1>` : `<h2>${esc(s.h)}</h2>`;
+  if(s.big) h += `<div class="big">${esc(s.big)}</div>`;
+  if(s.sub) h += `<div class="sub">${esc(s.sub)}</div>`;
+  if(s.body) h += `<div class="body">${esc(s.body)}</div>`;
+  if(s.items){ h += '<ul>'; s.items.forEach(x=>h+=`<li>${esc(x)}</li>`); h+='</ul>'; }
+  if(s.note) h += `<div class="sub" style="font-size:16px">${esc(s.note)}</div>`;
+  if(s.disc) h += `<div class="disc">${esc(s.disc)}</div>`;
+  if(s.t==='cta') h = `<div class="cta-box">${h}</div>`;
+  return h;
+}
+function show(n){
+  i = Math.max(0, Math.min(S.length-1, n));
+  stage.innerHTML = `<div class="slide on">${render(S[i])}</div>`;
+  nav.textContent = `${i+1} / ${S.length}`;
+}
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key===' ') show(i+1);
+  if(e.key==='ArrowLeft') show(i-1);
+});
+stage.addEventListener('click', ()=>show(i+1));
+show(0);
+</script>
+</body>
+</html>
