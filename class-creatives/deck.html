@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AAA Reel — a Class Creatives masterclass</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#103742;
+  --panel:#15323b;
+  --rule:#2f3841;
+  --accent:#32adcf;
+  --accent2:#48bede;
+  --ink:#f5f5f5;
+  --muted:#aeb9c0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Open Sans',sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{display:none;width:100%;height:100%;padding:8vh 9vw;flex-direction:column;justify-content:center;position:relative}
+.slide.on{display:flex}
+.kicker{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-size:1rem;margin-bottom:2.4vh}
+h1{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1.04;letter-spacing:-.005em}
+h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.08}
+.sub{font-size:clamp(1.1rem,2vw,1.6rem);color:var(--muted);margin-top:3vh;max-width:46ch;line-height:1.5}
+.body{font-size:clamp(1.05rem,1.8vw,1.5rem);margin-top:3vh;max-width:52ch;line-height:1.6;color:#dde4e8}
+.accent{color:var(--accent)}
+.part{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-size:1.1rem;margin-bottom:2vh}
+ul{list-style:none;margin-top:4vh;max-width:50ch}
+li{position:relative;padding-left:2.4rem;margin-bottom:2.4vh;font-size:clamp(1rem,1.7vw,1.4rem);line-height:1.45;color:#e7edf0}
+li::before{content:'';position:absolute;left:0;top:.55em;width:1.1rem;height:1.1rem;border:2px solid var(--accent);border-radius:4px}
+.brand{margin-top:6vh;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-size:1.1rem}
+.brand span{color:var(--accent)}
+.pipeline{display:flex;gap:1.2vw;margin-top:5vh;flex-wrap:wrap}
+.stage-chip{background:var(--panel);border:1.5px solid var(--rule);border-radius:12px;padding:1.6vh 1.4vw;font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(.9rem,1.4vw,1.25rem)}
+.stage-chip:last-child{background:var(--accent);color:#0b2229;border-color:var(--accent)}
+.disc{margin-top:5vh;font-size:.95rem;color:var(--muted);max-width:52ch;line-height:1.5}
+.cta-line{font-family:'Oswald',sans-serif;font-weight:600;color:var(--accent2);font-size:clamp(1.2rem,2.4vw,2rem);margin-top:3vh}
+#nav{position:fixed;bottom:3vh;right:4vw;display:flex;gap:1rem;align-items:center;z-index:9}
+#nav button{background:var(--panel);color:var(--ink);border:1.5px solid var(--rule);border-radius:8px;padding:.6rem 1rem;font-size:1rem;cursor:pointer;font-family:'Oswald',sans-serif}
+#count{color:var(--muted);font-size:.9rem;letter-spacing:.1em}
+.progress{position:fixed;top:0;left:0;height:4px;background:var(--accent);transition:width .2s;z-index:9}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div id="stage"></div>
+<div id="nav"><span id="count"></span><button onclick="go(-1)">Prev</button><button onclick="go(1)">Next</button></div>
+<script>
+const S=[
+ {t:'title', kicker:'A Class Creatives masterclass', h:'The AAA Reel', sub:'How to build a game-art portfolio that actually gets you hired at a studio.', brand:true},
+ {t:'promise', kicker:'What you leave with', h:'A clear plan, not more homework', body:'By the end of this hour you will know the exact bar studios hire on, the production pipeline a hire-ready reel moves through, and the shortest honest path from where you are now to a callback.'},
+ {t:'who', kicker:'Who this is for', h:'Aspiring game and animation artists', body:'You can model or animate. You have followed tutorials, maybe finished whole courses. What you do not have yet is a portfolio that makes a studio want to call you. This is for you.'},
+ {t:'trap', kicker:'The trap', h:'You bought the courses. You still have no callback.', body:'A hard drive full of half-finished exercises feels like progress. To a studio lead it is invisible. The treadmill rewards watching, and watching is not the thing being hired.'},
+ {t:'reframe', kicker:'The reframe', h:'Studios do not hire watch time. They hire a <span class="accent">reel</span>.', sub:'One finished, studio-caliber shot says more than fifty completed lessons. The whole game is building that shot, correctly, on purpose.'},
+ {t:'part', part:'Part One', h:'Why skill alone does not land the job'},
+ {t:'content', kicker:'The core problem', h:'Tutorials teach software. Studios hire judgement.', body:'A tutorial shows you which buttons to press on a known result. A real shot asks you to make a hundred small decisions with no answer key. That gap is where self-taught artists stall for years.'},
+ {t:'content', kicker:'What "finished" means', h:'A lead can read your work in ten seconds', items:['Clean silhouette and readable staging','Timing and weight that hold up frame by frame','A breakdown that shows your process, not just the beauty shot']},
+ {t:'part', part:'Part Two', h:'The AAA Production Pipeline'},
+ {t:'content', kicker:'The framework', h:'The pipeline a hire-ready shot moves through', body:'This is the end-to-end workflow used on shipped titles, the same sequence we teach across the Career Tracks. You do not jump to polish. You earn it, stage by stage.', pipeline:['Blockout','Keyframe','Mocap + cleanup','Rigging','Polish','Portfolio cut']},
+ {t:'content', kicker:'The Career Tracks', h:'A path, not a pile of courses', body:'Six structured tracks (3D Animation, Character Modeling, Concept Art and Design, Rigging, Game Design, and Design and Portfolio) sequence a beginner from first lesson to a finished, studio-caliber reel.'},
+ {t:'content', kicker:'Where it breaks', h:'The three places self-taught reels fall apart', items:['Polishing a shot that was broken at blockout','Skipping cleanup, so nothing reads under motion','Ten unfinished ideas instead of one finished piece']},
+ {t:'part', part:'Part Three', h:'From lessons to a reel that gets the call'},
+ {t:'content', kicker:'The rhythm', h:'Six weeks, one finished shot', body:'The mentorship is built around producing one studio-caliber piece in six weeks. Every week has an assignment, a review, and a correction, so you are never guessing whether you are on track.'},
+ {t:'content', kicker:'The multiplier', h:'Weekly one on one feedback', body:'The fastest way to compress years into weeks is a working artist catching the mistake before it sets. Feedback on your actual shot, every week, is the difference between effort and progress.'},
+ {t:'credibility', kicker:'Who teaches it', h:'Artists who did the hiring', body:'Every course is taught by a working or former artist from studios like Walt Disney Animation, Nintendo, Naughty Dog, Sony, Epic Games and Framestore. The person teaching you shipped the games you are trying to work on.'},
+ {t:'content', kicker:'The outcome', h:'What a hire-ready reel looks like', body:'One character, carried start to finish. Shots that show the full pipeline, not just a render. Breakdowns a lead can read. That is the reel that turns into a callback.'},
+ {t:'content', kicker:'Your checklist', h:'Before you send a studio anything', items:['One character, start to finish','Shots that show your full pipeline','Breakdowns a lead can actually read','A second pair of pro eyes on all of it']},
+ {t:'recap', kicker:'The short version', h:'Finish one shot the way a studio would', body:'Learn the pipeline, build one hire-ready piece, and get a working artist to review it weekly. That is the whole path, and it is a lot shorter than another year of tutorials.'},
+ {t:'cta', kicker:'Your next step', h:'Build your reel with a studio artist beside you', cta:'Enrol in the 6-week 1-on-1 Mentorship', body:'Pick your track (3D Animation, Character Modeling, or Concept Art and Design) and start the six-week path to a portfolio that gets the call.', disc:'Educational program only. No specific result, job offer, or outcome is guaranteed. Results vary based on your effort, starting skill, and the market.'}
+];
+const stage=document.getElementById('stage');
+let i=0;
+function render(){
+ const s=S[i];
+ let h='';
+ if(s.kicker) h+=`<div class="${s.t==='part'?'part':'kicker'}">${s.part||s.kicker}</div>`;
+ if(s.part && !s.kicker) h+=`<div class="part">${s.part}</div>`;
+ if(s.h) h+= s.t==='part' ? `<h2>${s.h}</h2>` : `<h1>${s.h}</h1>`;
+ if(s.sub) h+=`<div class="sub">${s.sub}</div>`;
+ if(s.body) h+=`<div class="body">${s.body}</div>`;
+ if(s.pipeline) h+=`<div class="pipeline">${s.pipeline.map(p=>`<div class="stage-chip">${p}</div>`).join('')}</div>`;
+ if(s.items) h+=`<ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(s.cta) h+=`<div class="cta-line">${s.cta}</div>`;
+ if(s.brand) h+=`<div class="brand"><span>Class</span> Creatives</div>`;
+ if(s.disc) h+=`<div class="disc">${s.disc}</div>`;
+ stage.innerHTML=`<div class="slide on">${h}</div>`;
+ document.getElementById('count').textContent=(i+1)+' / '+S.length;
+ document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';
+}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});
+render();
+</script>
+</body>
+</html>
