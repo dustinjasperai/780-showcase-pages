@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raising Brilliant Black Boys: A Masterclass with Dr. Sheila Thomas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,800;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf8f1;        /* soft warm paper (site_scheme light) */
+    --panel:#ffffff;
+    --rule:#e7e0d2;
+    --ink:#2b2f36;       /* from site slate #4b4f58 family */
+    --muted:#6b6f78;
+    --accent:#005c9a;    /* site dominant deep blue, 32 uses (brand.json) */
+    --warm:#ed9731;      /* site warm orange */
+    --gold:#fbd46b;      /* site warm gold */
+    --serif:'Bitter', Georgia, serif;
+    --sans:'DM Sans', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:4vmin}
+  .slide{display:none;width:min(1000px,96vw);aspect-ratio:16/10;background:var(--panel);
+    border:1px solid var(--rule);border-radius:18px;box-shadow:0 18px 50px rgba(43,47,54,.08);
+    padding:7% 8%;position:relative;overflow:hidden}
+  .slide.active{display:flex;flex-direction:column;justify-content:center}
+  .kick{font-family:var(--sans);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    font-size:14px;color:var(--accent);margin-bottom:18px}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(30px,5vw,56px);line-height:1.05;color:var(--ink)}
+  h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin-bottom:14px}
+  .sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(18px,2.2vw,24px);color:var(--muted);margin-top:18px;max-width:38ch}
+  p.body{font-size:clamp(16px,1.9vw,21px);line-height:1.55;color:var(--ink);max-width:46ch;margin-top:10px}
+  ul{margin-top:18px;list-style:none;display:flex;flex-direction:column;gap:14px}
+  ul li{position:relative;padding-left:34px;font-size:clamp(16px,1.9vw,20px);line-height:1.4;max-width:48ch}
+  ul li::before{content:"";position:absolute;left:0;top:.15em;width:18px;height:18px;border-radius:5px;
+    background:var(--gold);border:2px solid var(--accent)}
+  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+  .pillars .p{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+  .pillars .p b{font-family:var(--serif);color:var(--accent);font-size:19px;display:block;margin-bottom:4px}
+  .pillars .p span{font-size:15px;color:var(--muted);line-height:1.4}
+  .big{font-family:var(--serif);font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.08;max-width:22ch}
+  .letter{font-family:var(--serif);font-weight:800;color:var(--warm);font-size:clamp(40px,6vw,72px);line-height:1}
+  .present{display:flex;align-items:center;gap:16px;margin-top:30px}
+  .present .dot{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:800;font-size:22px}
+  .present .who b{font-size:17px}.present .who span{display:block;color:var(--muted);font-size:14px}
+  .ribbon{position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--accent),var(--warm))}
+  .cta h2{color:var(--accent)}
+  .cta .step{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin-top:14px}
+  .disc{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:26px;max-width:60ch}
+  .num{position:absolute;right:26px;bottom:20px;font-size:13px;color:var(--muted);font-family:var(--sans)}
+  .brandmark{position:absolute;right:28px;top:24px;font-family:var(--serif);font-weight:600;color:var(--muted);font-size:14px}
+  .nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+  .nav button{font-family:var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);
+    border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="nav"><button onclick="go(-1)">Prev</button><button onclick="go(1)">Next</button></div>
+<script>
+const S=[
+  {t:'title',kick:'A live masterclass for parents',h:'Raising Brilliant Black Boys',sub:'How to become your son’s advocate and close the reading gap at home.',present:['ST','Dr. Sheila Thomas, Ed.D.','The Parent Partner']},
+
+  {t:'who',kick:'In the next hour',h:'What you will walk away with.',bullets:['A clear way to see what your son actually needs at school, under the behavior he is showing.','The P.A.C.E.S. method for advocating with the school without becoming the angry parent.','A simple 20-minute-a-day home routine that closes the reading gap.']},
+
+  {t:'who',kick:'Who this is for',h:'If you are raising a Black boy, this is for you.',bullets:['You are a parent or caregiver of a Black boy, roughly ages 3 to 12.','You can feel the school starting to see him as a problem, not a promise.','You want to help him read and love learning, but you are not sure where to start at home.']},
+
+  {t:'point',kick:'The trap',h:'The behavior box.',body:'Long before anyone talks about reading levels, our boys get sorted. Energetic becomes disruptive. Curious becomes defiant. Once a boy is in the behavior box, the adults around him stop asking what he needs and start managing what he does.'},
+
+  {t:'hook',kick:'The reframe',big:'The system will not advocate for your son. You have to. And you absolutely can.'},
+
+  {t:'point',kick:'Part one: the real problem',h:'Two gaps, not one.',body:'There is the reading gap, the one everyone measures. And there is the advocacy gap, the one nobody names: the distance between what your son needs at school and what you feel equipped to ask for. Close the second and the first starts to move.'},
+
+  {t:'point',kick:'Part one',h:'The window is now.',body:'The early years that put a boy most at risk are also the years a parent holds the most power. His brain is building the wiring for reading right now, and the adults around him are forming their first opinion of who he is. Both are still open. Both respond to you.'},
+
+  {t:'point',kick:'Part one',h:'Why it compounds.',body:'A boy who is labeled early reads less, gets corrected more, and starts to believe the label. This is how a reading gap in first grade becomes a discipline record by fifth. Left alone it hardens. Met early, it bends.'},
+
+  {t:'framework',kick:'Part two: the method',h:'P.A.C.E.S.',body:'Parents Advocating for their Child’s Educational Success. Five moves that turn a worried parent into a confident advocate and a brilliant reader’s first teacher.'},
+
+  {t:'pillars',kick:'The five moves',h:'What P.A.C.E.S. teaches.',pillars:[
+    ['Advocacy','Speak up for your son: ask the right questions, raise concerns early, and ask the school for exactly what he needs.'],
+    ['Understanding your child','Read his stage, not just his behavior: what is developmentally normal and what is a real signal.'],
+    ['Communication','Set a tone of respect at home and with teachers, so your son is heard instead of handled.'],
+    ['Positive parenting','Build the nurturing, consistent relationship that makes a boy feel safe enough to try, and fail, and try again.'],
+    ['Math and literacy foundation','Simple home routines that close the reading gap, 20 minutes a day, no worksheets required.']
+  ]},
+
+  {t:'point',kick:'The move most parents skip',h:'Advocacy is a skill, not a confrontation.',body:'You do not have to become combative to be heard. You need the words, the timing, and the paper trail. When you walk into a meeting knowing your son’s rights and your own, the whole conversation changes, and so does how the school treats him.'},
+
+  {t:'point',kick:'In practice',h:'The first conversation.',body:'Most parents wait until there is a problem and then react. Advocacy flips that: you open the year by introducing your son, naming his strengths, and asking the teacher one question that signals you are paying attention. From that moment you are a partner, not a complaint.'},
+
+  {t:'point',kick:'Part three: at home',h:'Twenty minutes a day.',body:'Brilliant readers are not born in classrooms. They are built at kitchen tables. You will see the exact read-aloud, talk, and question routine that builds vocabulary and a love of books, in the time it takes to make dinner.'},
+
+  {t:'point',kick:'Part three',h:'Make him the hero of the page.',body:'Boys lean in when they see themselves. Choosing books where a Black boy is the hero, the scientist, the king, does something a worksheet never will: it tells your son that reading is about him. Representation on the shelf is a literacy strategy, not just a feel-good one.'},
+
+  {t:'point',kick:'What changes',h:'From managed to seen.',body:'When a parent advocates and reads with intention, teachers meet a different boy: one whose parent is engaged, whose words are growing, whose confidence shows up on the page. He stops being a case to manage and becomes a child people invest in.'},
+
+  {t:'why',kick:'Why me',h:'Thirty years, one mission.',body:'I am Dr. Sheila Thomas, an educator with a doctorate in educational leadership and more than thirty years in early literacy and child development, as a teacher, a professor, and a parent partner. I built P.A.C.E.S. and Raising Brilliant Black Boys because our sons deserve a parent who knows how the system works and how to work it for them.',present:['ST','Dr. Sheila Thomas, Ed.D.','The Parent Partner']},
+
+  {t:'who',kick:'The recap',h:'P.A.C.E.S., in one breath.',bullets:['Advocate for him with the school, early and in writing.','Understand his stage so you read the need under the behavior.','Communicate respect so he is heard, not handled.','Parent with warmth and consistency so he feels safe to try.','Build reading at home, 20 minutes a day, with him as the hero.']},
+
+  {t:'cta',kick:'Your next step',h:'Let’s build his advocate.',step:'Book your free 30-minute Parent Partner consult, or join the Raising Brilliant Black Boys community, at drsheilathomas.com.',disc:'This masterclass is for educational purposes only and reflects the experience of the presenter. No specific result is guaranteed. Results vary by child and family. Nothing here is medical, psychological, or legal advice.'}
+];
+
+const stage=document.getElementById('stage');
+let i=0;
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function present(p){return p?`<div class="present"><div class="dot">${esc(p[0])}</div><div class="who"><b>${esc(p[1])}</b><span>${esc(p[2])}</span></div></div>`:''}
+function render(){
+  stage.innerHTML='';
+  S.forEach((s,idx)=>{
+    const d=document.createElement('div');
+    d.className='slide'+(idx===i?' active':'');
+    let inner='<div class="ribbon"></div><div class="brandmark">Raising Brilliant Black Boys</div>';
+    if(s.kick) inner+=`<div class="kick">${esc(s.kick)}</div>`;
+    if(s.t==='hook'){ inner+=`<div class="big">${esc(s.big)}</div>`; }
+    else if(s.t==='title'){ inner+=`<h1>${esc(s.h)}</h1><div class="sub">${esc(s.sub)}</div>${present(s.present)}`; }
+    else if(s.t==='pillars'){
+      inner+=`<h2>${esc(s.h)}</h2><div class="pillars">`;
+      s.pillars.forEach(p=>inner+=`<div class="p"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`);
+      inner+='</div>';
+    }
+    else if(s.t==='who'||( s.bullets)){
+      if(s.h) inner+=`<h2>${esc(s.h)}</h2>`;
+      inner+='<ul>'; s.bullets.forEach(b=>inner+=`<li>${esc(b)}</li>`); inner+='</ul>';
+    }
+    else if(s.t==='cta'){
+      inner+=`<div class="cta"><h2>${esc(s.h)}</h2><div class="step">${esc(s.step)}</div><div class="disc">${esc(s.disc)}</div></div>`;
+    }
+    else {
+      if(s.h) inner+=`<h2>${esc(s.h)}</h2>`;
+      if(s.body) inner+=`<p class="body">${esc(s.body)}</p>`;
+      if(s.present) inner+=present(s.present);
+    }
+    inner+=`<div class="num">${idx+1} / ${S.length}</div>`;
+    d.innerHTML=inner; stage.appendChild(d);
+  });
+}
+function go(n){ i=Math.max(0,Math.min(S.length-1,i+n)); render(); }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight')go(1); if(e.key==='ArrowLeft')go(-1); });
+render();
+</script>
+</body>
+</html>
