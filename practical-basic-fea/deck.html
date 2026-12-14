@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting the FEM Right the First Time - FEA Academy Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBFCFD;
+    --panel:#E9EEF4;
+    --accent:#30507A;
+    --ink:#1C2633;
+    --deep:#172B45;
+    --rule:#C7D2DF;
+    --mut:#5A6B7E;
+    --head:'Archivo',system-ui,sans-serif;
+    --body:'Source Sans 3',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
+  .deck{max-width:1040px;margin:0 auto;padding:28px 20px 72px}
+  .slide{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:46px 52px;margin:22px 0;
+    box-shadow:0 1px 0 rgba(23,43,69,.04);position:relative;overflow:hidden}
+  .slide::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--accent)}
+  .mesh{position:absolute;right:0;top:0;bottom:0;width:150px;opacity:.5;
+    background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+    background-size:26px 26px;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000)}
+  .kick{font-family:var(--head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    font-size:12px;color:var(--accent);margin:0 0 14px}
+  h1{font-family:var(--head);font-weight:800;font-size:46px;line-height:1.08;margin:0 0 16px;color:var(--deep)}
+  h2{font-family:var(--head);font-weight:700;font-size:30px;line-height:1.14;margin:0 0 14px;color:var(--deep)}
+  p{font-size:19px;margin:0 0 12px;max-width:68ch}
+  .lead{font-size:22px;color:var(--mut)}
+  ul{margin:10px 0 0;padding:0;list-style:none;max-width:72ch}
+  li{position:relative;padding:12px 0 12px 30px;border-top:1px solid var(--rule);font-size:18px}
+  li:before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;background:var(--accent);
+    border-radius:2px;transform:rotate(45deg)}
+  .big{font-size:60px;font-family:var(--head);font-weight:800;color:var(--accent);margin:4px 0}
+  .part{background:var(--deep);color:#fff}
+  .part::before{background:var(--accent)}
+  .part h1,.part h2{color:#fff}
+  .part .kick{color:#9DB4D4}
+  .part p{color:#CBD6E4}
+  .foot{font-size:14px;color:var(--mut);margin-top:22px;border-top:1px solid var(--rule);padding-top:12px}
+  .cta h1{font-size:40px}
+  .num{font-family:var(--head);font-weight:800;color:var(--rule);font-size:15px;position:absolute;right:52px;bottom:20px}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const S=[
+ {t:'title',kick:'FEA Academy Masterclass',h:'Getting the FEM Right the First Time',p:'The modeling decisions that come before the software - and why they decide whether your answer is trustworthy.',foot:'Presented live by Dominique Madier - 25 years of aerospace structural analysis.'},
+ {t:'who',kick:'Who this is for',h:'For the engineer who has to defend the result',p:'You run Finite Element Analysis for real parts. A manager, a reviewer, or a certification body is going to ask one question about your model: how do you know it is right? This hour is about being able to answer that with confidence, in any solver.'},
+ {t:'trap',kick:'The trap',h:'The result plot looks beautiful. That is the problem.',p:'Modern software makes it effortless to get a colorful stress plot out of almost any model. So the real risk is not a crash. It is a clean, confident, wrong answer that nobody catches until it matters.'},
+ {t:'reframe',kick:'The reframe',h:'FEA is not software skill. It is judgment.',p:'The software did not make the mistake. The decisions made before the software did: what element, what mesh, what loads and supports, how the parts connect, and how the results get checked. Learn the judgment and every tool gets more reliable.'},
+ {t:'part',kick:'Part One',h:'Why good engineers still ship wrong models',p:'Theory textbooks teach the math. Tool courses teach the buttons. Almost nobody teaches the practical modeling decisions in between, so most engineers only pick them up after years of models going sideways.'},
+ {t:'problem',kick:'The gap',h:'The five decisions nobody taught you',p:'Every untrustworthy model traces back to one of five calls that were made on autopilot, before a single element was solved. Name them, and you can check them.',li:['Which element type actually represents this part','How fine, and where, the mesh needs to be','Which loads and boundary conditions match reality','How the parts truly connect and transfer load','How you verify the result instead of trusting it']},
+ {t:'part',kick:'Part Two',h:'The method: five decisions, made on purpose',p:'The core of FEA Academy teaching. Software-agnostic. Each decision has one common mistake and one disciplined fix you can apply on your next model.'},
+ {t:'pillar',kick:'Decision 1',h:'Element choice',p:'Shell or solid, linear or quadratic, beam or continuum. The wrong element quietly stiffens or softens the whole model. Choose from how the part carries load, not from habit.'},
+ {t:'pillar',kick:'Decision 2',h:'Meshing',p:'A finer mesh is not automatically a better one. Refine where gradients are steep, keep element quality in check, and prove convergence instead of assuming it.'},
+ {t:'pillar',kick:'Decision 3',h:'Loads and boundary conditions',p:'This is where most models go wrong. Over-constrained supports invent stiffness that does not exist. Model how the part is really held and really loaded, not what is convenient.'},
+ {t:'pillar',kick:'Decision 4',h:'Connections',p:'Bolts, welds, contacts and ties decide how load actually travels between parts. Get the connection wrong and the stress goes to the wrong place with full confidence.'},
+ {t:'pillar',kick:'Decision 5',h:'Results verification',p:'The last decision is the one most often skipped. Check equilibrium, sanity-check magnitudes, and compare against a hand calculation before you believe the contour plot.'},
+ {t:'method',kick:'The debugging method',h:'When a model is wrong, find out in a set order',p:'A systematic way to debug any FEA model, built from real consulting work. Three mathematical validity checks, run in sequence, tell you where the error lives instead of leaving you to guess and re-mesh.'},
+ {t:'nonlinear',kick:'When linear breaks',h:'Linear today, nonlinear with confidence',p:'The same discipline carries into nonlinear work: knowing when the linear assumptions stop holding, and handling geometric nonlinearity, material nonlinearity and contact with convergence strategies that actually converge.'},
+ {t:'look',kick:'In practice',h:'A model you can defend in review',p:'When the five decisions are deliberate and verified, the review conversation changes. You are not hoping the plot is right. You can show why each choice was made and how the result was checked.'},
+ {t:'why',kick:'Why learn it here',h:'25 years of models, distilled into method',p:'Dominique Madier has run FEA on metallic and composite structures for Airbus, Dassault Aviation, Bombardier, Bell Helicopter and Pratt & Whitney, and wrote the 650-page Practical Finite Element Analysis for Mechanical Engineers. FEA Academy turns that experience into a method you can use now.'},
+ {t:'recap',kick:'Recap',h:'The answer to "how do you know it is right?"',p:'Element, mesh, loads and supports, connections, verification. Five decisions made on purpose, plus a debugging order for when something is off. That is the difference between running software and doing analysis.',foot:'Results depend on your parts, loads and judgment. This is education, not a guarantee of any specific outcome.'},
+ {t:'cta',kick:'Next step',h:'Take it further with FEA Academy',p:'Start with the Practical Basic FEA course, step into Nonlinear and Model Debugging when you are ready, or book a free intro call with FEA Academy for one-on-one coaching on your own models.',foot:'fea-academy.com - practical, software-agnostic FEA training for engineers. Educational content; results vary.'}
+];
+const deck=document.getElementById('deck');
+S.forEach((s,i)=>{
+  const sec=document.createElement('section');
+  sec.className='slide'+((s.t==='part')?' part':'')+((s.t==='cta')?' cta':'');
+  let html='<div class="mesh"></div>';
+  if(s.kick) html+='<p class="kick">'+s.kick+'</p>';
+  html+= (s.t==='title')? '<h1>'+s.h+'</h1>' : '<h2>'+s.h+'</h2>';
+  if(s.p) html+='<p'+((s.t==='title')?' class="lead"':'')+'>'+s.p+'</p>';
+  if(s.li){html+='<ul>'+s.li.map(x=>'<li>'+x+'</li>').join('')+'</ul>';}
+  if(s.foot) html+='<p class="foot">'+s.foot+'</p>';
+  html+='<span class="num">'+String(i+1).padStart(2,'0')+' / '+S.length+'</span>';
+  sec.innerHTML=html;
+  deck.appendChild(sec);
+});
+</script>
+</body>
+</html>
