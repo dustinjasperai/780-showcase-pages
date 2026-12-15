@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing the CFE as a Test of Logic | Gevorg CPA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruda:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #eef6f7;
+    --panel: #ffffff;
+    --rule: #00404d;
+    --accent: #029fb2;
+    --focal: #e8a321;
+    --ink: #111111;
+    --ink-soft: #3a4a4e;
+    --ink-muted: #6b7b7f;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0b1416;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  #stage {
+    width: min(100vw, 1180px);
+    aspect-ratio: 16/9;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 88px;
+  }
+  .slide.active { display: flex; }
+  .kicker { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  h1 { font-family: 'Ruda', sans-serif; font-weight: 800; font-size: 54px; line-height: 1.08; color: var(--rule); letter-spacing: -0.01em; }
+  h2 { font-family: 'Ruda', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.12; color: var(--rule); margin-bottom: 24px; letter-spacing: -0.005em; }
+  .lede { font-size: 23px; line-height: 1.5; color: var(--ink-soft); max-width: 42ch; margin-top: 22px; }
+  .body { font-size: 21px; line-height: 1.55; color: var(--ink-soft); max-width: 46ch; }
+  .body + .body { margin-top: 16px; }
+  .part-num { font-family: 'Ruda', sans-serif; font-weight: 800; font-size: 120px; line-height: 1; color: var(--accent); opacity: 0.18; position: absolute; top: 48px; right: 72px; }
+  .signature { font-family: 'Inter', sans-serif; font-size: 17px; color: var(--ink-muted); margin-top: 40px; }
+  .ladder { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; max-width: 60ch; }
+  .rung { background: var(--panel); border-left: 4px solid var(--accent); padding: 18px 24px; }
+  .rung.top { border-left-color: var(--focal); }
+  .rung .rt { font-family: 'Ruda', sans-serif; font-weight: 700; font-size: 20px; color: var(--rule); }
+  .rung .rd { font-size: 16px; color: var(--ink-muted); margin-top: 4px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 12px; }
+  .step { background: var(--panel); border-top: 4px solid var(--accent); padding: 26px 24px; }
+  .step .sn { font-family: 'Ruda', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .step .sh { font-family: 'Ruda', sans-serif; font-weight: 700; font-size: 26px; color: var(--rule); margin: 8px 0 10px; }
+  .step .sp { font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+  .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 48px; margin-top: 16px; max-width: 60ch; }
+  .stat .sv { font-family: 'Ruda', sans-serif; font-weight: 800; font-size: 46px; color: var(--rule); }
+  .stat .sl { font-size: 17px; color: var(--ink-soft); margin-top: 4px; }
+  .cta-note { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.5; color: var(--ink-muted); position: absolute; bottom: 48px; left: 88px; right: 88px; border-top: 1px solid var(--rule); padding-top: 16px; max-width: none; }
+  .focal { color: var(--focal); }
+  .accent { color: var(--accent); }
+  #nav { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; font-family: 'Inter', sans-serif; font-size: 13px; color: #9fb4b8; }
+  #nav button { background: rgba(255,255,255,0.08); color: #dfeaec; border: 1px solid rgba(255,255,255,0.18); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+  #nav button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (max-width: 760px) {
+    .slide { padding: 40px 36px; }
+    h1 { font-size: 34px; } h2 { font-size: 27px; }
+    .lede { font-size: 18px; } .body { font-size: 16px; }
+    .steps { grid-template-columns: 1fr; gap: 12px; }
+    .part-num { font-size: 70px; top: 24px; right: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage"></div>
+
+<div id="nav">
+  <button id="prev" aria-label="Previous">&larr;</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Next">&rarr;</button>
+</div>
+
+<script>
+const S = [
+  {t:'title',
+    kicker:'A live masterclass with Gevorg Grigoryan, CPA',
+    h1:'Writing the CFE as a Test of Logic, Not Memory',
+    lede:'Why the candidates who pass are not the ones who memorized the most, and the repeatable system you can use to join them.',
+    sig:'Gevorg CPA' },
+
+  {t:'content', kicker:'Who this is for',
+    h2:'You are sitting the CFE this year',
+    body:["You have done the modules. You know the technicals. And you still walk out of every mock unsure whether you did enough.",
+          "You are told the answer is more cases. So you do hundreds of them, and the doubt does not move."] },
+
+  {t:'hook', kicker:'The uncomfortable part',
+    h1:'The CFE is not a memory test.',
+    lede:'Treating it like one is the single most common reason strong, well-prepared candidates fail it.' },
+
+  {t:'part', num:'1', kicker:'Part One', h2:'Why more cases is not the answer' },
+
+  {t:'content', kicker:'The real failure point',
+    h2:'Knowledge is rarely what breaks',
+    body:["On exam day, most candidates lose marks before they write a single technical point. They lose them in how they read the case and how they spend the clock.",
+          "You cannot fix a reading-and-ranking problem by learning more technicals. You fix it with a process."] },
+
+  {t:'ladder', kicker:'The CFE Mountain',
+    h2:'What the CFE actually tests',
+    rungs:[
+      { t:'Technicals', d:'The knowledge you already spent two years building. The smallest part of the climb.' },
+      { t:'Case Writing', d:'Writing for the marker: clear, ranked, in the format that earns competency.' },
+      { t:'Strategy', d:'Reading what the case is really asking and deciding where your time goes.', top:true } ] },
+
+  {t:'content', kicker:'The CFE Mountain',
+    h2:'Most prep stops at the bottom',
+    body:["Nearly every course pours its hours into technicals, the layer you have already climbed.",
+          "The marks live higher up, in strategy and case writing. That is where this masterclass spends its time."] },
+
+  {t:'part', num:'2', kicker:'Part Two', h2:'The Honour Roll Method' },
+
+  {t:'steps', kicker:'The Honour Roll Method',
+    h2:'Three moves, in order',
+    steps:[
+      { n:'01', h:'Read', p:'Understand the case in a specific, efficient order so nothing important is missed and nothing minor steals your attention.' },
+      { n:'02', h:'Rank', p:'Decide where your time goes before you write a word, using the GCPA Decision Matrix to weight what matters.' },
+      { n:'03', h:'Write', p:'Execute with practiced templates, writing for the marker and managing the clock to the final minute.' } ] },
+
+  {t:'content', kicker:'Move One, Read',
+    h2:'Read in the order that matters',
+    body:["Strong candidates do not read faster. They read in a deliberate order, pulling out the required, the obvious, and the buried in separate passes.",
+          "The order is the skill. It is the difference between reacting to a case and controlling it."] },
+
+  {t:'content', kicker:'Move Two, Rank',
+    h2:'Spend the clock on purpose',
+    body:["Before you write, the GCPA Decision Matrix tells you which issues to address and in what order, so your depth lands where the marks are.",
+          "Ranking first is what keeps you from writing a beautiful answer to the wrong question."] },
+
+  {t:'content', kicker:'Move Three, Write',
+    h2:'Write for the marker',
+    body:["Practiced templates mean you are not inventing structure under pressure. Your analysis arrives in the shape the marker is scanning for.",
+          "This is where logic and strategy turn into competency on the page."] },
+
+  {t:'content', kicker:'Pattern recognition',
+    h2:'Quants Mastery',
+    body:["Every Day 1 quant opportunity since 2016, mapped. The CFE reuses its quantitative asks, and once you can see the pattern you stop solving each one cold.",
+          "Recognition replaces panic."] },
+
+  {t:'content', kicker:'Reading the signals',
+    h2:'The Trigger Library',
+    body:["Cases rarely name the topic they are testing. They signal it. The Trigger Library catalogues the prompts that tell you which technical topic a case is really asking about.",
+          "Stop misreading what is in front of you."] },
+
+  {t:'content', kicker:'Calibration',
+    h2:'STRONG Answers',
+    body:["Our own written model responses to real past CFE sittings, so you can see exactly what a passing, and an honour-roll, answer looks like.",
+          "You cannot hit a standard you have never seen."] },
+
+  {t:'part', num:'3', kicker:'Part Three', h2:'Exam day, run as a process' },
+
+  {t:'content', kicker:'Exam day',
+    h2:'Calm, ranked, on the clock',
+    body:["You read the case in your order. You rank with the Matrix. You write to template, for the marker, watching the clock.",
+          "The exam stops being a test of how much you remember and becomes a test of a process you have already run dozens of times."] },
+
+  {t:'stats', kicker:'Why learn this from us',
+    h2:'What the method has produced',
+    stats:[
+      { v:'3,000+', l:'candidates coached to their designation' },
+      { v:'3x', l:'CFE Gold Medalists among coached students' },
+      { v:'Top 1%', l:'over a dozen on the National Honour Roll' },
+      { v:'~70 to 75%', l:'historical first-time pass rate' } ] },
+
+  {t:'content', kicker:'In one line',
+    h2:'Read. Rank. Write.',
+    body:["The CFE rewards logic and strategy, not memory. A repeatable process beats more cases.",
+          "That is the whole method, and it is learnable."] },
+
+  {t:'cta', kicker:'Your next step',
+    h2:'Join the next CFE Review session',
+    body:["If this is how you want to prepare, the CFE Review coaching packages walk you through Read, Rank and Write with marking and live classes.",
+          "Find the next intake at gevorgcpa.com."],
+    disclaimer:'This masterclass is educational. Preparation improves outcomes, but exam results vary by individual and no particular result is guaranteed.' }
+];
+
+const stage = document.getElementById('stage');
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function render(sl){
+  if (sl.t === 'title')
+    return `<div class="slide"><div class="kicker">${esc(sl.kicker)}</div><h1>${esc(sl.h1)}</h1><p class="lede">${esc(sl.lede)}</p><div class="signature">${esc(sl.sig)}</div></div>`;
+  if (sl.t === 'hook')
+    return `<div class="slide"><div class="kicker">${esc(sl.kicker)}</div><h1>${esc(sl.h1)}</h1><p class="lede">${esc(sl.lede)}</p></div>`;
+  if (sl.t === 'part')
+    return `<div class="slide"><div class="part-num">${esc(sl.num)}</div><div class="kicker">${esc(sl.kicker)}</div><h2>${esc(sl.h2)}</h2></div>`;
+  if (sl.t === 'content')
+    return `<div class="slide"><div class="kicker">${esc(sl.kicker)}</div><h2>${esc(sl.h2)}</h2>${sl.body.map(b=>`<p class="body">${esc(b)}</p>`).join('')}</div>`;
+  if (sl.t === 'ladder')
+    return `<div class="slide"><div class="kicker">${esc(sl.kicker)}</div><h2>${esc(sl.h2)}</h2><div class="ladder">${sl.rungs.map(r=>`<div class="rung ${r.top?'top':''}"><div class="rt">${esc(r.t)}</div><div class="rd">${esc(r.d)}</div></div>`).join('')}</div></div>`;
+  if (sl.t === 'steps')
+    return `<div class="slide"><div class="kicker">${esc(sl.kicker)}</div><h2>${esc(sl.h2)}</h2><div class="steps">${sl.steps.map(s=>`<div class="step"><div class="sn">${esc(s.n)}</div><div class="sh">${esc(s.h)}</div><div class="sp">${esc(s.p)}</div></div>`).join('')}</div></div>`;
+  if (sl.t === 'stats')
+    return `<div class="slide"><div class="kicker">${esc(sl.kicker)}</div><h2>${esc(sl.h2)}</h2><div class="stat-row">${sl.stats.map(s=>`<div class="stat"><div class="sv">${esc(s.v)}</div><div class="sl">${esc(s.l)}</div></div>`).join('')}</div></div>`;
+  if (sl.t === 'cta')
+    return `<div class="slide"><div class="kicker">${esc(sl.kicker)}</div><h2>${esc(sl.h2)}</h2>${sl.body.map(b=>`<p class="body">${esc(b)}</p>`).join('')}<div class="cta-note">${esc(sl.disclaimer)}</div></div>`;
+  return '<div class="slide"></div>';
+}
+stage.innerHTML = S.map(render).join('');
+const slides = Array.from(stage.querySelectorAll('.slide'));
+let i = 0;
+const count = document.getElementById('count');
+function show(n){
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('active', k === i));
+  count.textContent = (i + 1) + ' / ' + slides.length;
+}
+document.getElementById('next').onclick = () => show(i + 1);
+document.getElementById('prev').onclick = () => show(i - 1);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') show(i + 1);
+  if (e.key === 'ArrowLeft') show(i - 1);
+});
+stage.addEventListener('click', () => show(i + 1));
+show(0);
+</script>
+
+</body>
+</html>
