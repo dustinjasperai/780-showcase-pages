@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Moat First | A Masterclass with Scherrie L. Prince</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#0E2A2E;
+    --panel:#15393E;
+    --rule:#2A5257;
+    --accent:#C8A24B;
+    --ink:#F2EFE6;
+    --ink-soft:#C7D2CF;
+    --ink-muted:#8AA09C;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Archivo',-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  #stage{ width:100vw; height:100vh; position:relative; }
+  .slide{
+    position:absolute; inset:0; display:none;
+    flex-direction:column; justify-content:center;
+    padding:9vh 10vw; max-width:1100px; margin:0 auto;
+  }
+  .slide.on{ display:flex; }
+  .kicker{ font-family:'Archivo',sans-serif; font-size:13px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:22px; }
+  h1{ font-family:'Spectral',Georgia,serif; font-weight:700; font-size:clamp(34px,6vw,68px); line-height:1.05; letter-spacing:-.01em; }
+  h2{ font-family:'Spectral',Georgia,serif; font-weight:600; font-size:clamp(26px,4.2vw,44px); line-height:1.12; margin-bottom:26px; }
+  .sub{ font-family:'Spectral',Georgia,serif; font-weight:400; font-size:clamp(18px,2.4vw,27px); color:var(--ink-soft); margin-top:22px; max-width:30ch; line-height:1.35; }
+  p.body{ font-size:clamp(16px,1.9vw,21px); color:var(--ink-soft); line-height:1.6; max-width:60ch; }
+  ul{ list-style:none; margin-top:14px; }
+  ul li{ font-size:clamp(16px,1.9vw,21px); color:var(--ink-soft); line-height:1.5; padding:13px 0 13px 30px; position:relative; border-bottom:1px solid var(--rule); max-width:62ch; }
+  ul li:last-child{ border-bottom:none; }
+  ul li::before{ content:""; position:absolute; left:0; top:22px; width:12px; height:12px; background:var(--accent); border-radius:2px; transform:rotate(45deg); }
+  ul li strong{ color:var(--ink); font-weight:600; }
+  .big{ font-family:'Spectral',Georgia,serif; font-weight:600; font-size:clamp(30px,5vw,56px); line-height:1.1; max-width:20ch; }
+  .partno{ font-family:'Spectral',serif; font-size:clamp(70px,13vw,150px); font-weight:700; color:var(--panel); line-height:.9; }
+  .cta-box{ border:1px solid var(--rule); background:var(--panel); border-radius:10px; padding:34px 38px; max-width:40ch; margin-top:28px; }
+  .cta-box .step{ color:var(--accent); font-weight:600; }
+  .disc{ font-size:13px; color:var(--ink-muted); margin-top:30px; max-width:66ch; line-height:1.5; font-style:italic; }
+  .nav{ position:fixed; bottom:22px; right:28px; font-family:'Archivo',sans-serif; font-size:12px; color:var(--ink-muted); letter-spacing:.04em; z-index:20; }
+  .bar{ position:fixed; top:0; left:0; height:4px; background:var(--accent); z-index:20; transition:width .25s ease; }
+  .brandline{ position:fixed; bottom:22px; left:28px; font-family:'Archivo',sans-serif; font-size:12px; color:var(--ink-muted); letter-spacing:.06em; z-index:20; }
+  @media (max-width:640px){ .slide{ padding:8vh 8vw; } }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div id="stage"></div>
+<div class="brandline">Scherrie L. Prince</div>
+<div class="nav" id="nav"></div>
+<script>
+const S=[
+  {t:'title', k:'A live masterclass with Scherrie L. Prince',
+    h:'Build Your Moat First',
+    sub:'How to marry your business plan to your estate plan, before you ever need to.' },
+
+  {t:'promise', k:'What you will walk away with',
+    h:'A blueprint, not a scare.',
+    body:'By the end of this class you will know exactly which protections to put in place first, in what order, and which conversations to have with your advisors this month.' },
+
+  {t:'who', k:'Who this is for',
+    h:'You already built something worth protecting.',
+    list:['You own a business that actually makes money.','You have personal assets tied up in it, or next to it.','You have never mapped what one lawsuit, one bad partner, or one divorce could reach.'] },
+
+  {t:'trap', k:'The trap',
+    h:'You planned the upside. Nobody planned the downside.',
+    body:'Most owners spend years on the growth plan and almost no time on the protection plan. The business plan and the estate plan live in two separate drawers, and never talk to each other.' },
+
+  {t:'reframe', k:'The hard truth',
+    big:'One lawsuit can reach everything you own, if your assets are all sitting in the same bucket.' },
+
+  {t:'part', no:'01', k:'Part one', h:'The core problem is separation.' },
+
+  {t:'point', k:'The core problem',
+    h:'Growth and protection are planned in silos.',
+    list:['Your CPA optimizes taxes. Your insurance agent sells coverage. Your lawyer waits for a problem.','Nobody is looking at the whole picture at once.','So the gaps live exactly in the seams between them.'] },
+
+  {t:'point', k:'What that costs',
+    h:'The gap is invisible until the day it is not.',
+    body:'A slip-and-fall, a partner who wants out, a divorce, a key employee dispute. These are not rare events. They are normal business events that become catastrophic only when nothing was built to absorb them.' },
+
+  {t:'part', no:'02', k:'Part two', h:'The moat, built in four moves.' },
+
+  {t:'point', k:'Move one',
+    h:'The Three-Entity System',
+    body:'A holding company sitting above your operating companies, so liability in one place cannot reach the assets in another. Not one big entity holding everything. Structure that separates risk on purpose.' },
+
+  {t:'point', k:'Move two',
+    h:'Internal vs external risk mapping',
+    list:['<strong>External:</strong> slip-and-fall, customer claims, the risks insurance was built for.','<strong>Internal:</strong> partner conflict, divorce and community property, employee disputes, dissolution.','You cannot protect against a risk you never named. So first, name them all.'] },
+
+  {t:'point', k:'Move three',
+    h:'The Money Team',
+    body:'Your attorney, your CPA, your financial advisor, your insurance agent, and your M&A advisor, working off the same plan instead of in separate rooms. The coordination is the protection.' },
+
+  {t:'point', k:'Move four',
+    h:'Strategic operating agreements',
+    list:['Write partner agreements as if your partners were strangers, because one day the relationship might feel that way.','Address divorce, dissolution, and death before any of them happen.','Add spousal consent so a life event does not hand away control of your company.'] },
+
+  {t:'point', k:'Underneath it all',
+    h:'Layer and separate your assets.',
+    body:'A separate entity for each asset type, so a single judgment cannot attach across the whole portfolio. Never commingle properties in one bucket. The layering is quiet, but it is what holds when something hits.' },
+
+  {t:'point', k:'Start from the finish line',
+    h:'Begin with the end.',
+    body:'What does your exit look like in three, five, ten years? Plan the succession and the sale before you form the entities, so the structure you build is the structure you will actually want to sell or hand down.' },
+
+  {t:'part', no:'03', k:'Part three', h:'Protected, and still moving fast.' },
+
+  {t:'point', k:'The finished picture',
+    h:'A business you can grow without holding your breath.',
+    list:['The upside is still yours. The downside is boxed in.','You know what every advisor is responsible for, and they know too.','You can play big faster, because the floor underneath you is solid.'] },
+
+  {t:'why', k:'Why learn this from me',
+    h:'An attorney who coaches owners, not just drafts documents.',
+    body:'I have spent over a decade helping entrepreneurs merge the business plan and the estate plan into one protected whole. I host the Play Big Faster podcast and teach this method every month in my free Asset Protection Blueprint class. This is the method, laid out so you can act on it.' },
+
+  {t:'cta', k:'Your next step',
+    h:'Build your blueprint in four simple steps.',
+    step:'Join the next live Asset Protection Blueprint class and leave with your own plan started.',
+    disc:'Educational only. This masterclass is general information, not legal, tax, or financial advice, and does not create an attorney-client relationship. No specific legal, tax, or financial result is guaranteed. Results vary by your own situation and jurisdiction. Consult your own advisors before acting.' }
+];
+
+const stage=document.getElementById('stage');
+S.forEach((s,i)=>{
+  const d=document.createElement('section');
+  d.className='slide'+(i===0?' on':'');
+  let h='';
+  if(s.k) h+=`<div class="kicker">${s.k}</div>`;
+  if(s.t==='part'){ h+=`<div class="partno">${s.no}</div><h2 style="margin-top:14px">${s.h}</h2>`; }
+  else if(s.t==='title'){ h+=`<h1>${s.h}</h1>${s.sub?`<div class="sub">${s.sub}</div>`:''}`; }
+  else if(s.t==='reframe'){ h+=`<div class="big">${s.big}</div>`; }
+  else {
+    if(s.h) h+=`<h2>${s.h}</h2>`;
+    if(s.big) h+=`<div class="big">${s.big}</div>`;
+    if(s.body) h+=`<p class="body">${s.body}</p>`;
+    if(s.list){ h+='<ul>'+s.list.map(x=>`<li>${x}</li>`).join('')+'</ul>'; }
+    if(s.step) h+=`<div class="cta-box"><span class="step">${s.step}</span></div>`;
+    if(s.disc) h+=`<div class="disc">${s.disc}</div>`;
+  }
+  d.innerHTML=h;
+  stage.appendChild(d);
+});
+
+let cur=0; const slides=document.querySelectorAll('.slide');
+const bar=document.getElementById('bar'); const nav=document.getElementById('nav');
+function show(n){
+  cur=Math.max(0,Math.min(S.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  bar.style.width=((cur+1)/S.length*100)+'%';
+  nav.textContent=(cur+1)+' / '+S.length;
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ') show(cur+1);
+  if(e.key==='ArrowLeft') show(cur-1);
+});
+document.addEventListener('click',e=>{ show(cur + (e.clientX < window.innerWidth/2 ? -1 : 1)); });
+show(0);
+</script>
+</body>
+</html>
