@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Good to Great: The Power Skills That Make You the Linchpin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#f9f8f6;      /* her off-white */
+    --ink:#003953;         /* her dominant navy-teal */
+    --ink-soft:#3b6072;    /* muted navy */
+    --accent:#7bc5e8;      /* her sky-blue secondary */
+    --panel:#ffffff;
+    --rule:#d7e6ee;
+    --display:'Montserrat',system-ui,sans-serif;
+    --text:'Spectral',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--ink);font-family:var(--text);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh}
+  .stage{width:min(960px,94vw);aspect-ratio:16/9;background:var(--ground);position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);border-radius:6px}
+  .slide{position:absolute;inset:0;padding:64px 72px;display:none;flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .kicker{font-family:var(--display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--ink-soft)}
+  .kicker .dot{color:var(--accent)}
+  h1{font-family:var(--display);font-weight:800;font-size:46px;line-height:1.05;color:var(--ink);margin:18px 0 10px}
+  h2{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.1;color:var(--ink);margin:14px 0 14px}
+  p{font-size:20px;line-height:1.5;color:var(--ink);max-width:46ch}
+  p.lead{font-size:23px;color:var(--ink-soft)}
+  .sub{font-family:var(--display);font-weight:600;font-size:17px;color:var(--ink-soft);margin-top:10px}
+  ul{list-style:none;margin-top:20px;display:grid;gap:14px;max-width:48ch}
+  li{position:relative;padding-left:30px;font-size:19px;line-height:1.45}
+  li::before{content:"";position:absolute;left:0;top:10px;width:11px;height:11px;background:var(--accent);transform:rotate(45deg)}
+  .big{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;color:var(--ink)}
+  .big .accent{color:var(--accent)}
+  .note{margin-top:26px;font-style:italic;font-size:17px;color:var(--ink-soft);max-width:52ch}
+  .rule{height:3px;width:68px;background:var(--accent);margin:4px 0 2px}
+  .star-wrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .star{flex:0 0 auto}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;margin-top:18px;max-width:none}
+  .cols .col h3{font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink);margin-bottom:4px}
+  .cols .col p{font-size:16px;color:var(--ink-soft)}
+  .titleslide{background:var(--ink);color:var(--ground)}
+  .titleslide .kicker,.titleslide h1,.titleslide p,.titleslide .sub{color:var(--ground)}
+  .titleslide .kicker .dot{color:var(--accent)}
+  .titleslide .rule{background:var(--accent)}
+  .ctaslide{background:var(--ink);color:var(--ground)}
+  .ctaslide .kicker,.ctaslide h2,.ctaslide p{color:var(--ground)}
+  .ctaslide .btn{display:inline-block;margin-top:24px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink);background:var(--accent);padding:14px 26px;border-radius:4px}
+  .disclaimer{position:absolute;bottom:20px;left:72px;right:72px;font-size:11px;font-style:normal;color:rgba(249,248,246,.55);font-family:var(--display);line-height:1.4}
+  .foot{position:absolute;bottom:20px;left:72px;font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .pagenum{position:absolute;bottom:20px;right:72px;font-family:var(--display);font-size:12px;color:var(--ink-soft)}
+  .nav{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:14px;z-index:10}
+  .nav button{font-family:var(--display);font-weight:600;border:none;background:rgba(255,255,255,.14);color:#fff;padding:9px 16px;border-radius:30px;cursor:pointer;font-size:13px}
+  .nav button:hover{background:rgba(255,255,255,.26)}
+  svg .spoke{stroke:var(--accent);stroke-width:2;fill:none}
+  svg .pt{fill:var(--ink)}
+  svg .ring{fill:none;stroke:var(--rule);stroke-width:2}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="nav"><button onclick="go(-1)">Prev</button><button onclick="go(1)">Next</button></div>
+<script>
+const STAR = `<svg width="190" height="190" viewBox="0 0 200 200" aria-hidden="true">
+<circle class="ring" cx="100" cy="100" r="78"/>
+<polygon class="spoke" points="100,20 123,78 185,78 135,116 154,176 100,140 46,176 65,116 15,78 77,78"/>
+<circle class="pt" cx="100" cy="100" r="7"/></svg>`;
+
+const S=[
+ {t:'title', kicker:'The Linchpin Assistant <span class="dot">&middot;</span> A Masterclass with Liz Van Vliet',
+  h:'From Good to Great',
+  sub:'The Power Skills that make you the Linchpin your executive cannot run the suite without.'},
+
+ {t:'plain', kicker:'What you will leave with',
+  h:'One hour, three shifts',
+  bullets:['Why being excellent at the tasks is the ceiling, not the proof.',
+           'The Power Skills that separate a trusted partner from a reliable assistant.',
+           'A way to name and show the value only you bring, using the Value Star.']},
+
+ {t:'plain', kicker:'Who this is for',
+  h:'The capable, overlooked assistant',
+  body:'You are the one who holds it all together. You are reliable, trusted with the detail, the person everyone comes to. And somehow you are still seen as the person who gets things done, not the person in the room when the thinking happens.'},
+
+ {t:'plain', kicker:'The trap',
+  h:'Praised for reliability. Passed over for the seat.',
+  body:'The better you are at execution, the more firmly you get labelled as execution. Do the tasks flawlessly and the reward is more tasks. The strategic conversations keep happening on the other side of the door.'},
+
+ {t:'big', kicker:'The uncomfortable part',
+  big:'Being brilliant at the job is <span class="accent">exactly</span> what keeps you a task-doer.',
+  note:'Nobody promotes the person they cannot afford to move. If your value lives only in what you execute, your value is invisible the moment the inbox is quiet.'},
+
+ {t:'plain', kicker:'Part One <span class="dot">&middot;</span> The real problem',
+  h:'The gap is not competence',
+  body:'You are not missing skills on the task side. You have those. The gap is on the human side: influence, anticipation, stakeholder judgement, and the ability to make your contribution legible to the people who decide what you are worth.'},
+
+ {t:'plain', kicker:'Part One <span class="dot">&middot;</span> Survival mode',
+  h:'Reacting is not the same as leading',
+  bullets:['In survival mode you answer what lands in front of you.',
+           'In the Linchpin zone you see around the corner before it arrives.',
+           'Same role, same desk. A completely different seat at the table.']},
+
+ {t:'plain', kicker:'Part Two <span class="dot">&middot;</span> The Linchpin Model',
+  h:'Five elements of a strategic partner',
+  cols:[['Self Insight','Know your style, your triggers, and how you show up under pressure.'],
+        ['Power Skills','The interpersonal capabilities that create influence.'],
+        ['Leader Insights','Read what your executive needs before it is asked for.'],
+        ['Your Role','Define the role you actually hold, not the one on paper.'],
+        ['Organisational Dynamics','See the system, the politics, and where the leverage sits.']]},
+
+ {t:'plain', kicker:'Part Two <span class="dot">&middot;</span> Power Skills',
+  h:'The skills that move you from good to great',
+  body:'Power Skills are not soft skills. They are the hardest, highest-leverage capabilities in the role: communication that carries weight, influence without authority, judgement in ambiguity, and the composure to hold a difficult conversation well.'},
+
+ {t:'plain', kicker:'Power Skills in practice',
+  h:'Influence without authority',
+  body:'You rarely hold the title, but you hold the room. Power Skills are how you move a decision, protect your executive from the wrong meeting, and get a yes from a stakeholder who does not report to you.'},
+
+ {t:'plain', kicker:'Power Skills in practice',
+  h:'The difficult conversation, handled well',
+  body:'The moment that defines a strategic partner is not the calm day. It is the awkward one: the pushback, the boundary, the hard truth delivered so it lands and keeps the relationship intact. That is a learnable skill, not a personality trait.'},
+
+ {t:'star', kicker:'Part Two <span class="dot">&middot;</span> The Value Star',
+  h:'Name the value only you bring',
+  bullets:['Self Insight','Your Power Skills','Leader Insights','Your Role','Organisational Dynamics'],
+  note:'Five points, one clear articulation of your unique contribution. When you can say it, so can the people who decide your worth.'},
+
+ {t:'plain', kicker:'The Value Star',
+  h:'Make it impossible to overlook',
+  body:'Most assistants undersell because they cannot put words to what they do. The Value Star turns a vague sense of "I keep things running" into a precise, repeatable statement of value you can take into a review, a pay conversation, or a new role.'},
+
+ {t:'plain', kicker:'Confidence',
+  h:'Cultivate the upward spiral',
+  body:'Confidence is not a feeling you wait for. It is built from evidence. Each time you lead a Power Skill well, you add proof, and the proof changes how you show up next time. Survival mode runs the spiral in the other direction. The work is to reverse it on purpose.'},
+
+ {t:'plain', kicker:'Part Three <span class="dot">&middot;</span> The Linchpin zone',
+  h:'A day as the strategic partner',
+  cols:[['Before','You run the diary, chase the actions, and find out about the big decision after it is made.'],
+        ['After','You shape the agenda, flag the risk early, and your executive checks with you before the decision, not after.'],
+        ['Before','Your value is assumed, unspoken, and easy to cut.'],
+        ['After','Your value is named, visible, and the reason you are the one they will not replace.']]},
+
+ {t:'plain', kicker:'Why this, why me',
+  h:'I have sat in your chair',
+  body:'After twenty-five years in corporate sales and a cancer diagnosis that changed everything, I stepped into the executive-assistant profession myself. I built the E.F.F.E.C.T.I.V.E. Methodology and the Assist with Impact podcast, now past 250,000 downloads, from the inside of this role, not a theory about it.'},
+
+ {t:'plain', kicker:'The path',
+  h:'Good to great, on purpose',
+  bullets:['See the role you actually hold, not the one on paper.',
+           'Build the Power Skills that create real influence.',
+           'Name your value with the Value Star so it cannot be overlooked.',
+           'Step out of survival mode and into the Linchpin zone.']},
+
+ {t:'cta', kicker:'Your next step',
+  h:'Become the Linchpin',
+  body:'If you are ready to move from good to great, the one-to-one coaching is where we build your Power Skills and your Value Star around your actual role and your actual executive. Start with a free fifteen minute consultation.',
+  btn:'Book your free 15-minute consultation',
+  disc:'This masterclass is educational and shares frameworks for professional development. No specific result is guaranteed. Results vary with each person, role, and organisation.'}
+];
+
+const stage=document.getElementById('stage');
+let i=0;
+function slideHTML(s,idx){
+  const cls=s.t==='title'?'titleslide':(s.t==='cta'?'ctaslide':'');
+  let inner=`<div class="kicker">${s.kicker||''}</div><div class="rule"></div>`;
+  if(s.t==='title'){ inner+=`<h1>${s.h}</h1><p class="sub">${s.sub}</p>`; }
+  else if(s.t==='big'){ inner+=`<div class="big">${s.big}</div><p class="note">${s.note||''}</p>`; }
+  else if(s.t==='cta'){ inner+=`<h2>${s.h}</h2><p>${s.body}</p><span class="btn">${s.btn}</span>`; }
+  else if(s.t==='star'){
+    inner+=`<h2>${s.h}</h2><div class="star-wrap"><div class="star">${STAR}</div><ul>${(s.bullets||[]).map(b=>`<li>${b}</li>`).join('')}</ul></div>`;
+    if(s.note) inner+=`<p class="note">${s.note}</p>`;
+  }
+  else {
+    inner+=`<h2>${s.h}</h2>`;
+    if(s.body) inner+=`<p>${s.body}</p>`;
+    if(s.bullets) inner+=`<ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>`;
+    if(s.cols) inner+=`<div class="cols">${s.cols.map(c=>`<div class="col"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>`;
+    if(s.note) inner+=`<p class="note">${s.note}</p>`;
+  }
+  if(s.t==='cta'){
+    inner+=`<div class="disclaimer">${s.disc||''}</div>`;
+  } else if(s.t!=='title'){
+    inner+=`<div class="foot">The Linchpin Assistant</div><div class="pagenum">${idx+1} / ${S.length}</div>`;
+  }
+  return `<div class="slide ${cls}" data-i="${idx}">${inner}</div>`;
+}
+stage.innerHTML=S.map(slideHTML).join('');
+const slides=[...stage.querySelectorAll('.slide')];
+function show(n){ i=Math.max(0,Math.min(S.length-1,n)); slides.forEach((el,x)=>el.classList.toggle('on',x===i)); }
+function go(d){ show(i+d); }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ')go(1); if(e.key==='ArrowLeft')go(-1); });
+show(0);
+</script>
+</body>
+</html>
