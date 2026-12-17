@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become the Obvious Choice - Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3e9;        /* warm cream ground, tinted from their golden accent + warm-grey #c5c1b9 */
+    --panel:#fffdf5;     /* warm off-white panel */
+    --ink:#141414;       /* dominant text oklch(0.14 0 0) */
+    --muted:#6b6b66;     /* warm grey, from #c5c1b9 family */
+    --rule:#e7e4dc;
+    --accent:#EAC100;    /* golden yellow, from oklch(0.885 0.184 100.5) */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .deck{max-width:1080px;margin:0 auto}
+  .slide{min-height:100vh;display:none;flex-direction:column;justify-content:center;padding:7vh 8vw;position:relative}
+  .slide.active{display:flex}
+  .kicker{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:var(--ink);background:var(--accent);display:inline-block;padding:.35rem .7rem;margin-bottom:1.4rem;align-self:flex-start}
+  h1{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase}
+  h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.08;text-transform:uppercase}
+  .lead{font-size:clamp(1.1rem,2.1vw,1.5rem);color:var(--muted);margin-top:1.3rem;max-width:40ch;line-height:1.45}
+  .body{font-size:clamp(1.05rem,1.9vw,1.4rem);margin-top:1.3rem;max-width:46ch;line-height:1.5}
+  .accentbar{width:64px;height:8px;background:var(--accent);margin-top:2rem}
+  ul{list-style:none;margin-top:1.6rem;display:flex;flex-direction:column;gap:1rem;max-width:48ch}
+  li{font-size:clamp(1.02rem,1.8vw,1.3rem);padding-left:1.6rem;position:relative;line-height:1.4}
+  li:before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;background:var(--accent)}
+  .part{font-family:'Oswald',sans-serif;font-weight:700;color:var(--accent);font-size:1rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem}
+  .pillar{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(3rem,9vw,7rem);color:var(--accent);line-height:1}
+  .foot{position:absolute;bottom:3.2vh;left:8vw;right:8vw;display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-family:'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  .byline{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;margin-top:2.4rem;font-size:1rem;text-transform:uppercase}
+  .cta-steps{margin-top:1.8rem;display:flex;flex-direction:column;gap:.8rem}
+  .cta-steps b{font-family:'Oswald',sans-serif}
+  .disc{margin-top:2.6rem;font-size:.8rem;color:var(--muted);max-width:52ch;line-height:1.5}
+  .nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:.5rem;padding:1rem;z-index:10}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--rule);border:none;cursor:pointer;padding:0}
+  .dot.on{background:var(--accent)}
+  .arrow{position:fixed;top:50%;transform:translateY(-50%);background:none;border:none;font-size:2rem;color:var(--muted);cursor:pointer;padding:1rem;z-index:10}
+  .arrow.prev{left:.5vw}.arrow.next{right:.5vw}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<button class="arrow prev" onclick="go(-1)" aria-label="Previous">&#8249;</button>
+<button class="arrow next" onclick="go(1)" aria-label="Next">&#8250;</button>
+<div class="nav" id="nav"></div>
+<script>
+const S=[
+  {t:'title',k:'Free Live Masterclass',h:'Become the Obvious Choice',lead:'The outcomes-first growth system for chiropractors who are done playing small.',by:'Tristan "Twisty" Schaub · Twisty &amp; The Spizz'},
+  {t:'who',k:'Who this is for',h:'A great chiropractor nobody can find',body:'This hour is for growth-focused practice owners and the CAs who run with them.',list:['You deliver real results in the room','You are tired of discount-ad gimmicks','You want to grow on trust, not pressure']},
+  {t:'trap',k:'The trap',h:'You were trained to adjust. Nobody trained you to be chosen.',body:'Clinical skill is table stakes. Patients pick the practice they trust and can actually find, and that is a different skill set entirely.'},
+  {t:'hook',k:'The hard truth',h:'Patients do not pick the best chiropractor. They pick the most obvious one.',body:'The best-kept secret in town loses every week to the practice that is simply easier to find and easier to believe.'},
+  {t:'part',part:'Part One',h:'Why great practices stay invisible'},
+  {t:'problem',k:'Problem one',h:'The race to the bottom',body:'New-patient specials and discount ads train your town to shop you on price. It fills the schedule once and teaches patients that you are interchangeable.'},
+  {t:'problem',k:'Problem two',h:'Your proof is trapped',body:'You have real outcomes. Right now they live in your head and your charts, where no new patient and no search engine will ever see them.'},
+  {t:'part',part:'Part Two',h:'The O.A.P. Framework'},
+  {t:'frame',k:'The framework',h:'Patients and AI rank you on three things',body:'Outcomes. Authority. Local Presence. Win all three and you become the default answer in your community.'},
+  {t:'pillar',big:'O',k:'Pillar one',h:'Outcomes',body:'Document verifiable, HIPAA-compliant results. Measured before and after, not claims. Proof a patient and a machine can both trust.'},
+  {t:'pillar',big:'A',k:'Pillar two',h:'Authority',body:'Earn third-party validation and indexed presence across trusted networks. Be the cited source, never the loudest self-promoter.'},
+  {t:'pillar',big:'P',k:'Pillar three',h:'Local Presence',body:'Own city-plus-condition intent. Claim your profiles, structure your local data, and stay verifiable everywhere patients and AI look for care.'},
+  {t:'engine',k:'The engine',h:'People over profits',body:'O.A.P. only compounds on top of real care. Growth comes from authentic connection and consistently showing up for people. Trust is the asset that pays for years.'},
+  {t:'part',part:'Part Three',h:'Inside a practice that gets chosen'},
+  {t:'role',k:'The system',h:'The Growth Coordinator',body:'A trained role that owns the patient journey from attract to convert to retain, so you stay in adjustment rooms building outcomes instead of buried in spreadsheets.'},
+  {t:'change',k:'The result',h:'You become the default choice',body:'Search points to you. Referrals point to you. The schedule fills with patients who already trust you before they walk in, and growth stops depending on the next gimmick.'},
+  {t:'why',k:'Why listen to me',h:'I build what I preach',body:'Tristan "Twisty" Schaub, The #1 Chiropractic Growth Coordinator. The Spizz is the daily newsletter 5,000-plus chiropractors actually read, plus 100-plus podcast episodes for growth-focused DCs and CAs.'},
+  {t:'recap',k:'Recap',h:'The whole system in one line',body:'Outcomes. Authority. Local Presence. People over profits. That is how you become the obvious choice.'},
+  {t:'cta',k:'Your next step',h:'Ready to become the obvious choice?',steps:[['Start with The Spizz','the daily newsletter at thespizz.com'],['Book a Power Hour','one call to map your growth plan'],['Bring in a Growth Coordinator','when you are ready to install the system']],disc:'This masterclass is educational. Results vary by practice, market, and effort, and nothing here is a guarantee of income or patient volume.'}
+];
+const deck=document.getElementById('deck');
+S.forEach((s,i)=>{
+  const el=document.createElement('section');
+  el.className='slide'+(i===0?' active':'');
+  let inner='';
+  if(s.k) inner+=`<span class="kicker">${s.k}</span>`;
+  if(s.part) inner+=`<div class="part">${s.part}</div>`;
+  if(s.big) inner+=`<div class="pillar">${s.big}</div>`;
+  if(s.h) inner+= s.t==='title'||s.t==='hook' ? `<h1>${s.h}</h1>`:`<h2>${s.h}</h2>`;
+  if(s.lead) inner+=`<p class="lead">${s.lead}</p>`;
+  if(s.body) inner+=`<p class="body">${s.body}</p>`;
+  if(s.list){inner+='<ul>';s.list.forEach(x=>inner+=`<li>${x}</li>`);inner+='</ul>';}
+  if(s.steps){inner+='<div class="cta-steps">';s.steps.forEach(x=>inner+=`<div><b>${x[0]}</b> - ${x[1]}</div>`);inner+='</div>';}
+  if(s.t==='title'||s.t==='part') inner+='<div class="accentbar"></div>';
+  if(s.by) inner+=`<div class="byline">${s.by}</div>`;
+  if(s.disc) inner+=`<p class="disc">${s.disc}</p>`;
+  inner+=`<div class="foot"><span>Twisty &amp; The Spizz</span><span>${i+1} / ${S.length}</span></div>`;
+  el.innerHTML=inner;
+  deck.appendChild(el);
+});
+const slides=[...document.querySelectorAll('.slide')];
+const nav=document.getElementById('nav');
+slides.forEach((_,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' on':'');b.onclick=()=>show(i);nav.appendChild(b);});
+const dots=[...document.querySelectorAll('.dot')];
+let cur=0;
+function show(n){cur=Math.max(0,Math.min(S.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===cur));dots.forEach((d,i)=>d.classList.toggle('on',i===cur));}
+function go(d){show(cur+d);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});
+</script>
+</body>
+</html>
