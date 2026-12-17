@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scale Without Chaos | Business Infrastructure Masterclass | Alicia Butler Pierre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#f3f4f6; --panel:#ffffff; --ink:#121314; --ink-soft:#343536;
+    --ink-muted:#6b7076; --rule:#e2e5ea; --accent:#1e77f0;
+  }
+  html,body{height:100%}
+  body{font-family:'Rubik',system-ui,sans-serif;background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;overflow:hidden}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:4vh 4vw}
+  .slide{display:none;width:min(1040px,94vw);height:min(640px,90vh);background:var(--panel);
+    border:1px solid var(--rule);border-radius:4px;position:relative;overflow:hidden;
+    padding:64px 72px;flex-direction:column;justify-content:center;
+    box-shadow:0 1px 0 rgba(18,19,20,.03),0 30px 60px -40px rgba(18,19,20,.25)}
+  .slide.on{display:flex}
+  /* blueprint motif: faint grid + accent corner rule */
+  .slide::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+    background-size:34px 34px;opacity:.35;pointer-events:none}
+  .slide::after{content:"";position:absolute;left:0;top:0;width:6px;height:120px;background:var(--accent)}
+  .slide>*{position:relative;z-index:1}
+  .kick{font-family:'Poppins';font-weight:600;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+  h1{font-family:'Poppins';font-weight:700;font-size:46px;line-height:1.1;letter-spacing:-.01em;margin-bottom:22px}
+  h2{font-family:'Poppins';font-weight:600;font-size:34px;line-height:1.15;letter-spacing:-.01em;margin-bottom:20px}
+  p{font-size:20px;line-height:1.55;color:var(--ink-soft);max-width:60ch;margin-bottom:16px}
+  .big{font-size:26px;color:var(--ink);font-weight:500}
+  .promise{font-family:'Poppins';font-weight:500;font-size:22px;color:var(--ink-soft);max-width:62ch}
+  ul{list-style:none;margin-top:8px}
+  li{font-size:21px;line-height:1.5;color:var(--ink-soft);padding-left:30px;position:relative;margin-bottom:16px}
+  li::before{content:"";position:absolute;left:0;top:12px;width:12px;height:12px;border:2px solid var(--accent);border-radius:2px}
+  .pillars{display:flex;gap:18px;margin-top:14px}
+  .pillar{flex:1;border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:3px;padding:22px 20px;background:#fafbfc}
+  .pillar h3{font-family:'Poppins';font-weight:600;font-size:20px;margin-bottom:8px}
+  .pillar p{font-size:16px;margin:0}
+  .flow{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+  .node{font-family:'Poppins';font-weight:600;font-size:18px;color:var(--ink);
+    border:1px solid var(--rule);border-left:4px solid var(--accent);background:#fafbfc;padding:14px 20px;border-radius:3px}
+  .arrow{color:var(--accent);font-weight:700;font-size:22px}
+  .why{font-size:19px;color:var(--ink-soft);max-width:60ch}
+  .why strong{color:var(--ink);font-weight:600}
+  .cta-steps{font-size:21px;color:var(--ink-soft);margin-top:6px}
+  .disclaimer{font-size:13px;color:var(--ink-muted);margin-top:28px;max-width:66ch;line-height:1.5}
+  .num{position:absolute;bottom:22px;right:28px;font-family:'Poppins';font-size:12px;color:var(--ink-muted);letter-spacing:.1em;z-index:2}
+  .foot{position:absolute;bottom:22px;left:28px;font-family:'Poppins';font-size:12px;color:var(--ink-muted);letter-spacing:.08em;z-index:2}
+  #nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+  #nav button{font-family:'Poppins';font-size:13px;border:1px solid var(--rule);background:#fff;color:var(--ink-soft);
+    padding:7px 14px;border-radius:4px;cursor:pointer}
+  #nav button:hover{border-color:var(--accent);color:var(--accent)}
+  @media(max-width:640px){.slide{padding:34px 26px;height:92vh}h1{font-size:30px}h2{font-size:24px}p{font-size:17px}.pillars{flex-direction:column}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="nav"><button onclick="go(-1)">Prev</button><button onclick="go(1)">Next</button></div>
+<script>
+const BRAND="Business Infrastructure Masterclass";
+const S=[
+ {t:'title',kick:'A live masterclass with Alicia Butler Pierre',h:'Scale Without Chaos',promise:'How to build the business infrastructure that lets a fast-growing company scale without running every decision through you.'},
+ {t:'who',kick:'Who this is for',h:'The owner whose business is finally taking off',p:'You crossed the hump. Revenue is climbing, the calendar is full, new people are coming on. And somehow it feels less in control than when you were smaller.',big:'Growth did not fix the chaos. It multiplied it.'},
+ {t:'bullets',kick:'What we will cover',h:'The hour, mapped',items:['Why growth makes operational chaos worse, not better.','The three parts every scalable operation links together.','The exact build: activities, leadership, documentation, readiness.','Where to start this week.']},
+ {t:'reframe',kick:'The uncomfortable part',h:'More revenue on a broken operation is just bigger chaos, faster',p:'If the business still runs on what is in your head, scaling does not build an asset. It builds a more demanding job, with you as the single point of failure.'},
+ {t:'part',kick:'Part one',h:'The real problem is not effort. It is structure.',p:'Hard work is not your gap. You have plenty of that. The gap is that your people, your processes, and your tools are not linked, so nothing you do is repeatable.'},
+ {t:'bullets',kick:'Part one',h:'What founder-dependence actually looks like',items:['Work gets done, but only when you are the one doing it or checking it.','The same question lands on your desk ten different ways.','A good result one week is a scramble the next, because the method lives in a person, not a system.','You cannot step away for a week without things slipping.']},
+ {t:'bullets',kick:'Part one',h:'Why it quietly caps your growth',items:['You hire more people, but the bottleneck is still you.','Customers get an inconsistent experience as volume rises.','Every new client stacks more weight on a structure that was never built to carry it.']},
+ {t:'reframe',kick:'Part one',h:'The hidden tax of founder-dependence',p:'Every hour you spend being the system is an hour you are not spending on the work only you can do. The business pays that tax every week, and it grows heavier as you do.'},
+ {t:'part',kick:'Part two',h:'The fix is a system, not another to-do list',p:'Business infrastructure is a system for linking your people, processes, and tools so that scale happens in a way that is repeatable, profitable, and sustainable. That is the whole idea behind the Kasennu method.'},
+ {t:'pillars',kick:'Part two: the Kasennu method',h:'Three parts, linked into one system',pillars:[{h:'People',p:'The right roles and the right owners, with clear responsibility for the work, so it does not all route back to you.'},{h:'Processes',p:'The best way to do the work, documented, so results stay consistent no matter who is doing it.'},{h:'Tools',p:'The technologies that carry the processes, so the business scales fast without adding chaos.'}]},
+ {t:'flow',kick:'Part two',h:'Linked, the system runs the business',nodes:['People','Processes','Tools'],p:'Disconnected, these three are just overhead. Linked, they become the thing that lets the company grow without you in the middle of every decision.'},
+ {t:'reframe',kick:'Part two',h:'This is not more software or more hustle',p:'Most owners reach for another app or another push of effort. Infrastructure is the layer underneath both: it decides what the tools carry and what the effort is spent on.'},
+ {t:'part',kick:'Part three',h:'What a structured operation produces',p:'This is the work we do together inside the method. None of it is abstract. Each step produces something you can see and hand off.'},
+ {t:'bullets',kick:'Part three',h:'The build, step by step',items:['Define the core activities the business actually runs on.','Identify who should lead operations, so you are not the operator forever.','Document the work into transparent roles and processes.','Demonstrate scaling readiness, so growth is a plan, not a gamble.']},
+ {t:'bullets',kick:'Part three',h:'What changes for you',items:['The business delivers consistent results without you touching every one.','You get your attention back for the work only you can do.','The company starts to look like an asset that could run, or sell, without you.']},
+ {t:'bullets',kick:'Part three',h:'How you will know it is working',items:['A new hire can do the work from the documentation, not from you.','You take a week off and the numbers hold.','You can describe how the whole business runs on a single page.']},
+ {t:'who',kick:'The shift',h:'From operator to owner',p:'The goal is not to work more carefully. It is to stop being the part of the business that everything else depends on.',big:'A business should be able to run, and one day sell, without you.'},
+ {t:'why',kick:'Why learn this from Alicia',h:'An engineer who turned operations into a discipline',why:'Alicia Butler Pierre is the founder and CEO of Equilibria, Inc. She began her career as a chemical engineer in plants and refineries, then transferred that process discipline to business operations, becoming a pioneer of business infrastructure. She is an adjunct instructor at Purdue University and has over 1M downloads of her content.'},
+ {t:'cta',kick:'Your next step',h:'Build your blueprint with us',steps:'If you want the structure in place, the next step is a Business Infrastructure Diagnostic, or starting the Smooth Operator program, where we build it with you.',disc:'This masterclass is educational. It shares a method and a way of thinking about operations. It is not a promise of specific results, and no income or outcome is guaranteed. Results vary with your business, your market, and your effort.'}
+];
+const stage=document.getElementById('stage');
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){
+  stage.innerHTML='';
+  S.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='slide'+(i===cur?' on':'');
+    let inner='';
+    if(s.kick) inner+=`<div class="kick">${esc(s.kick)}</div>`;
+    if(s.t==='title'){inner+=`<h1>${esc(s.h)}</h1><p class="promise">${esc(s.promise)}</p>`}
+    else if(s.t==='pillars'){inner+=`<h2>${esc(s.h)}</h2><div class="pillars">`+s.pillars.map(p=>`<div class="pillar"><h3>${esc(p.h)}</h3><p>${esc(p.p)}</p></div>`).join('')+`</div>`}
+    else if(s.t==='flow'){inner+=`<h2>${esc(s.h)}</h2><div class="flow">`+s.nodes.map((n,j)=>`<span class="node">${esc(n)}</span>`+(j<s.nodes.length-1?'<span class="arrow">&rarr;</span>':'')).join('')+`</div><p>${esc(s.p)}</p>`}
+    else if(s.t==='bullets'){inner+=`<h2>${esc(s.h)}</h2><ul>`+s.items.map(x=>`<li>${esc(x)}</li>`).join('')+`</ul>`}
+    else if(s.t==='why'){inner+=`<h2>${esc(s.h)}</h2><p class="why">${esc(s.why)}</p>`}
+    else if(s.t==='cta'){inner+=`<h1>${esc(s.h)}</h1><p class="cta-steps">${esc(s.steps)}</p><p class="disclaimer">${esc(s.disc)}</p>`}
+    else {inner+=`<h2>${esc(s.h)}</h2>`+(s.p?`<p>${esc(s.p)}</p>`:'')+(s.big?`<p class="big">${esc(s.big)}</p>`:'')}
+    inner+=`<div class="foot">${esc(BRAND)}</div><div class="num">${i+1} / ${S.length}</div>`;
+    d.innerHTML=inner;stage.appendChild(d);
+  });
+}
+let cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,cur+n));render()}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1)});
+render();
+</script>
+</body>
+</html>
