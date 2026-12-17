@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dealer of the Future — Sid Meadows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EFEBE4;
+    --panel:#FBF8F2;
+    --rule:#D8D0C2;
+    --ink:#1C1B19;
+    --accent:#FB5058;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Lato',Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;
+  }
+  .stage{width:min(960px,94vw);}
+  .slide{
+    display:none;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:64px 64px 56px;
+    min-height:560px;
+    position:relative;
+    box-shadow:0 1px 0 rgba(0,0,0,.04);
+  }
+  .slide.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .kicker{
+    font-family:'Lato';font-weight:900;letter-spacing:.14em;
+    text-transform:uppercase;font-size:12px;color:var(--accent);
+    margin-bottom:22px;
+  }
+  .accent-rule{width:52px;height:4px;background:var(--accent);margin:0 0 26px;border:0;}
+  h1{font-family:'Spectral';font-weight:700;font-size:58px;line-height:1.04;letter-spacing:-.01em;margin-bottom:20px}
+  h2{font-family:'Spectral';font-weight:700;font-size:40px;line-height:1.08;margin-bottom:18px}
+  h3{font-family:'Spectral';font-weight:600;font-size:27px;line-height:1.15;margin-bottom:14px}
+  p{font-size:20px;line-height:1.55;max-width:60ch;margin-bottom:16px}
+  p.lead{font-size:23px}
+  .big{font-family:'Spectral';font-weight:600;font-size:33px;line-height:1.25;max-width:24ch}
+  .sub{font-family:'Spectral';font-style:italic;font-size:22px;color:#6a6459;margin-top:8px}
+  ul{margin:8px 0 8px 2px;list-style:none}
+  li{font-size:20px;line-height:1.5;margin-bottom:14px;padding-left:26px;position:relative;max-width:58ch}
+  li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;background:var(--accent);border-radius:1px}
+  .part-num{font-family:'Spectral';font-weight:700;font-size:20px;color:var(--accent);margin-bottom:10px}
+  .pillar-tag{font-family:'Lato';font-weight:900;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#6a6459;margin-bottom:12px}
+  .pillar-num{font-family:'Spectral';font-weight:700;font-size:72px;color:var(--rule);line-height:1;position:absolute;top:48px;right:60px}
+  .who-grid{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap}
+  .who-card{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--rule);border-radius:3px;padding:22px}
+  .who-card h3{font-size:21px;margin-bottom:8px}
+  .who-card p{font-size:16px;color:#4a463f;margin:0}
+  .foot{position:absolute;bottom:26px;left:64px;right:64px;display:flex;justify-content:space-between;
+    font-family:'Lato';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9a9284;border-top:1px solid var(--rule);padding-top:14px}
+  .disclaimer{font-size:14px;color:#6a6459;line-height:1.45;max-width:64ch;margin-top:22px;font-style:italic}
+  .cta-step{font-family:'Spectral';font-weight:600;font-size:24px;margin:6px 0 2px}
+  .nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;
+    background:var(--panel);border:1px solid var(--rule);border-radius:30px;padding:8px 18px;font-family:'Lato';font-size:13px;color:#6a6459}
+  .nav button{border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--ink);line-height:1}
+  .nav button:hover{color:var(--accent)}
+  .quote{font-family:'Spectral';font-style:italic;font-size:30px;line-height:1.3;max-width:28ch;margin-bottom:18px}
+  @media(max-width:640px){.slide{padding:40px 28px}h1{font-size:40px}h2{font-size:30px}.pillar-num{font-size:48px;right:28px;top:34px}.foot{left:28px;right:28px}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div id="slides"></div>
+</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous">&#8592;</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Next">&#8594;</button>
+</div>
+<script>
+const S=[
+  {t:'title', html:`
+    <div class="kicker">A masterclass with Sid Meadows</div>
+    <h1>The Dealer of the Future</h1>
+    <p class="sub">What makes a contract furniture dealer valuable now, and what will make one win next.</p>
+    <div class="foot"><span>Embark CCT</span><span>The Trend Report</span></div>
+  `},
+  {t:'who', html:`
+    <div class="kicker">Who this is for</div>
+    <hr class="accent-rule">
+    <h2>If you run the business, this is for you.</h2>
+    <div class="who-grid">
+      <div class="who-card"><h3>Dealers</h3><p>Owners and principals carrying projects across the finish line, local and national.</p></div>
+      <div class="who-card"><h3>Rep groups</h3><p>Independent reps who live between the manufacturer and the dealer.</p></div>
+      <div class="who-card"><h3>Manufacturers</h3><p>Small and midsize makers fighting for shelf, specs, and attention.</p></div>
+    </div>
+    <div class="foot"><span>Embark CCT</span><span>The Dealer of the Future</span></div>
+  `},
+  {t:'trap', html:`
+    <div class="kicker">The trap</div>
+    <hr class="accent-rule">
+    <p class="big">You have done everything right. The relationships, the showroom, the service. And the pipeline still feels harder to fill than it did five years ago.</p>
+    <p>That is not a you problem. The ground moved under the whole industry, and most of us are still selling the way we sold in 2015.</p>
+    <div class="foot"><span>Embark CCT</span><span>The Dealer of the Future</span></div>
+  `},
+  {t:'reframe', html:`
+    <div class="kicker">The hard truth</div>
+    <hr class="accent-rule">
+    <p class="quote">The customer already made half the decision before they ever called you.</p>
+    <p>They research on their own now. They enter the buying cycle later, and they enter it more decisively. By the time you are in the room, the easy part of the sale is already gone.</p>
+    <div class="foot"><span>Embark CCT</span><span>The Dealer of the Future</span></div>
+  `},
+  {t:'part', html:`
+    <div class="part-num">Part One</div>
+    <hr class="accent-rule">
+    <h2>Why the old advantages stopped working.</h2>
+    <p class="lead">Manufacturer relationships and clean project execution used to set you apart. They still matter. They are no longer enough to stand out.</p>
+    <div class="foot"><span>Embark CCT</span><span>Part One</span></div>
+  `},
+  {t:'point', html:`
+    <div class="kicker">Part One</div>
+    <hr class="accent-rule">
+    <h3>Everyone can carry the same lines.</h3>
+    <p>When the customer can price and compare on their own, the brand you represent is not the differentiator you think it is. Two dealers down the road can quote the same product by Friday.</p>
+    <p>If the product is the pitch, the lowest bid wins. That is a race you do not want to be in.</p>
+    <div class="foot"><span>Embark CCT</span><span>Part One</span></div>
+  `},
+  {t:'point', html:`
+    <div class="kicker">Part One</div>
+    <hr class="accent-rule">
+    <h3>"It depends" is the real answer.</h3>
+    <p>The industry loves rules that apply everywhere. Always use a dealer. Never go direct. Open plan is dead. Open plan is back.</p>
+    <p>The dealers who win stop looking for the one right answer. They get good at reading context, because the best answer almost always depends on the project in front of them.</p>
+    <div class="foot"><span>Embark CCT</span><span>Part One</span></div>
+  `},
+  {t:'part', html:`
+    <div class="part-num">Part Two</div>
+    <hr class="accent-rule">
+    <h2>The Dealer of the Future.</h2>
+    <p class="lead">Three shifts that move you off price and onto value. This is the framework I coach.</p>
+    <div class="foot"><span>Embark CCT</span><span>Part Two</span></div>
+  `},
+  {t:'pillar', html:`
+    <div class="pillar-num">01</div>
+    <div class="pillar-tag">Pillar One</div>
+    <hr class="accent-rule">
+    <h2>Brand over products.</h2>
+    <p>Think about how Sewell sells cars. Customers are loyal to Sewell, and they follow Sewell to whatever brand Sewell carries. The dealer is the brand, not the badge on the hood.</p>
+    <p>Build loyalty to your company, your people, and your experience. Then the manufacturer you carry becomes a detail, not the decision.</p>
+    <div class="foot"><span>Embark CCT</span><span>The Dealer of the Future</span></div>
+  `},
+  {t:'pillar', html:`
+    <div class="pillar-num">02</div>
+    <div class="pillar-tag">Pillar Two</div>
+    <hr class="accent-rule">
+    <h2>Speed is the new service.</h2>
+    <p>Acknowledgements, discrepancy flags, good, better and best budgets. The work that used to take days or weeks can now happen in seconds with the right tools.</p>
+    <p>The dealer who answers first and answers accurately wins the project. Speed is no longer a nice to have. It is the competitive advantage.</p>
+    <div class="foot"><span>Embark CCT</span><span>The Dealer of the Future</span></div>
+  `},
+  {t:'pillar', html:`
+    <div class="pillar-num">03</div>
+    <div class="pillar-tag">Pillar Three</div>
+    <hr class="accent-rule">
+    <h2>Insight and experience.</h2>
+    <p>Stop saying "I sell office furniture." Start saying what you actually do.</p>
+    <p class="quote">We create and inspire organizational culture through architecture, furniture, and technology.</p>
+    <p>That is the conversation the customer cannot get from a website. That is what they will pay a premium for.</p>
+    <div class="foot"><span>Embark CCT</span><span>The Dealer of the Future</span></div>
+  `},
+  {t:'point', html:`
+    <div class="kicker">The engine behind the three</div>
+    <hr class="accent-rule">
+    <h3>Grow your people first.</h3>
+    <p>None of the three pillars happen without a team that is willing to try, miss, and learn in the open.</p>
+    <p>Create the psychological safety where a setback becomes a lesson instead of a blame hunt. Teams that learn out loud protect the thin margins the rest of the industry gives away.</p>
+    <div class="foot"><span>Embark CCT</span><span>Part Two</span></div>
+  `},
+  {t:'point', html:`
+    <div class="kicker">A way to think about it</div>
+    <hr class="accent-rule">
+    <h3>Trade shows are the whole industry in miniature.</h3>
+    <p>A booth is not a strategy. Showing up is not a plan. The dealers who get value from NeoCon know why they are there, who they are trying to reach, and what success looks like before they ever walk the floor.</p>
+    <p>Run your business the same way you should run the show. On purpose.</p>
+    <div class="foot"><span>Embark CCT</span><span>Part Two</span></div>
+  `},
+  {t:'part', html:`
+    <div class="part-num">Part Three</div>
+    <hr class="accent-rule">
+    <h2>When clear beats cheap.</h2>
+    <p class="lead">The dealer who wins next is not the biggest or the cheapest. They are the clearest.</p>
+    <div class="foot"><span>Embark CCT</span><span>Part Three</span></div>
+  `},
+  {t:'point', html:`
+    <div class="kicker">Part Three</div>
+    <hr class="accent-rule">
+    <h3>The clearest dealer wins.</h3>
+    <ul>
+      <li>The customer knows what you stand for before the first meeting.</li>
+      <li>Your team answers faster and more accurately than anyone else in the bid.</li>
+      <li>Your pitch is about their culture and their people, not your catalog.</li>
+      <li>Your margin holds because you are not the commodity in the room.</li>
+    </ul>
+    <div class="foot"><span>Embark CCT</span><span>Part Three</span></div>
+  `},
+  {t:'point', html:`
+    <div class="kicker">Where to start this quarter</div>
+    <hr class="accent-rule">
+    <h3>Three moves you can make now.</h3>
+    <ul>
+      <li>Rewrite how your team answers "what do you do." Off the product, onto the outcome.</li>
+      <li>Find the one place your response is slow, and fix the speed before you fix anything else.</li>
+      <li>Pick one project this month and run it like a dealer of the future, then debrief it in the open.</li>
+    </ul>
+    <div class="foot"><span>Embark CCT</span><span>Part Three</span></div>
+  `},
+  {t:'why', html:`
+    <div class="kicker">Why listen to me</div>
+    <hr class="accent-rule">
+    <h2>Three decades in this exact industry.</h2>
+    <p>I spent nearly thirty years in contract furniture, from an individual contributor to a Senior Vice President of Sales, inside names like AIS, Haworth, Teknion, and Herman Miller.</p>
+    <p>Now I coach dealers, rep groups, and manufacturers through this shift, and I host The Trend Report, one of the only podcasts dedicated entirely to this business.</p>
+    <div class="foot"><span>Sid Meadows, CPC</span><span>Embark CCT</span></div>
+  `},
+  {t:'recap', html:`
+    <div class="kicker">The whole thing on one slide</div>
+    <hr class="accent-rule">
+    <h2>Become the dealer of the future.</h2>
+    <ul>
+      <li><strong>Brand over products.</strong> Be the company they stay loyal to.</li>
+      <li><strong>Speed is the new service.</strong> First and accurate wins the project.</li>
+      <li><strong>Insight and experience.</strong> Sell culture, not catalog.</li>
+      <li><strong>Grow your people.</strong> None of it happens without the team.</li>
+    </ul>
+    <div class="foot"><span>Embark CCT</span><span>The Dealer of the Future</span></div>
+  `},
+  {t:'next', html:`
+    <div class="kicker">If you want help with this</div>
+    <hr class="accent-rule">
+    <h2>You do not have to figure this out alone.</h2>
+    <p class="lead">This is the work I do with dealers and manufacturers every week, one business at a time. We take your real projects and your real team and build the plan around them.</p>
+    <div class="foot"><span>Embark CCT</span><span>Sid Meadows</span></div>
+  `},
+  {t:'cta', html:`
+    <div class="kicker">Your next step</div>
+    <hr class="accent-rule">
+    <h2>Let's build your version of this.</h2>
+    <p class="cta-step">Book a call with me at sidmeadows.com.</p>
+    <p>We will look at where you are losing to price today and map the first three moves that get you off it.</p>
+    <p class="disclaimer">This masterclass is educational. It shares an approach to growing a contract furniture business. No specific result, revenue, or outcome is guaranteed. Results vary and depend on your market, your team, and your execution.</p>
+    <div class="foot"><span>Sid Meadows, CPC &middot; Embark CCT</span><span>sidmeadows.com</span></div>
+  `}
+];
+let i=0;
+const wrap=document.getElementById('slides');
+wrap.innerHTML=S.map((s,n)=>`<section class="slide${n===0?' active':''}" data-t="${s.t}">${s.html}</section>`).join('');
+const slides=[...document.querySelectorAll('.slide')];
+const count=document.getElementById('count');
+function show(n){i=(n+S.length)%S.length;slides.forEach((el,k)=>el.classList.toggle('active',k===i));count.textContent=`${i+1} / ${S.length}`;}
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('prev').onclick=()=>show(i-1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+show(0);
+</script>
+</body>
+</html>
