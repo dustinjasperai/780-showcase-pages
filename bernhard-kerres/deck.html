@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performing Leadership — a masterclass with Bernhard Kerres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#f6f4ef;
+    --panel:#ece4d6;
+    --rule:#d9cfbd;
+    --ink:#1a1714;
+    --ink-soft:#4a4038;
+    --ink-muted:#8a7c6a;
+    --accent:#6e1f2e;
+  }
+  html,body{height:100%}
+  body{font-family:'Ubuntu',-apple-system,sans-serif;background:#2b2622;color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:28px}
+  .slide{display:none;width:min(1040px,100%);aspect-ratio:16/9;background:var(--bg);border:1px solid var(--rule);box-shadow:0 24px 60px rgba(0,0,0,.4);padding:64px 72px;flex-direction:column;position:relative;overflow:hidden}
+  .slide.active{display:flex}
+  .baton{position:absolute;top:0;left:0;width:84px;height:4px;background:var(--accent)}
+  .kicker{font-family:'Ubuntu',sans-serif;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  .beat{position:absolute;top:52px;right:72px;font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:600;color:var(--rule)}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:68px;line-height:1.02;letter-spacing:-.01em;color:var(--ink);margin-bottom:18px}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:46px;line-height:1.08;color:var(--ink);margin-bottom:20px}
+  .sub{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:500;color:var(--accent);line-height:1.3;max-width:30ch}
+  .by{margin-top:auto;font-size:15px;font-weight:500;color:var(--ink-muted);letter-spacing:.02em}
+  p{font-size:20px;line-height:1.55;color:var(--ink-soft);max-width:62ch;margin-bottom:16px}
+  .lead{font-size:26px;line-height:1.4;color:var(--ink);font-weight:500;max-width:46ch}
+  ul{list-style:none;margin-top:6px}
+  li{font-size:20px;line-height:1.45;color:var(--ink-soft);padding-left:26px;position:relative;margin-bottom:14px;max-width:58ch}
+  li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:2px;background:var(--accent)}
+  .pillar-h{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+  .pillar-n{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--accent);line-height:1}
+  .quote{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;line-height:1.14;color:var(--ink);max-width:24ch}
+  .panel{background:var(--panel);border-left:3px solid var(--accent);padding:22px 26px;margin-top:8px;max-width:60ch}
+  .panel p{margin:0;color:var(--ink);font-size:19px}
+  .disc{margin-top:20px;font-size:13px;line-height:1.5;color:var(--ink-muted);max-width:66ch}
+  .nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;font-family:'Ubuntu',sans-serif;font-size:13px;color:#d9cfbd;z-index:5}
+  .nav button{background:var(--accent);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+  .nav button:disabled{opacity:.3;cursor:default}
+  @media(max-width:720px){.slide{padding:34px 30px}h1{font-size:40px}h2{font-size:30px}.quote{font-size:26px}.sub{font-size:20px}p,li{font-size:16px}.lead{font-size:19px}.beat{font-size:30px;top:30px;right:30px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="nav">
+  <button id="prev">&#8249;</button>
+  <span id="count"></span>
+  <button id="next">&#8250;</button>
+</div>
+<script>
+const S=[
+  {t:'title',k:'A masterclass',h:'Lead Like a Conductor',s:'What a hundred musicians know about trust, timing, and control that no org chart ever taught you.',by:'Bernhard Kerres · Performing Leadership'},
+  {t:'who',k:'Who this is for',h:'You already run the room',items:['Executives, founders, and senior leaders responsible for a team that has to perform under pressure.','People who have read the leadership books, taken the courses, and still watch the behaviour snap back the next Monday.','Leaders who sense that managing is not the same as getting a group to play as one.']},
+  {t:'trap',k:'The trap',h:'More control feels like more leadership',l:'So the calendar fills, the decisions funnel upward, and the team waits to be told. The tighter you grip, the quieter the room gets. You are working harder and the group is performing smaller.'},
+  {t:'hook',k:'The reframe',q:'A conductor never plays a single note.',p:'Yet a hundred musicians, each better at their instrument than the conductor, choose to follow. That is the whole job of leadership, and almost nobody is taught how to do it.'},
+  {t:'part',k:'Part one',n:'I',h:'Why the training never sticks'},
+  {t:'content',k:'The real problem',h:'Information is not practice',body:'Most leadership development hands you a model and a slide deck. You understand it in the room and lose it under pressure, because understanding a thing and being able to do it live are not the same skill. Musicians learned this centuries ago. You do not read a book about the violin, you rehearse.',panel:'Begin at the end: name the behaviour you need live, then rehearse it until it holds when the pressure is real.'},
+  {t:'content',k:'The real problem',h:'Pressure exposes the gap',body:'The moment it matters, a hard conversation, a divided team, a decision with no clean answer, leaders fall back to the oldest habit: take control and talk. The skills that look obvious on the page vanish exactly when the stakes arrive. The fix is not more theory. It is reps.'},
+  {t:'part',k:'Part two',n:'II',h:'The conductor’s four moves'},
+  {t:'pillar',k:'Part two',n:'01',h:'Trust before technique',body:'The conductor gives the downbeat and then trusts people more skilled than they are to deliver. Leaders who cannot do this stay the bottleneck forever. Trust is not a feeling you wait for, it is a move you make first, out loud, before you have proof.'},
+  {t:'pillar',k:'Part two',n:'02',h:'Timing over telling',body:'An orchestra is not held together by instructions, it is held together by timing, the shared pulse everyone can feel. Your team has one too. Leading is less about what you say and far more about when you come in, when you hold back, and when you let the silence do the work.'},
+  {t:'pillar',k:'Part two',n:'03',h:'Lead by listening',body:'The best conductors spend most of their energy listening, not signalling. They hear the one section that is dragging and adjust the whole. Delegating control means your attention moves from your own part to the sound of the entire group.'},
+  {t:'pillar',k:'Part two',n:'04',h:'Perform under pressure',body:'The concert happens once, live, with no retakes. Great performers do not avoid the pressure, they rehearse inside it so their judgement holds when it is real. Leadership is the same room: the skill is staying clear and present when there is no second take.'},
+  {t:'content',k:'The method',h:'Rehearse it with real musicians',body:'In Performing Leadership you do not watch a presentation about this. You stand in front of live professional musicians and lead them, conduct, shape an ensemble, hold a room, and feel in your body what trust, timing, and listening actually cost. Then we translate every move straight back to your own team.'},
+  {t:'part',k:'Part three',n:'III',h:'What changes on Monday'},
+  {t:'content',k:'Back in your world',h:'The same four moves, at work',body:'The orchestra is the rehearsal space, your team is the performance. Leaders leave able to give a clean downbeat and let go, to read the pulse of a meeting instead of filling it, and to lead a hard conversation by listening first. The group gets bigger because you got quieter.'},
+  {t:'content',k:'Between sessions',h:'Practice does not stop at the door',body:'Real change happens between sessions, so you keep rehearsing the hard moments, difficult feedback, resistance, a conversation you have been avoiding, with AI powered roleplays built from this method. Reps, not reminders. That is how a new habit survives the next Monday.'},
+  {t:'cred',k:'Why me',h:'I have led from the podium and the boardroom',items:['Professional opera singer, performed alongside José Carreras.','Artistic Director and CEO of the Wiener Konzerthaus, which I led into its 100th season.','Tech CEO and Silicon Valley founder.','I teach leadership on executive programmes at London Business School.']},
+  {t:'recap',k:'The four moves',h:'Lead the room you cannot play',items:['Trust before technique.','Timing over telling.','Lead by listening.','Perform under pressure.']},
+  {t:'cta',k:'Your next step',h:'Bring Performing Leadership to your team',p:'If you want your leaders to practise this, not just hear about it, let’s talk about running Performing Leadership for your team or your next offsite.',cta:'Book a conversation with Bernhard Kerres at bernhardkerres.com',disc:'Educational content only. No specific business, performance, or financial result is guaranteed. Results vary with each team, context, and how the work is applied.'}
+];
+const stage=document.getElementById('stage');
+let i=0;
+function esc(x){return (x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(s){
+  let inner='<div class="baton"></div>';
+  if(s.k)inner+='<div class="kicker">'+esc(s.k)+'</div>';
+  if(s.n)inner+='<div class="beat">'+esc(s.n)+'</div>';
+  if(s.t==='title'){inner+='<h1>'+esc(s.h)+'</h1><div class="sub">'+esc(s.s)+'</div><div class="by">'+esc(s.by)+'</div>';}
+  else if(s.t==='part'){inner+='<h1 style="margin-top:auto;margin-bottom:auto">'+esc(s.h)+'</h1>';}
+  else if(s.t==='hook'){inner+='<div class="quote">'+esc(s.q)+'</div><p style="margin-top:22px">'+esc(s.p)+'</p>';}
+  else if(s.t==='trap'){inner+='<h2>'+esc(s.h)+'</h2><p class="lead">'+esc(s.l)+'</p>';}
+  else if(s.t==='who'||s.t==='cred'||s.t==='recap'){inner+='<h2>'+esc(s.h)+'</h2><ul>'+s.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';}
+  else if(s.t==='pillar'){inner+='<div class="pillar-h"><span class="pillar-n">'+esc(s.n)+'</span><h2 style="margin:0">'+esc(s.h)+'</h2></div><p>'+esc(s.body)+'</p>';}
+  else if(s.t==='content'){inner+='<h2>'+esc(s.h)+'</h2><p>'+esc(s.body)+'</p>'+(s.panel?'<div class="panel"><p>'+esc(s.panel)+'</p></div>':'');}
+  else if(s.t==='cta'){inner+='<h2>'+esc(s.h)+'</h2><p class="lead">'+esc(s.p)+'</p><div class="panel" style="margin-top:14px"><p>'+esc(s.cta)+'</p></div><div class="disc">'+esc(s.disc)+'</div>';}
+  return '<div class="slide active">'+inner+'</div>';
+}
+function show(){stage.innerHTML=render(S[i]);document.getElementById('count').textContent=(i+1)+' / '+S.length;document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===S.length-1;}
+document.getElementById('next').onclick=()=>{if(i<S.length-1){i++;show();}};
+document.getElementById('prev').onclick=()=>{if(i>0){i--;show();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){if(i<S.length-1){i++;show();}}if(e.key==='ArrowLeft'){if(i>0){i--;show();}}});
+show();
+</script>
+</body>
+</html>
