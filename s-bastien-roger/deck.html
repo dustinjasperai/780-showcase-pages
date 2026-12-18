@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retiring Without Losing Yourself | Eclipse Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#f7f5fa;
+    --panel:#ffffff;
+    --rule:#e7e0ef;
+    --ink:#2a2630;
+    --ink-soft:#4b4553;
+    --ink-muted:#857d92;
+    --accent:#65228c;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Inter',-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  #deck{ width:min(960px,94vw); aspect-ratio:16/9; position:relative; }
+  .slide{
+    position:absolute; inset:0; background:var(--panel); border:1px solid var(--rule);
+    border-radius:14px; padding:56px 64px; display:none; flex-direction:column;
+    box-shadow:0 18px 50px -28px rgba(42,38,48,.35); overflow:hidden;
+  }
+  .slide.on{ display:flex; }
+  .slide::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg,var(--accent),transparent 70%);
+  }
+  .arc{ position:absolute; right:-80px; bottom:-120px; width:320px; height:320px;
+    border-radius:50%; border:2px solid var(--rule);
+    box-shadow:-26px 10px 0 -2px var(--accent) inset; opacity:.14; }
+  .eyebrow{ font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:22px; }
+  h1{ font-family:'Abhaya Libre',Georgia,serif; font-weight:800; font-size:52px; line-height:1.06;
+    letter-spacing:-.01em; margin-bottom:18px; }
+  h2{ font-family:'Abhaya Libre',Georgia,serif; font-weight:700; font-size:38px; line-height:1.12;
+    margin-bottom:18px; }
+  .sub{ font-size:21px; color:var(--ink-soft); max-width:40ch; }
+  p{ font-size:19px; color:var(--ink-soft); line-height:1.6; max-width:52ch; margin-bottom:14px; }
+  .big{ font-size:26px; color:var(--ink); line-height:1.45; max-width:30ch; font-weight:500; }
+  ul{ list-style:none; margin-top:8px; }
+  li{ font-size:19px; color:var(--ink-soft); line-height:1.5; padding-left:26px; position:relative; margin-bottom:14px; }
+  li::before{ content:""; position:absolute; left:0; top:11px; width:10px; height:10px;
+    border-radius:50%; background:var(--accent); }
+  .axis-n{ font-family:'Abhaya Libre',serif; font-weight:800; font-size:16px; color:#fff;
+    background:var(--accent); width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+  .foot{ margin-top:auto; font-size:13px; color:var(--ink-muted); }
+  .presenter{ margin-top:auto; font-size:16px; color:var(--ink-muted); }
+  .cta h2{ font-size:42px; }
+  .cta .big{ margin:10px 0 18px; }
+  .disclaimer{ font-size:12px; color:var(--ink-muted); line-height:1.5; max-width:60ch; margin-top:14px; }
+  .nav{ position:fixed; bottom:18px; left:0; right:0; display:flex; justify-content:center;
+    gap:18px; font-size:13px; color:var(--ink-muted); align-items:center; }
+  .nav button{ font:inherit; color:var(--accent); background:none; border:1px solid var(--rule);
+    border-radius:8px; padding:6px 14px; cursor:pointer; }
+  .count{ font-variant-numeric:tabular-nums; }
+  @media(max-width:640px){ .slide{ padding:34px 28px; } h1{ font-size:34px; } h2{ font-size:27px; } p,li{ font-size:16px; } }
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<div class="nav">
+  <button id="prev">Prev</button>
+  <span class="count"><span id="cur">1</span> / <span id="tot">1</span></span>
+  <button id="next">Next</button>
+</div>
+<script>
+const S = [
+  {t:'title',
+    eyebrow:'Eclipse Coaching, a live masterclass',
+    h1:'Retiring Without Losing Yourself',
+    sub:'The 4-Axis Method for the transition nobody prepares you for.',
+    presenter:'With Sébastien Roger, Eclipse Coaching. Executive coach, HEC Paris, specialized in the retirement transition since 2009.' },
+
+  {t:'promise',
+    eyebrow:'What this hour gives you',
+    h2:'By the end you will see the whole transition, not just the money',
+    bullets:[
+      'Why the hardest part of retiring is not financial, and when it actually hits.',
+      'The four axes that decide whether retirement feels like freedom or like falling.',
+      'A clear first step you can take months before your last working day.'] },
+
+  {t:'who',
+    eyebrow:'Who this is for',
+    h2:'You are two to five years out, and more or less set financially',
+    p:['Your pension and savings are handled, or close to it. On paper you are ready.',
+       'And yet something about the date in the calendar is quietly unsettling, and you are not sure why.'] },
+
+  {t:'trap',
+    eyebrow:'The trap',
+    h2:'Everyone prepared your money. Nobody prepared you.',
+    big:'Banks, advisers and HR all plan the finances. Not one of them plans the person who wakes up on the first Monday with nowhere to be.' },
+
+  {t:'reframe',
+    eyebrow:'The reframe',
+    h2:'Retirement is not a finish line. It is an identity change.',
+    p:['For decades, what you do has answered the question of who you are.',
+       'The day that answer disappears, a gap opens. Preparing for that gap is a skill, and it can be learned in advance.'] },
+
+  {t:'section',
+    eyebrow:'Part one',
+    h2:'The cliff no spreadsheet shows' },
+
+  {t:'content',
+    eyebrow:'Part one',
+    h2:'Four things leave at once',
+    bullets:[
+      'Role: the title and the authority that came with it.',
+      'Rhythm: the structure that told your week what to do.',
+      'Relationships: the colleagues you saw more than your family.',
+      'Recognition: the daily proof that you still matter.'] },
+
+  {t:'content',
+    eyebrow:'Part one',
+    h2:'Why "I will figure it out" is the risky plan',
+    p:['The first weeks feel like a long holiday. That is the honeymoon.',
+       'Then the holiday does not end, and for many that is where the drop begins: flat mornings, lost purpose, strain at home.',
+       'The people who glide through did one thing differently. They prepared before the cliff, not after.'] },
+
+  {t:'section',
+    eyebrow:'Part two',
+    h2:'The 4-Axis Method' },
+
+  {t:'axis', n:'1',
+    eyebrow:'Axis one, psychological',
+    h2:'Anticipate the identity shift before the last day',
+    p:['We name who you have been at work, and begin building who you are becoming, while you still have the ground of a job under you.',
+       'This is the axis most plans skip, and the one that decides the rest.'] },
+
+  {t:'axis', n:'2',
+    eyebrow:'Axis two, occupational',
+    h2:'Rediscover what you set aside',
+    p:['The projects, crafts and curiosities parked during the career years come back into view.',
+       'Not to stay busy, but to have mornings worth getting up for, and a way to still contribute.'] },
+
+  {t:'axis', n:'3',
+    eyebrow:'Axis three, relational',
+    h2:'Build bonds on affinity, not on the office',
+    p:['When the colleagues go, a quiet isolation can follow. We get ahead of it.',
+       'You build new ties around your real passions and values, so your social life is chosen, not inherited from a workplace.'] },
+
+  {t:'axis', n:'4',
+    eyebrow:'Axis four, material',
+    h2:'Clarify your true relationship to money',
+    p:['This is not financial advice, and it does not replace your adviser.',
+       'It is the deeper question underneath the numbers: what do you actually need to live with ease, and what have you been telling yourself about it?'] },
+
+  {t:'content',
+    eyebrow:'Part two',
+    h2:'Why all four, worked together',
+    big:'Fix the money and ignore the identity, and you are still lost. The four axes hold each other up. Worked alone, each one quietly fails.' },
+
+  {t:'section',
+    eyebrow:'Part three',
+    h2:'From today to your first free morning' },
+
+  {t:'content',
+    eyebrow:'Part three',
+    h2:'The path is four phases',
+    bullets:[
+      'Diagnostic: map where you really are and what you want this chapter to hold.',
+      'Deconstruction: loosen the beliefs that tie your worth to your job.',
+      'Life project: design a next chapter aligned with your values, with a real plan.',
+      'Action and adjustment: put it in motion and handle what gets in the way.'] },
+
+  {t:'content',
+    eyebrow:'Part three',
+    h2:'What it looks like six to twelve months in',
+    p:['You reach your last day with a plan you are excited about, not a void you are bracing for.',
+       'The first Monday has a shape. The money question is settled in your own head. The people around you are there by choice.'] },
+
+  {t:'whyme',
+    eyebrow:'Why work with me',
+    h2:'This has been my single focus since 2009',
+    bullets:[
+      'Executive coach certified by HEC Paris; my coaching thesis was on the psychology of the retirement transition.',
+      'Creator of the 4-Axis Method and the Cap vers le Futur program.',
+      'Trained in the methods I draw on in session: Palo Alto, Havening, MindsetMaps, Logosynthese.'] },
+
+  {t:'recap',
+    eyebrow:'In one breath',
+    h2:'Four axes, one calm transition',
+    bullets:[
+      'Psychological: who you become.',
+      'Occupational: what fills your days.',
+      'Relational: who is around you.',
+      'Material: what you truly need.'] },
+
+  {t:'cta',
+    eyebrow:'Your next step',
+    h2:'Start with one honest conversation',
+    big:'A first session to look at where you are and the transition you want to prepare.',
+    p:['Book your first conversation at eclipsecoaching.fr.'],
+    disclaimer:'Educational content only. This masterclass is not financial, legal, or medical advice, and it does not replace your financial adviser. No specific outcome or result is guaranteed. Results vary from one person to another.' }
+];
+
+const deck = document.getElementById('deck');
+deck.innerHTML = S.map((s,i)=>{
+  let body = '';
+  if(s.sub) body += `<p class="sub">${s.sub}</p>`;
+  if(s.big) body += `<p class="big">${s.big}</p>`;
+  if(s.p) body += s.p.map(x=>`<p>${x}</p>`).join('');
+  if(s.bullets) body += '<ul>'+s.bullets.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  const num = s.n ? `<div class="axis-n">${s.n}</div>` : '';
+  const head = s.h1 ? `<h1>${s.h1}</h1>` : (s.h2 ? `<h2>${s.h2}</h2>` : '');
+  const foot = s.presenter ? `<div class="presenter">${s.presenter}</div>` : '';
+  const disc = s.disclaimer ? `<p class="disclaimer">${s.disclaimer}</p>` : '';
+  const cls = 'slide'+(s.t==='cta'?' cta':'')+(i===0?' on':'');
+  return `<section class="${cls}"><span class="arc"></span>`+
+    (s.eyebrow?`<div class="eyebrow">${s.eyebrow}</div>`:'')+
+    num+head+body+foot+disc+`</section>`;
+}).join('');
+
+let i=0; const slides=[...deck.children];
+document.getElementById('tot').textContent=slides.length;
+function show(n){ slides[i].classList.remove('on'); i=(n+slides.length)%slides.length;
+  slides[i].classList.add('on'); document.getElementById('cur').textContent=i+1; }
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('prev').onclick=()=>show(i-1);
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ')show(i+1);
+  if(e.key==='ArrowLeft')show(i-1); });
+deck.addEventListener('click',e=>{ if(!e.target.closest('.nav'))show(i+1); });
+</script>
+</body>
+</html>
