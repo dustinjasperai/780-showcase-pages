@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rule of One — Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1e1b24;        /* darkened from brand dominant #393340 */
+    --panel:#2a2531;
+    --rule:#413a49;
+    --ink:#f3eef6;
+    --muted:#b9afc4;
+    --accent:#5dcaa5;    /* brand mint, from brand.json */
+    --display:'Poppins',system-ui,sans-serif;
+    --mono:'Roboto Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--display);
+    -webkit-font-smoothing:antialiased;overflow:hidden}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .slide{display:none;width:min(1040px,92vw);padding:6vh 2vw}
+  .slide.on{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:22px}
+  h1{font-size:clamp(34px,6vw,68px);font-weight:700;line-height:1.04;letter-spacing:-.02em}
+  h2{font-size:clamp(26px,4.4vw,46px);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  .sub{margin-top:20px;font-size:clamp(17px,2.2vw,23px);color:var(--muted);max-width:40ch;font-weight:400;line-height:1.5}
+  .big{font-size:clamp(30px,5vw,56px);font-weight:600;line-height:1.12}
+  .big .hl{color:var(--accent)}
+  ul{list-style:none;margin-top:30px;display:grid;gap:14px;max-width:46ch}
+  li{position:relative;padding-left:30px;font-size:clamp(16px,2.1vw,21px);color:var(--ink);line-height:1.45}
+  li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:2px;background:var(--accent)}
+  .num{font-family:var(--mono);color:var(--accent);font-size:15px;margin-bottom:14px;letter-spacing:.1em}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:34px 38px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
+  .grid .card{padding:22px 24px}
+  .grid .card h3{font-size:18px;font-weight:600;margin-bottom:6px}
+  .grid .card p{color:var(--muted);font-size:14.5px;line-height:1.45}
+  .foot{position:fixed;left:30px;bottom:22px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.14em}
+  .brand{color:var(--accent)}
+  .disc{margin-top:26px;font-size:13px;color:var(--muted);max-width:60ch;line-height:1.5}
+  .nav{position:fixed;right:26px;bottom:20px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .cta{display:inline-block;margin-top:30px;font-family:var(--mono);font-size:15px;color:var(--bg);
+    background:var(--accent);padding:14px 26px;border-radius:999px;letter-spacing:.04em;font-weight:500}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="foot">CONSCIOUS COMMERCE <span class="brand">/ RULE OF ONE</span></div>
+<div class="nav"><span id="pos">1</span> / <span id="tot"></span></div>
+<script>
+const S=[
+  {t:'title',k:'A live masterclass with Kunle Campbell',h:'The Rule of One',sub:'The subscription system that keeps CPG customers paying, long after the first order.'},
+  {t:'who',k:'Who this is for',h:'Founders of supplement, wellness, pet and CPG subscription brands',sub:'You have product-market fit and paying subscribers. You want them to stay, and to grow worth more over time.'},
+  {t:'promise',k:'What you\'ll leave with',h:'A plan, not a pep talk',sub:'By the end you\'ll have the shape of your own Rule of One: the one product, the one customer and the one channel to build retention around.'},
+  {t:'trap',k:'The trap',big:'Most brands try to grow by <span class="hl">buying new customers</span> to replace the ones who just quietly cancelled.'},
+  {t:'quiet',k:'The part nobody sees',big:'A cancelled subscription rarely complains.<br>It just <span class="hl">stops paying</span>.'},
+  {t:'reframe',k:'The reframe',big:'You don\'t have a traffic problem.<br>You have a <span class="hl">retention problem</span>.'},
+  {t:'p1',k:'Part one',h:'The churn cliff',sub:'For most subscription brands, the money is lost between month two and month three, when the first-order novelty wears off and nothing has replaced it.'},
+  {t:'cost',k:'What it costs you',h:'Rising acquisition cost, flat lifetime value',sub:'When every new subscriber only covers the one who left, acquisition gets more expensive and the brand never compounds.'},
+  {t:'p2',k:'Part two',h:'The Rule of One',sub:'Stop spreading yourself across everything. Start with one product, one customer and one channel, then build the system around them.'},
+  {t:'one1',k:'One',h:'One product',sub:'The hero subscription product your best customer actually reorders, not the full catalogue.'},
+  {t:'one2',k:'One',h:'One customer',sub:'The single customer whose life the product fits, so onboarding, creative and renewals all speak to the same person.'},
+  {t:'one3',k:'One',h:'One channel',sub:'The one acquisition channel you can master and make profitable before you ever add a second.'},
+  {t:'connect',k:'Then connect it',h:'One plan your team can build',list:['Offer','Customer experience','Onboarding','Renewals','Payment recovery']},
+  {t:'sys',k:'The seven working areas',h:'One system, seven moving parts',cards:[
+    {h:'1. Financial diagnosis',p:'Know your real retention and margin numbers before you touch anything else.'},
+    {h:'2. Offer architecture',p:'Design the subscription offer around one product and one customer.'},
+    {h:'3. First-purchase experience',p:'The first order decides whether month two ever happens.'},
+    {h:'4. Landing-page design',p:'One channel, one promise, one clear path to subscribe.'},
+    {h:'5. Creative strategy',p:'Creative that teaches the method, not just discounts the product.'},
+    {h:'6. Retention systems',p:'Onboarding, renewals and winback, instrumented and automated.'},
+    {h:'7. Feedback analysis',p:'Listen to why customers stay and why they leave, then act on it.'}
+  ]},
+  {t:'p3',k:'Part three',h:'What the first 90 days look like',sub:'A subscriber\'s first ninety days, mapped moment by moment, so the renewal is won before it is ever at risk.'},
+  {t:'map',k:'The renewal moments',h:'Win the moments that decide the renewal',list:['Day 0: the onboarding that sets the expectation','Day 30: the value reminder before the first charge','Day 60: the pre-renewal nudge and usage check','Day 90: the recovery flow before anyone churns']},
+  {t:'principles',k:'The operating model behind it',h:'The Six Core Principles of eCommerce Growth',list:['The customer is front and centre','Optimise the experience for habitual purchase','Build a culture of experimentation','Channel agnosticism','A brand-driven attitude','Cross-functional growth']},
+  {t:'why',k:'Why learn this from me',h:'Kunle Campbell',sub:'Host of the 2X eCommerce podcast with 400+ conversations with commerce leaders, author of E-Commerce Growth Strategy (Kogan Page), and an operator building a house of good-for-you CPG brands.'},
+  {t:'cta',k:'Your next step',h:'Build your Rule of One',sub:'If you want help turning this into your subscription system, apply to work with me inside the Scale-Up Blueprint.',cta:'Apply to the Scale-Up Blueprint',disc:'Educational only. This masterclass shares a method and a framework. It is not a guarantee of revenue or results. Outcomes vary with your brand, your market and your execution.'}
+];
+const stage=document.getElementById('stage');
+function esc(x){return x}
+function render(i){
+  const s=S[i];
+  let inner='<div class="kicker">'+esc(s.k||'')+'</div>';
+  if(s.t==='title'){inner+='<h1>'+s.h+'</h1><p class="sub">'+s.sub+'</p>';}
+  else if(s.big){inner+='<p class="big">'+s.big+'</p>';}
+  else{
+    inner+='<h2>'+(s.h||'')+'</h2>';
+    if(s.sub)inner+='<p class="sub">'+s.sub+'</p>';
+    if(s.list){inner+='<ul>';s.list.forEach(x=>inner+='<li>'+x+'</li>');inner+='</ul>';}
+    if(s.cards){inner+='<div class="grid">';s.cards.forEach(c=>inner+='<div class="card"><h3>'+c.h+'</h3><p>'+c.p+'</p></div>');inner+='</div>';}
+    if(s.cta)inner+='<div><span class="cta">'+s.cta+'</span></div>';
+    if(s.disc)inner+='<p class="disc">'+s.disc+'</p>';
+  }
+  stage.innerHTML='<div class="slide on">'+inner+'</div>';
+  document.getElementById('pos').textContent=(i+1);
+}
+let cur=0;
+document.getElementById('tot').textContent=S.length;
+render(0);
+function go(d){cur=Math.max(0,Math.min(S.length-1,cur+d));render(cur);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});
+document.addEventListener('click',e=>{go(e.clientX < innerWidth/2 ? -1 : 1);});
+</script>
+</body>
+</html>
