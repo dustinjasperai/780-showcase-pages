@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Write Anyway | A Masterclass with Trevor Martens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#1b1a1a;        /* warm near-black ground (brand probe dominant dark) */
+    --panel:#262220;     /* half-step lift */
+    --rule:#4a433f;      /* muted warm rule */
+    --ink:#f3ede4;       /* warm off-white */
+    --ink-soft:#c8bfb3;
+    --ink-muted:#8f857a;
+    --accent:#cc5500;    /* burnt orange, brand probe dominant accent */
+  }
+  html,body{height:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:'Karla',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden;}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:7vh 8vw;}
+  .slide{display:none;max-width:900px;width:100%;}
+  .slide.on{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;}
+  h1{font-family:'EB Garamond',Georgia,serif;font-weight:700;font-size:clamp(34px,6vw,64px);line-height:1.08;letter-spacing:-.01em;}
+  h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.18;letter-spacing:-.005em;}
+  .sub{font-size:clamp(17px,2vw,22px);color:var(--ink-soft);margin-top:20px;max-width:46ch;}
+  .title-sub{font-size:clamp(18px,2.1vw,23px);color:var(--ink-soft);margin-top:24px;max-width:48ch;}
+  ul{list-style:none;margin-top:30px;}
+  li{position:relative;padding-left:30px;font-size:clamp(17px,2vw,22px);color:var(--ink-soft);margin-bottom:16px;max-width:52ch;}
+  li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--accent);}
+  .part h2{font-size:clamp(30px,5vw,54px);}
+  .cred{font-size:clamp(16px,1.9vw,20px);color:var(--ink-soft);margin-top:20px;max-width:50ch;}
+  .note{margin-top:34px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-muted);max-width:52ch;}
+  .brandline{position:fixed;left:8vw;bottom:4.2vh;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);}
+  .counter{position:fixed;right:8vw;bottom:4.2vh;font-size:12px;letter-spacing:.1em;color:var(--ink-muted);}
+  .nav{position:fixed;right:8vw;top:4.2vh;display:flex;gap:10px;}
+  .nav button{background:var(--panel);border:1px solid var(--rule);color:var(--ink-soft);font-size:16px;width:38px;height:34px;border-radius:6px;cursor:pointer;}
+  .nav button:hover{border-color:var(--accent);color:var(--ink);}
+  .cta-row{margin-top:30px;display:inline-block;border:1px solid var(--accent);color:var(--ink);padding:12px 22px;border-radius:8px;font-weight:600;letter-spacing:.02em;}
+  @media(max-width:640px){#stage{padding:8vh 7vw;}.brandline,.counter{font-size:11px;}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="nav"><button id="prev" aria-label="Previous">&#8592;</button><button id="next" aria-label="Next">&#8594;</button></div>
+<div class="brandline">I Help You Write Things</div>
+<div class="counter"><span id="cur">1</span> / <span id="tot">1</span></div>
+<script>
+const S = [
+  {t:'title', k:'A Free Live Masterclass', h:'Write Anyway', s:'How to finish the book you keep not-starting, even when the voice in your head says it is not ready yet.'},
+  {t:'list', h:'This is for you if', items:['You have carried a story around for years','You start, then stall on the first messy draft','You keep editing one chapter instead of writing the next','You are waiting to feel like a real writer before you begin']},
+  {t:'statement', h:'You do not have a talent problem.', s:'You have a wait-until-it-is-ready problem. It is the single most common reason good books never get written.'},
+  {t:'statement', h:'I spent 15 years teaching high-school English and 4 years as an editor.', s:'The writers who finished were almost never the most gifted ones. They were the ones who kept the pen moving.'},
+  {t:'part', k:'Part One', h:'Why the blank page keeps winning'},
+  {t:'list', h:'Resistance wears three disguises', items:['Perfectionism: it has to be good before anyone sees it','Permission: who am I to write this','Planning forever: researching and outlining instead of writing']},
+  {t:'statement', h:'All three are the same move.', s:'They let you feel productive while keeping you safe from the vulnerable part: putting real words on the page.'},
+  {t:'part', k:'Part Two', h:'The Write Anyway method'},
+  {t:'statement', h:'Write first. Judge later. Never both at once.', s:'The editor and the author cannot share one chair. So we separate them on purpose.'},
+  {t:'list', h:'The four-minute quick-write', items:['Set a timer for four minutes','Pick a prompt: a memory, an image, a feeling, a character','Keep the pen moving, no stopping, no fixing, no deleting','Four minutes is too short to be perfect and just long enough to begin']},
+  {t:'statement', h:'Do that daily and something shifts.', s:'Not your talent. Your relationship to the page. The resistance gets quieter because you stopped arguing with it.'},
+  {t:'statement', h:'Then we build the practice around you.', s:'Mindset is where it starts. Finishing a whole book needs three things working together.'},
+  {t:'list', h:'Coaching, Classes, Community', items:['Coaching: story, mindset, goals and revision, worked live','Classes: craft and technique taught by editors','Community: a room of writers who read your pages and keep you honest']},
+  {t:'statement', h:'This is how writers get years of growth in months.', s:'Not by writing more in isolation. By writing inside structure, feedback, and a deadline that is kind but real.'},
+  {t:'part', k:'Part Three', h:'What finishing actually feels like'},
+  {t:'statement', h:'You stop waiting to feel ready.', s:'You show up, write badly on purpose, and let the draft exist. Revision is a later problem, and a solvable one.'},
+  {t:'cred', h:'Why me', s:'Trevor Martens.', items:['16 years in education, 15 teaching high-school English','4 years as a professional editor','6+ years running writing groups','I have watched more than a hundred writers go from stuck to finished']},
+  {t:'statement', h:'You are a natural storyteller.', s:'You always were. The only thing between you and the book is the decision to write anyway.'},
+  {t:'cta', k:'Your next step', h:'Come write with us', s:'If you want the structure, the feedback, and the room, the Write Things Community and the IHYWT Mastermind are open. Grab a pen, open your heart, and let us begin.', cta:'ihelpyouwritethings.com', note:'This masterclass is educational. Writing and publishing outcomes vary and depend on the work you put in; nothing here is a promise or guarantee of publication, sales, or income.'}
+];
+
+const stage = document.getElementById('stage');
+let i = 0;
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function render(){
+  const s = S[i];
+  let html = '<div class="slide on' + (s.t==='part'?' part':'') + '">';
+  if(s.k) html += '<div class="kicker">'+esc(s.k)+'</div>';
+  if(s.t==='title'){ html += '<h1>'+esc(s.h)+'</h1>'; if(s.s) html += '<p class="title-sub">'+esc(s.s)+'</p>'; }
+  else if(s.t==='part'){ html += '<h2>'+esc(s.h)+'</h2>'; }
+  else if(s.t==='cred'){ html += '<h2>'+esc(s.h)+'</h2>'; if(s.s) html += '<p class="cred">'+esc(s.s)+'</p>'; if(s.items){ html += '<ul>'; s.items.forEach(x=>html+='<li>'+esc(x)+'</li>'); html += '</ul>'; } }
+  else if(s.t==='cta'){ html += '<h2>'+esc(s.h)+'</h2>'; if(s.s) html += '<p class="sub">'+esc(s.s)+'</p>'; if(s.cta) html += '<div class="cta-row">'+esc(s.cta)+'</div>'; if(s.note) html += '<p class="note">'+esc(s.note)+'</p>'; }
+  else { html += '<h2>'+esc(s.h)+'</h2>'; if(s.s) html += '<p class="sub">'+esc(s.s)+'</p>'; if(s.items){ html += '<ul>'; s.items.forEach(x=>html+='<li>'+esc(x)+'</li>'); html += '</ul>'; } }
+  html += '</div>';
+  stage.innerHTML = html;
+  document.getElementById('cur').textContent = (i+1);
+}
+function go(n){ i = Math.max(0, Math.min(S.length-1, n)); render(); }
+document.getElementById('next').onclick = ()=>go(i+1);
+document.getElementById('prev').onclick = ()=>go(i-1);
+document.addEventListener('keydown', e=>{ if(e.key==='ArrowRight'||e.key===' ') go(i+1); if(e.key==='ArrowLeft') go(i-1); });
+stage.addEventListener('click', e=>{ if(!e.target.closest('.nav')) go(i+1); });
+document.getElementById('tot').textContent = S.length;
+render();
+</script>
+</body>
+</html>
