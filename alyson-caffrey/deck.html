@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sabbatical Test, a masterclass with Alyson Caffrey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f0;
+    --panel:#efece4;
+    --rule:#d8d2c6;
+    --ink:#23221e;
+    --accent:#5a5c48;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Figtree",-apple-system,sans-serif;
+       display:flex;align-items:center;justify-content:center}
+  #stage{width:min(960px,94vw);aspect-ratio:16/10;background:var(--bg);
+         border:1px solid var(--rule);border-radius:10px;position:relative;overflow:hidden;
+         box-shadow:0 18px 60px rgba(35,34,30,.10)}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+         padding:clamp(28px,6vw,64px)}
+  .slide.on{display:flex}
+  .kicker{font-size:.80rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+          font-weight:600;margin-bottom:18px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.04;
+     font-size:clamp(2rem,6.2vw,3.5rem);letter-spacing:-.01em}
+  h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;
+     font-size:clamp(1.5rem,4.6vw,2.4rem);margin-bottom:14px}
+  p,li{font-size:clamp(1rem,2.3vw,1.22rem);line-height:1.55;color:#3f3d37;max-width:36ch}
+  .sub{margin-top:18px;font-size:clamp(1.05rem,2.6vw,1.35rem);color:#55524a;max-width:40ch}
+  .part .num{font-family:"Playfair Display",serif;font-size:clamp(3rem,10vw,6rem);
+             color:var(--accent);line-height:1;opacity:.55}
+  ul{margin-top:14px;list-style:none}
+  li{position:relative;padding-left:26px;margin:10px 0}
+  li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;
+             background:var(--accent);border-radius:2px}
+  .lvl{display:flex;gap:16px;align-items:baseline}
+  .lvl .n{font-family:"Playfair Display",serif;color:var(--accent);font-weight:700;
+          font-size:1.6rem;min-width:1.4em}
+  .pill{display:inline-block;background:var(--panel);border:1px solid var(--rule);
+        border-radius:999px;padding:6px 14px;font-size:.8rem;letter-spacing:.06em;
+        text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:20px}
+  .cta h1{margin-bottom:10px}
+  .disc{margin-top:26px;font-size:.78rem;color:#8a877e;max-width:52ch;line-height:1.5}
+  footer{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:space-between;
+         padding:0 clamp(28px,6vw,64px);font-size:.72rem;color:#9a978d;letter-spacing:.04em}
+  nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+  nav button{background:var(--panel);border:1px solid var(--rule);color:var(--ink);
+             border-radius:8px;padding:8px 14px;cursor:pointer;font-family:inherit}
+  nav button:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<nav><button id="prev">Prev</button><button id="next">Next</button></nav>
+<script>
+const S=[
+ {t:'title', kicker:'A live masterclass with Alyson Caffrey', h:'The Sabbatical Test', sub:'How to build a service business that runs without you, using the leave you already need to take.'},
+ {t:'who', pill:'Who this is for', h:'For founders who are the business', body:'Service founders, agency owners, and mompreneurs who cannot step away for a single week without revenue, clients, or quality slipping.'},
+ {t:'trap', pill:'The trap', h:'You are the system', body:'The business works because you are in it every day. Every decision, every approval, every important client routes back to you. That feels like control. It is actually the ceiling.'},
+ {t:'reframe', pill:'The reframe', h:'The leave is not the risk. It is the diagnostic.', body:'The moment you plan to step away, the business shows you exactly where it still depends on you. That map is the most valuable operations document you will ever make.'},
+ {t:'part', num:'One', h:'Why your business still needs you'},
+ {t:'point', h:'It all routes through you', body:'Decisions, approvals, and the relationships that keep clients happy live in your head and your inbox. Nothing moves without you touching it.'},
+ {t:'point', h:'The hidden cost', body:'You cannot truly rest, you cannot scale past your own hours, and a sudden leave turns into a crisis instead of a season.'},
+ {t:'point', h:'The real problem', body:'It is not that you work too little or care too little. It is that nothing in the business was ever designed to run without you.'},
+ {t:'part', num:'Two', h:'Operations Simplified'},
+ {t:'framework', pill:'The framework', h:'Five levels to bulletproof operations', body:'Like a hierarchy of needs, a business climbs five levels until it can function independently of any one person, including you.'},
+ {t:'pillar', h:'Level one: stabilize', lvl:'1', body:'Lock down the essentials first. Cash, delivery, and the non-negotiables that cannot be allowed to wobble while you are out.'},
+ {t:'pillar', h:'Level two: document', lvl:'2', body:'Capture the work. Swipe-and-deploy SOPs so the how lives on the page, not only in your memory.'},
+ {t:'pillar', h:'Level three: delegate decisions', lvl:'3', body:'Hand off judgment, not just tasks. This is the shift from doing the work to assisting the people who do it.'},
+ {t:'pillar', h:'Level four: install leadership', lvl:'4', body:'Build the layer that runs the day. A team that owns outcomes, not a group that waits for your instructions.'},
+ {t:'pillar', h:'Level five: owner independent', lvl:'5', body:'The business runs while you are gone. Profit holds, clients stay served, standards stay high. You are free to lead or to rest.'},
+ {t:'part', num:'Three', h:'The Sabbatical Method in motion'},
+ {t:'point', h:'Audit, roadmap, role', body:'Audit: block the leave and map where it breaks. Design the roadmap: fix the breaks in priority order. Shift into role: step into the work only you can do.'},
+ {t:'point', h:'The four week test', body:'A planned four-week absence the business absorbs without you. You come back to a company that grew while you rested, not a pile of fires.'},
+ {t:'credibility', pill:'Why trust this', h:'Alyson Caffrey', body:'Operations strategist, bestselling author of The Sabbatical Method, and fractional COO to multi-seven and eight-figure service businesses. She has helped hundreds of self-employed founders step back without losing momentum.'},
+ {t:'cta', h:'Build yours', sub:'If you want a business that can run without you, apply to work with Alyson and map your own Sabbatical Test.', disc:'This masterclass is educational. No specific business result or income is guaranteed. Results vary based on your business, your team, your effort, and your market.'}
+];
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+  let inner='';
+  if(s.kicker) inner+=`<div class="kicker">${s.kicker}</div>`;
+  if(s.pill) inner+=`<div class="pill">${s.pill}</div>`;
+  if(s.t==='part'){
+    inner+=`<div class="num">${s.num}</div><h2>${s.h}</h2>`;
+  }else if(s.t==='title'){
+    inner+=`<h1>${s.h}</h1>`+(s.sub?`<div class="sub">${s.sub}</div>`:'');
+  }else if(s.t==='cta'){
+    inner+=`<h1>${s.h}</h1>`+(s.sub?`<div class="sub">${s.sub}</div>`:'')+(s.disc?`<div class="disc">${s.disc}</div>`:'');
+  }else if(s.t==='pillar'){
+    inner+=`<div class="lvl"><span class="n">${s.lvl}</span><h2>${s.h}</h2></div>`+(s.body?`<p>${s.body}</p>`:'');
+  }else{
+    inner+=`<h2>${s.h}</h2>`+(s.body?`<p>${s.body}</p>`:'')+(s.sub?`<div class="sub">${s.sub}</div>`:'');
+  }
+  inner+=`<footer><span>The Sabbatical Test</span><span>${i+1} / ${S.length}</span></footer>`;
+  return `<section class="slide ${s.t} ${i===0?'on':''}" data-i="${i}">${inner}</section>`;
+}).join('');
+let cur=0;const slides=[...stage.querySelectorAll('.slide')];
+function go(n){slides[cur].classList.remove('on');cur=(n+slides.length)%slides.length;slides[cur].classList.add('on');}
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+stage.addEventListener('click',e=>{if(!e.target.closest('nav'))go(cur+1);});
+</script>
+</body>
+</html>
