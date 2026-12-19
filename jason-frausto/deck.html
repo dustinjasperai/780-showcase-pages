@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennis Unleashed Masterclass — What the Data Says Wins Points</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1b1d1e;        /* court-charcoal ground, derived from site footer #282a2b */
+    --panel:#24282a;     /* raised panel */
+    --rule:#164492;      /* site H1 blue, used as structural rule */
+    --accent:#f9931f;    /* site dominant orange (203 uses) */
+    --ink:#f4f5f6;
+    --muted:#a7adb0;
+    --line:#33393c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Open Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:6vh 7vw}
+  .slide{display:none;width:100%;max-width:980px}
+  .slide.on{display:block;animation:f .4s ease}
+  @keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1,h2,.kick,.tag,.num{font-family:"Roboto",system-ui,sans-serif}
+  .kick{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:18px}
+  h1{font-weight:900;font-size:clamp(30px,5vw,58px);line-height:1.04;letter-spacing:-.02em}
+  h2{font-weight:800;font-size:clamp(24px,3.4vw,40px);line-height:1.1;letter-spacing:-.01em;margin-bottom:22px}
+  p{font-size:clamp(16px,1.5vw,20px);line-height:1.6;color:var(--ink);max-width:62ch}
+  p.sub{color:var(--muted);margin-top:16px}
+  .accent{color:var(--accent)}
+  .promise{margin-top:26px;font-size:clamp(18px,2vw,24px);color:var(--muted);max-width:64ch}
+  ul{list-style:none;margin-top:10px}
+  li{position:relative;padding:14px 0 14px 34px;border-bottom:1px solid var(--line);font-size:clamp(16px,1.5vw,20px);line-height:1.5}
+  li:before{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;background:var(--accent);border-radius:2px}
+  li b{font-family:"Roboto",sans-serif;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+  .card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:22px}
+  .card .num{color:var(--rule);font-weight:900;font-size:26px;font-family:"Roboto",sans-serif}
+  .card h3{font-family:"Roboto",sans-serif;font-weight:700;font-size:18px;margin:8px 0 8px}
+  .card p{font-size:15px;color:var(--muted)}
+  .stat{display:flex;gap:40px;flex-wrap:wrap;margin-top:26px}
+  .stat div .big{font-family:"Roboto",sans-serif;font-weight:900;font-size:clamp(34px,4vw,52px);color:var(--accent);line-height:1}
+  .stat div span{display:block;color:var(--muted);margin-top:8px;font-size:15px;max-width:22ch}
+  .tag{display:inline-block;background:rgba(249,147,31,.12);color:var(--accent);border:1px solid rgba(249,147,31,.35);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em}
+  .court{margin-top:30px;border:2px solid var(--line);border-radius:6px;height:150px;position:relative}
+  .court:before,.court:after{content:"";position:absolute;top:18%;bottom:18%;width:2px;background:var(--line)}
+  .court:before{left:22%}.court:after{right:22%}
+  .court .net{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--accent);opacity:.7}
+  .court .ball{position:absolute;right:16%;top:26%;width:14px;height:14px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 6px rgba(249,147,31,.18)}
+  .cta-box{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:26px;margin-top:24px}
+  .cta-box .step{font-family:"Roboto",sans-serif;font-weight:700;color:var(--accent);font-size:20px;margin-bottom:8px}
+  .disc{margin-top:26px;color:var(--muted);font-size:13px;line-height:1.5;max-width:70ch;border-top:1px solid var(--line);padding-top:14px}
+  footer{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;font-size:12px;color:var(--muted);font-family:"Roboto",sans-serif;letter-spacing:.04em}
+  .brand{color:var(--ink);font-weight:700}
+  .brand span{color:var(--accent)}
+  .nav{position:fixed;right:22px;bottom:46px;display:flex;gap:8px}
+  .nav button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:40px;height:40px;font-size:18px;cursor:pointer}
+  .nav button:hover{border-color:var(--accent);color:var(--accent)}
+  .count{position:fixed;left:22px;bottom:46px;color:var(--muted);font-size:12px;font-family:"Roboto",sans-serif}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<footer>
+  <div class="brand">Tennis <span>Unleashed</span> &nbsp;/&nbsp; Jason Frausto</div>
+  <div>A live masterclass for tennis players</div>
+</footer>
+<div class="count" id="count"></div>
+<div class="nav"><button id="prev">&#8249;</button><button id="next">&#8250;</button></div>
+<script>
+const S=[
+ {t:'title', h:`
+   <div class="kick">Tennis Unleashed &middot; Live Masterclass</div>
+   <h1>What the Pros' Own Data Says <span class="accent">Actually Wins Points</span></h1>
+   <p class="promise">In one hour I will show you the shot selection and court position the world's best players use, pulled frame by frame from real match data, so you stop drilling strokes that never win you the point.</p>`},
+ {t:'for', h:`
+   <div class="kick">Who this is for</div>
+   <h2>You practice more than the people who beat you.</h2>
+   <p>You have hit thousands of forehands. You own the free YouTube tips. And you still lose to players with uglier strokes who somehow always pick the right ball.</p>
+   <p class="sub">This is for the recreational, competitive, and junior player who is tired of improving on the practice court and stalling in matches.</p>`},
+ {t:'cost', h:`
+   <div class="kick">What it is costing you</div>
+   <h2>Every stalled season is matches you should have won.</h2>
+   <p>The frustrating part is that you are not far off. You are losing close matches on a handful of points where you picked the wrong ball or stood in the wrong place. Fix those and the scoreboard moves without a single new stroke.</p>`},
+ {t:'reframe', h:`
+   <span class="tag">The reframe</span>
+   <h2 style="margin-top:22px">Matches are not won by the best strokes. They are won by the best decisions.</h2>
+   <p>The player across the net is not hitting harder than you. They are hitting the <b class="accent">smarter ball</b> more often, from a better place on the court. That is a skill you can learn, and it is faster to learn than a new forehand.</p>`},
+ {t:'agenda', h:`
+   <div class="kick">What we will cover today</div>
+   <h2>One hour, three decisions, a clear plan</h2>
+   <ul>
+    <li><b>Why decisions beat strokes</b> and where your real points are leaking.</li>
+    <li><b>The three decisions</b> behind almost every point: position, pattern, target.</li>
+    <li><b>How to train them</b> so your match results start moving in weeks.</li>
+   </ul>`},
+ {t:'p1head', h:`
+   <div class="kick">Part one &middot; The real problem</div>
+   <h2>Technique gets you to the ball. Selection decides the point.</h2>
+   <p>Most coaching stops at how to swing. But every ball you hit is a choice: where, how high, how hard, and from where you are standing. Make the wrong choice with a perfect swing and you still lose the point.</p>`},
+ {t:'p1body', h:`
+   <div class="kick">Part one</div>
+   <h2>Why opinion-based tactics fail you</h2>
+   <ul>
+    <li><b>"Hit to the open court"</b> is only right some of the time, and the data shows exactly when.</li>
+    <li><b>"Be aggressive"</b> with no map of where and when just trades your errors for theirs.</li>
+    <li><b>Copying a highlight</b> teaches you the shot the pro chose, never the reason they chose it.</li>
+   </ul>
+   <p class="sub">Guesswork is the gap between your practice level and your match level.</p>`},
+ {t:'myth', h:`
+   <span class="tag">The myth</span>
+   <h2 style="margin-top:22px">"Just get more consistent."</h2>
+   <p>Consistency without a target is only rallying. The pros are not simply steadier than their opponents, they are steadier toward the right place. Aim the consistency and the same rally turns into a point you win.</p>`},
+ {t:'p1court', h:`
+   <div class="kick">Part one</div>
+   <h2>The point is decided before the winner</h2>
+   <p>Watch any rally in slow motion and the winning shot was set up two or three balls earlier, by position and by selection. That is what the match data makes visible, and what we train directly.</p>
+   <div class="court"><div class="net"></div><div class="ball"></div></div>`},
+ {t:'p2head', h:`
+   <div class="kick">Part two &middot; The method</div>
+   <h2>Singles Shot Selection and Court Position</h2>
+   <p>This is the system built from four years of frame-by-frame research on the top men and women in the world. Not what we think is true. What is actually true, with the data to back it up. Three things decide almost every point.</p>`},
+ {t:'pillars', h:`
+   <div class="kick">Part two &middot; The three decisions</div>
+   <h2>Every ball is three questions</h2>
+   <div class="grid">
+    <div class="card"><div class="num">01</div><h3>Where you stand</h3><p>Court position before and after the ball, so you recover to where the next ball is most likely to come.</p></div>
+    <div class="card"><div class="num">02</div><h3>Which pattern</h3><p>The repeatable sequences the pros run again and again because the data says they win.</p></div>
+    <div class="card"><div class="num">03</div><h3>Which target</h3><p>The high-percentage target for this exact ball, not the hero shot that feels good once.</p></div>
+   </div>`},
+ {t:'pillar-pos', h:`
+   <div class="kick">Decision one &middot; Court position</div>
+   <h2>Stand where the next ball is going to be</h2>
+   <p>The best players look fast because they are rarely out of position. Position is not athleticism, it is anticipation built on what the incoming ball can and cannot do. We map the recovery points so you are already there.</p>`},
+ {t:'pillar-pattern', h:`
+   <div class="kick">Decision two &middot; Patterns of play</div>
+   <h2>Run the plays the data rewards</h2>
+   <p>Pros do not improvise every point. They run a small set of patterns that win more often than they lose: serve plus one, the cross-court rebuild, the change of direction at the right moment. You will learn the few that fit your game.</p>`},
+ {t:'pillar-target', h:`
+   <div class="kick">Decision three &middot; Shot selection</div>
+   <h2>The right target for the ball you were given</h2>
+   <p>Selection is reading the ball you received, your position, and your opponent's, then choosing the target with the best odds. Do this well and your errors drop while your clean winners stay the same. That is how match results move.</p>`},
+ {t:'p3head', h:`
+   <div class="kick">Part three &middot; What changes</div>
+   <h2>When the decision is trained, the scoreboard follows</h2>
+   <p>You stop losing to players you out-hit. You start winning the long points instead of ending them. And you can explain, after every point, why you made the choice you made.</p>`},
+ {t:'p3look', h:`
+   <div class="kick">Part three</div>
+   <h2>From the practice court to the scoreboard</h2>
+   <ul>
+    <li><b>Fewer unforced errors</b> because you stop attempting low-percentage balls.</li>
+    <li><b>Calmer under pressure</b> because you have a plan for the big points, not a feeling.</li>
+    <li><b>Faster improvement</b> because selection changes results in weeks, not the seasons a stroke rebuild takes.</li>
+   </ul>`},
+ {t:'p3story', h:`
+   <div class="kick">What it sounds like</div>
+   <h2>"I did not play better. I chose better."</h2>
+   <p>The players who train selection stop describing their wins as good days and start describing them as good plans. They know which pattern beat the lefty, which target neutralized the big forehand, and why. That clarity is repeatable, and a hot streak is not.</p>`},
+ {t:'whyme', h:`
+   <div class="kick">Why learn this from me</div>
+   <h2>I have done this analysis for the best players in the world.</h2>
+   <p>I have taught tennis for 25 years and spent the last two decades on performance analysis. Since 2014 I have worked as a performance analyst for the USTA, breaking down technique and tactics for touring professionals.</p>`},
+ {t:'proof', h:`
+   <div class="kick">The record</div>
+   <h2>The same method, at every level</h2>
+   <div class="stat">
+    <div><div class="big">50+</div><span>ATP and WTA tour players analyzed</span></div>
+    <div><div class="big">15</div><span>of them currently ranked top 100 in the world</span></div>
+    <div><div class="big">9</div><span>state singles and doubles titles won by my students</span></div>
+   </div>
+   <p class="sub">The players change. The decisions that win points do not.</p>`},
+ {t:'recap', h:`
+   <div class="kick">Before your next step</div>
+   <h2>Remember the three questions</h2>
+   <div class="grid">
+    <div class="card"><div class="num">01</div><h3>Where do I stand?</h3><p>Recover to where the next ball is most likely to come.</p></div>
+    <div class="card"><div class="num">02</div><h3>Which pattern?</h3><p>Run the sequences the data rewards for your game.</p></div>
+    <div class="card"><div class="num">03</div><h3>Which target?</h3><p>Pick the highest-percentage ball, not the hero shot.</p></div>
+   </div>
+   <p class="sub">Ask these every point and you are already playing the pro game.</p>`},
+ {t:'cta', h:`
+   <div class="kick">Your next step</div>
+   <h1>Train the decisions, not just the strokes.</h1>
+   <div class="cta-box">
+     <div class="step">Join TU Max</div>
+     <p>Inside TU Max you get the shot-selection and court-position breakdowns, the junior-development and tactical material, and the frame-by-frame analysis that is nowhere else, so you can keep training the choices that win real matches.</p>
+   </div>
+   <p class="disc">This presentation is for educational purposes only. No income, ranking, win, or result is guaranteed. Results vary based on your practice, level, playing history, and effort.</p>`}
+];
+let i=0;
+const stage=document.getElementById('stage');
+function show(){
+ stage.innerHTML='<div class="slide on">'+S[i].h+'</div>';
+ document.getElementById('count').textContent=(i+1)+' / '+S.length;
+}
+document.getElementById('next').onclick=()=>{i=Math.min(i+1,S.length-1);show()};
+document.getElementById('prev').onclick=()=>{i=Math.max(i-1,0);show()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){i=Math.min(i+1,S.length-1);show()}if(e.key==='ArrowLeft'){i=Math.max(i-1,0);show()}});
+show();
+</script>
+</body>
+</html>
