@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Calm Productive Woman | Dana Byers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#fdfdfd; --panel:#f7f1ec; --ink:#1b495a; --ink-soft:#2e4a52;
+    --muted:#8a8178; --accent:#e87b73; --rule:#e4ddd4;
+  }
+  html,body{height:100%;}
+  body{background:#efe8e0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);}
+  .stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;}
+  .slide{display:none;width:100%;max-width:1040px;aspect-ratio:16/9;background:var(--bg);
+    border:1px solid var(--rule);border-radius:6px;padding:72px 80px;position:relative;
+    flex-direction:column;justify-content:center;overflow:hidden;}
+  .slide.on{display:flex;}
+  .kick{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:22px;}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:58px;
+    line-height:1.08;color:var(--ink);letter-spacing:-.01em;}
+  h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:40px;
+    line-height:1.15;color:var(--ink);margin-bottom:22px;}
+  .sub{font-size:23px;color:var(--ink-soft);margin-top:24px;line-height:1.45;max-width:40ch;}
+  .lead{font-size:26px;color:var(--ink-soft);line-height:1.5;max-width:46ch;}
+  .big{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:46px;
+    line-height:1.2;color:var(--ink);max-width:24ch;}
+  .big .hl{color:var(--accent);}
+  ul{list-style:none;margin-top:10px;}
+  li{font-size:22px;color:var(--ink-soft);padding:14px 0 14px 30px;position:relative;
+    border-bottom:1px solid var(--rule);line-height:1.4;}
+  li:last-child{border-bottom:none;}
+  li::before{content:"";position:absolute;left:0;top:24px;width:12px;height:12px;
+    border-radius:50%;background:var(--accent);}
+  .q{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:34px;
+    color:var(--ink);line-height:1.5;padding:12px 0;}
+  .q .mk{color:var(--accent);}
+  .pill{display:inline-block;font-size:15px;font-weight:600;letter-spacing:.04em;
+    color:var(--ink);background:var(--panel);border:1px solid var(--rule);
+    border-radius:999px;padding:7px 16px;margin-bottom:26px;}
+  .byline{margin-top:34px;font-size:17px;color:var(--muted);letter-spacing:.02em;}
+  .disc{font-size:13px;color:var(--muted);margin-top:30px;max-width:60ch;line-height:1.5;}
+  .cta{font-size:22px;color:var(--ink-soft);margin-top:18px;}
+  .cta strong{color:var(--ink);font-weight:600;}
+  .num{position:absolute;bottom:26px;right:34px;font-size:12px;color:var(--muted);
+    letter-spacing:.1em;}
+  .brandrule{position:absolute;left:80px;bottom:30px;width:52px;height:3px;background:var(--accent);}
+  .nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:14px;
+    font-size:13px;color:#6b6b6b;font-family:'Inter',sans-serif;align-items:center;}
+  .nav button{font:inherit;color:#fff;background:var(--ink);border:none;border-radius:4px;
+    padding:6px 14px;cursor:pointer;}
+  @media(max-width:720px){.slide{padding:40px 34px;}h1{font-size:34px;}h2{font-size:26px;}
+    .big{font-size:28px;}.lead{font-size:19px;}.q{font-size:22px;}li{font-size:17px;}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="nav"><button onclick="go(-1)">Prev</button><span id="pos"></span><button onclick="go(1)">Next</button></div>
+<script>
+const S=[
+  {t:'title'},
+  {t:'who'},
+  {t:'questions'},
+  {t:'trap'},
+  {t:'reframe'},
+  {t:'promise'},
+  {t:'part',kick:'Part One',h:'Why trying harder keeps failing'},
+  {t:'bullets',kick:'Part One',h:'Striving is a response, not a strategy',items:[
+    'Burnout is rarely a time problem. It is an energy problem.',
+    'Most high-capacity women lead from the two lowest energy levels, worry and quiet frustration.',
+    'More effort poured from an empty place only drains you faster.',
+    'The fix is not a better system. It is a steadier source.']},
+  {t:'part',kick:'Part Two',h:'The Calm Productivity framework'},
+  {t:'pillar',kick:'Pillar One',h:'Soul Care first',body:'You cannot pour from depletion. Before the calendar, before the goals, we settle the inner life so that what you do flows from a full place instead of a frantic one.'},
+  {t:'pillar',kick:'Pillar Two',h:'Energy Leadership',body:'As an Energy Leadership Master Practitioner I help you read your own energy, notice the response you default to under pressure, and choose a higher one on purpose. You stop reacting and start leading yourself.'},
+  {t:'pillar',kick:'Pillar Three',h:'Rhythms that support your calling',body:'We build simple daily and weekly rhythms that hold when life gets loud. These are the same questions I ask my clients, the ones I put inside the Upward Planner so you can open them any morning.'},
+  {t:'bullets',kick:'Part Two',h:'How the three fit together',items:[
+    'Soul Care sets the source.',
+    'Energy Leadership chooses the response.',
+    'Rhythms carry it through the week.',
+    'Peaceful forward motion, grounded in faith.']},
+  {t:'part',kick:'Part Three',h:'What a calm, productive week looks like'},
+  {t:'bullets',kick:'Part Three',h:'In practice',items:[
+    'You start the day settled, not already behind.',
+    'You name the one thing that matters and let the rest wait.',
+    'You lead your family, work, and ministry from fullness, not fumes.',
+    'You grow, and you still feel like yourself at the end of it.']},
+  {t:'why'},
+  {t:'recap'},
+  {t:'cta',disc:'This masterclass is for education and encouragement only. It is not therapy, medical, or financial advice. No income or result is guaranteed. Results vary from person to person, and your growth is your own.'}
+];
+const tpl={
+  title:()=>`<div class="kick">A live masterclass</div>
+    <h1>The Calm Productive Woman</h1>
+    <div class="sub">How to grow and lead without burning out, grounded in faith.</div>
+    <div class="byline">With Dana Byers, CPC, ELI-MP</div><div class="brandrule"></div>`,
+  who:()=>`<div class="kick">Who this is for</div>
+    <div class="big">For the dependable woman who does all the good things and is still <span class="hl">running on empty.</span></div>
+    <div class="sub">Work, family, ministry. You carry it well. And quietly, you are tired.</div>`,
+  questions:()=>`<div class="kick">The quiet questions</div>
+    <div class="q"><span class="mk">"</span>Is this all there is?<span class="mk">"</span></div>
+    <div class="q"><span class="mk">"</span>Why do I feel so tired even when I am doing good things?<span class="mk">"</span></div>
+    <div class="q"><span class="mk">"</span>How can I grow without burning out?<span class="mk">"</span></div>`,
+  trap:()=>`<div class="kick">The trap</div>
+    <div class="big">So you reach for more. More effort, more systems, another planner.</div>
+    <div class="sub">And for a week it works. Then the striving returns, and you are more exhausted than before.</div>`,
+  reframe:()=>`<div class="kick">The reframe</div>
+    <div class="big">You do not have a productivity problem. You have a <span class="hl">depletion problem.</span></div>
+    <div class="sub">Productivity is not more output. It is peaceful forward motion from a settled place.</div>`,
+  promise:()=>`<div class="kick">The promise</div>
+    <div class="lead">Productivity should feel peaceful. In the next hour I will show you the three shifts that let you move forward with clarity, courage, and peace, without the hustle.</div>`,
+  part:s=>`<div class="pill">${s.kick}</div><h2>${s.h}</h2>`,
+  bullets:s=>`<div class="kick">${s.kick}</div><h2>${s.h}</h2><ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul>`,
+  pillar:s=>`<div class="pill">${s.kick}</div><h2>${s.h}</h2><div class="lead">${s.body}</div>`,
+  why:()=>`<div class="kick">Why me</div>
+    <h2>I have been there, and learned that</h2>
+    <div class="lead">Twenty five years across church, non profit, and corporate leadership. A Certified Professional Coach and Energy Leadership Master Practitioner. Founder of Kind Birdie and host of the Been There, Learned That podcast. I built all of this out of the same questions you are carrying.</div>`,
+  recap:()=>`<div class="kick">The three shifts</div>
+    <ul><li>Soul Care first, so you pour from fullness.</li>
+    <li>Energy Leadership, so you choose your response.</li>
+    <li>Rhythms that support your calling, so it holds.</li></ul>`,
+  cta:s=>`<div class="kick">Your next step</div>
+    <h2>Let's build your calm, productive rhythm</h2>
+    <div class="cta">If this is the work you are ready for, <strong>book a discovery call with me</strong> and we will map the first steps together.</div>
+    <div class="cta"><strong>danabyerscoaching.com</strong></div>
+    <div class="disc">${s.disc}</div>
+    <div class="brandrule"></div>`
+};
+let i=0;
+function render(){
+  const st=document.getElementById('stage');
+  st.innerHTML=S.map((s,n)=>`<section class="slide${n===i?' on':''}">${tpl[s.t](s)}<div class="num">${n+1} / ${S.length}</div></section>`).join('');
+  document.getElementById('pos').textContent=(i+1)+' / '+S.length;
+}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))go(1);});
+render();
+</script>
+</body>
+</html>
