@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Perception Gap - Melissa Stone, Stone Executive Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Dosis:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdfcfa;        /* her warm off-white ground (brand.json, 9 uses) */
+    --panel:#f3ece1;     /* warm card tint derived from her #f7f4ef ground */
+    --ink:#2b2b2b;       /* her dominant #333333 text grey */
+    --muted:#6a6a64;
+    --rule:#d9d3c7;      /* muted desaturation of the ground */
+    --accent:#2c6690;    /* deepened from her brand steel blue #337ab7 */
+    --accent-soft:#eaf0f4;
+    --display:'Cinzel', Georgia, serif;
+    --body:'Dosis', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--body); font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  #deck{height:100vh;width:100vw;overflow:hidden;position:relative}
+  .slide{
+    position:absolute;inset:0;display:none;
+    padding:7vh 9vw;flex-direction:column;justify-content:center;
+    animation:fade .4s ease;
+  }
+  .slide.on{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kicker{
+    font-family:var(--display);font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;font-size:.82rem;color:var(--accent);margin-bottom:1.1rem;
+  }
+  h1{font-family:var(--display);font-weight:700;line-height:1.04;
+    font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:.01em}
+  h2{font-family:var(--display);font-weight:600;line-height:1.1;
+    font-size:clamp(1.8rem,4.2vw,3rem);margin-bottom:1.4rem}
+  p{font-size:clamp(1.05rem,2.1vw,1.5rem);line-height:1.55;font-weight:400;max-width:50ch}
+  p.lead{font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--ink);font-weight:500}
+  .sub{color:var(--muted);margin-top:1.3rem;font-weight:400}
+  .big{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3.6rem);
+    color:var(--accent);line-height:1.1}
+  ul{list-style:none;margin-top:1.3rem;max-width:54ch}
+  li{font-size:clamp(1.05rem,2.1vw,1.45rem);line-height:1.5;padding-left:1.6rem;
+    position:relative;margin-bottom:.95rem}
+  li:before{content:'';position:absolute;left:0;top:.65em;width:.6rem;height:.6rem;
+    background:var(--accent);border-radius:50%}
+  .driver{font-family:var(--display);font-weight:600;color:var(--accent);
+    font-size:clamp(1.1rem,2.3vw,1.55rem);letter-spacing:.02em}
+  .numtag{font-family:var(--display);font-weight:700;color:var(--rule);
+    font-size:clamp(3rem,9vw,7rem);line-height:1;margin-bottom:.4rem}
+  .quote{font-family:var(--display);font-weight:600;font-style:normal;
+    font-size:clamp(1.6rem,3.6vw,2.7rem);line-height:1.25;max-width:24ch;color:var(--ink)}
+  .quote span{color:var(--accent)}
+  .foot{position:absolute;left:9vw;bottom:4vh;color:var(--muted);
+    font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+  .brandline{position:absolute;right:9vw;bottom:4vh;color:var(--muted);
+    font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+  .panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px;
+    padding:2.4rem 2.6rem;max-width:58ch}
+  .disc{color:var(--muted);font-size:.95rem;max-width:62ch;line-height:1.5;font-weight:400}
+  .cta-steps{margin-top:1.6rem}
+  .cta-steps li:before{background:var(--accent)}
+  .nav{position:absolute;right:9vw;top:4vh;color:var(--muted);font-size:.8rem;
+    letter-spacing:.1em;font-weight:600}
+  .credrow{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;margin-top:1.4rem;max-width:56ch}
+  .credrow span{border:1px solid var(--rule);border-radius:40px;padding:.45rem 1rem;
+    font-size:.95rem;color:var(--ink);background:var(--panel)}
+  .accentbar{width:3.4rem;height:4px;background:var(--accent);margin:1.4rem 0 0}
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<script>
+const S = [
+  {t:'title', k:'A live masterclass with Melissa Stone',
+   h:'The Perception Gap',
+   sub:'Why great professionals get passed over for promotion, and the HR secrets to close it.',
+   brand:'Stone Executive Consulting'},
+
+  {t:'who', k:'Who this is for',
+   h:'You are doing the work.',
+   body:'You are senior, capable, and you deliver. You keep your head down, hit your targets, and wait for the recognition to follow. It does not come, and someone with half your output moves up instead.',
+   sub:'If that is the quiet frustration of your career right now, this hour is for you.'},
+
+  {t:'trap', k:'The trap',
+   h:'The advice you were given is incomplete.',
+   body:'"Work hard and the results will speak for themselves." It is the most repeated career advice there is. It is also the reason so many excellent people stall. Results do not speak. People do, and only about the results they can actually see.'},
+
+  {t:'reframe', k:'The reframe',
+   quote:'It is not you. It is <span>their perception.</span>',
+   sub:'Promotions are decided far less by your performance than by how the decision-makers perceive you. Your skills and talent are only part of the equation.'},
+
+  {t:'part', k:'Part one', h:'Inside the selection room.',
+   body:'I spent 20 years as a Senior HR Director, in the rooms where promotion and leadership decisions are actually made. Here is what almost nobody on the outside realises: the people deciding your future are removed from your daily work. They are not weighing what you did. They are weighing what they have heard, noticed, and assume about you.'},
+
+  {t:'lead', k:'The shift', lead:'So the real question is not "am I good enough?" It is "do the right people perceive me as ready?" Those are two completely different projects. This masterclass is about the second one.'},
+
+  {t:'part', k:'Part two', h:'The Four Perception Drivers.',
+   body:'Across every promotion decision I have sat in, four drivers explain who moves up and who gets overlooked. Master these and you stop leaving your advancement to chance.'},
+
+  {t:'driver', num:'01', name:'Visibility of achievements',
+   body:'Decision-makers rely on secondhand information. If you are not actively ensuring key people know what you are accomplishing, you are giving them no reason to think you are ready. Great work done quietly is, to them, work that did not happen.'},
+
+  {t:'driver', num:'02', name:'Cultural fit',
+   body:'Promotions often go to those who fit an existing mould, which leaves little room for diversity of thought. Understanding the unwritten code of your organisation, and deciding how you align with it on your own terms, is a skill you can build deliberately.'},
+
+  {t:'driver', num:'03', name:'Likeability',
+   body:'Your manager relationship directly shapes your reputation with the people above them. You have to find the common ground with your manager, because they are the ones carrying your name into rooms you are not in.'},
+
+  {t:'driver', num:'04', name:'Perceived potential',
+   body:'You are not promoted for the job you have. You are promoted for the job they believe you can do next. Perceived potential is demonstrated on purpose, long before the role opens, not proven after it.'},
+
+  {t:'reframe', k:'The principle',
+   quote:'If you are not controlling the narrative about who you are, <span>someone else will.</span>',
+   sub:'Perception is not vanity. It is the currency of advancement, and it can be managed with the same rigour you bring to your actual work.'},
+
+  {t:'part', k:'Part three', h:'Closing the gap, on purpose.',
+   body:'Managing perception is not politics and it is not self-promotion. It is three disciplines, drawn straight from the Leadership Excellence work I do with executives one to one.'},
+
+  {t:'pillar', k:'Discipline one', h:'Strategic visibility.',
+   body:'Build a simple rhythm that puts your achievements in front of the right people in their language, tied to outcomes they care about. Not bragging. A deliberate, repeatable system for being known for the right things.'},
+
+  {t:'pillar', k:'Discipline two', h:'Executive presence.',
+   body:'Communication mastery: how you hold a room, how you handle the difficult conversation, how you sound in the moment that gets remembered. Presence is what makes people picture you one level up.'},
+
+  {t:'pillar', k:'Discipline three', h:'Emotional intelligence.',
+   body:'Self-awareness, empathy, and working within your circle of control and influence. The leaders who advance read the room accurately and respond on purpose, rather than reacting and hoping.'},
+
+  {t:'plan', k:'Putting it together', h:'A 90-day perception plan.',
+   body:'Everything above becomes a plan you can run:',
+   items:['Audit how the three key decision-makers currently perceive you','Pick the two drivers where your gap is widest','Build one visibility rhythm and one presence habit','Review against clear markers at 30, 60, and 90 days']},
+
+  {t:'cred', k:'Why listen to me', h:'Melissa Stone.',
+   body:'I have spent 20+ years at Senior HR Director and Executive Coaching level across Ireland, the UK, Australasia, and the United States. I have made these decisions from the other side of the table, and now I help professionals win them.',
+   creds:['Certified Executive Coach','MBA','Bachelor of Business (HR)','Dip. Employment Law, Law Society of Ireland','EDI training, University of Michigan']},
+
+  {t:'cta', k:'Your next step', h:'Close your own perception gap.',
+   body:'If you are ready to stop hoping your work speaks for itself and start managing how you are perceived, that is exactly what the Leadership Excellence Program and my Career Change and Transformation coaching are built to do.',
+   steps:['Book a career strategy consultation with me','We map your four drivers and where your gap is widest','You leave with a clear next move, whether we work together or not'],
+   disc:'This masterclass is educational. It shares frameworks and perspective from two decades in HR and executive coaching. It is not a guarantee of any specific promotion, role, salary, or outcome. Career results depend on many factors, including your own circumstances and effort. Nothing here is legal or financial advice.'}
+];
+
+const deck = document.getElementById('deck');
+S.forEach((s,i)=>{
+  const el = document.createElement('section');
+  el.className = 'slide';
+  let inner = '';
+  if(s.k) inner += `<div class="kicker">${s.k}</div>`;
+  if(s.t==='title'){
+    inner += `<h1>${s.h}</h1><div class="accentbar"></div><p class="sub">${s.sub}</p>`;
+  } else if(s.t==='reframe'){
+    inner += `<div class="quote">${s.quote}</div><p class="sub">${s.sub}</p>`;
+  } else if(s.t==='lead'){
+    inner += `<p class="lead">${s.lead}</p>`;
+  } else if(s.t==='driver'){
+    inner += `<div class="numtag">${s.num}</div><div class="driver">${s.name}</div><p style="margin-top:1rem">${s.body}</p>`;
+  } else if(s.t==='plan'){
+    inner += `<h2>${s.h}</h2><p>${s.body}</p><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  } else if(s.t==='cred'){
+    inner += `<h2>${s.h}</h2><p>${s.body}</p><div class="credrow">${s.creds.map(x=>`<span>${x}</span>`).join('')}</div>`;
+  } else if(s.t==='cta'){
+    inner += `<h2>${s.h}</h2><p>${s.body}</p><ul class="cta-steps">${s.steps.map(x=>`<li>${x}</li>`).join('')}</ul><p class="disc" style="margin-top:1.6rem">${s.disc}</p>`;
+  } else if(s.t==='disc'){
+    inner += `<h2>${s.h}</h2><p class="disc">${s.disc}</p>`;
+  } else {
+    if(s.h) inner += `<h2>${s.h}</h2>`;
+    if(s.body) inner += `<p>${s.body}</p>`;
+    if(s.sub) inner += `<p class="sub">${s.sub}</p>`;
+  }
+  inner += `<div class="foot">Stone Executive Consulting</div>`;
+  inner += `<div class="brandline">${i+1} / ${S.length}</div>`;
+  el.innerHTML = inner;
+  deck.appendChild(el);
+});
+let cur = 0;
+const slides = [...document.querySelectorAll('.slide')];
+function show(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('on',i===cur));}
+show(0);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ') show(cur+1);
+  if(e.key==='ArrowLeft') show(cur-1);
+});
+deck.addEventListener('click',()=>show(cur+1));
+</script>
+</body>
+</html>
