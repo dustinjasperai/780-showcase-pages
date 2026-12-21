@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presence Under Pressure — A Masterclass with Andrew Sillitoe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Palette derived from Andrew's brand world (site probe failed; see 01-deep-research.md ## Palette):
+     deep river slate-teal ground ("Stories from the Vltava") + one bronze-gold accent (Team GB 2011 gold). */
+  :root{
+    --bg:#15252B;        /* deep river slate-teal (dominant) */
+    --panel:#1E333A;     /* raised panel */
+    --rule:#2C4750;      /* hairline */
+    --accent:#C98A3E;    /* medal bronze-gold (single accent) */
+    --text:#EEF2F1;      /* off-white */
+    --muted:#9DB2B5;     /* muted slate */
+    --serif:'Spectral',Georgia,serif;
+    --sans:'Archivo',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  #deck{max-width:1040px;margin:0 auto;padding:40px 22px 80px}
+  .slide{background:var(--panel);border:1px solid var(--rule);border-radius:14px;
+    padding:54px 56px;margin:0 0 26px;min-height:460px;display:flex;flex-direction:column;
+    justify-content:center;position:relative;overflow:hidden}
+  .slide::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent);opacity:.9}
+  .kicker{font-family:var(--sans);font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    font-size:12.5px;color:var(--accent);margin-bottom:20px}
+  h1{font-family:var(--serif);font-weight:700;font-size:48px;line-height:1.08;letter-spacing:-.01em}
+  h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.14;margin-bottom:16px}
+  .sub{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--muted);margin-top:18px;line-height:1.4}
+  p.body{font-size:18.5px;line-height:1.62;color:var(--text);margin-top:14px;max-width:62ch}
+  p.body.m{color:var(--muted)}
+  ul{margin:18px 0 0 0;list-style:none}
+  li{font-size:18.5px;line-height:1.5;padding:12px 0 12px 30px;position:relative;border-top:1px solid var(--rule);max-width:64ch}
+  li:first-child{border-top:none}
+  li::before{content:"";position:absolute;left:4px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  li b{font-family:var(--sans);font-weight:600}
+  .tag{display:inline-block;font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+  .foot{margin-top:28px;font-size:14px;color:var(--muted);font-family:var(--sans)}
+  .cta-steps li::before{background:transparent;border:2px solid var(--accent);top:18px;width:11px;height:11px}
+  .disclaimer{margin-top:26px;font-size:13px;color:var(--muted);line-height:1.5;max-width:70ch;border-top:1px solid var(--rule);padding-top:16px}
+  .num{font-family:var(--serif);font-size:15px;color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+<div id="deck" aria-label="Masterclass slides"></div>
+<script>
+const S = [
+  {t:'title', kicker:'A Live Masterclass with Andrew Sillitoe',
+   h:'Presence Under Pressure',
+   sub:'How the best leaders stay clear when it counts most.'},
+
+  {t:'promise', kicker:'The promise',
+   h:'In the next hour, presence becomes a skill you can use on purpose.',
+   body:'Not a pep talk. A model you can name, a move you can make in real time, and five rules that turn one leader staying present into a team that does. Everything here comes from the arena and the research, not theory.'},
+
+  {t:'who', kicker:'Who this is for',
+   h:'The capable leader who tightens up exactly when it matters.',
+   body:'You lead well on an ordinary day. Then the stakes rise, the board leans in, the team looks to you, and something changes. You push harder, talk faster, grip tighter. This session is for leaders and founders who want their best thinking available when the pressure is real, not just when it is calm.'},
+
+  {t:'trap', kicker:'The trap',
+   h:'We treat pressure as a test of character.',
+   body:'So when we freeze or overreact, we read it as a flaw to hide. We double down on effort and call it resilience. The harder we grip, the less present we become, and the people around us feel it before we do.'},
+
+  {t:'reframe', kicker:'The reframe',
+   h:'It is not a confidence problem. It is an unexamined defence.',
+   body:'Under pressure a protective reaction fires before you choose it. Left unnamed, it runs the room. Named, it loses its grip. Presence is not a personality trait you either have or lack. It is trainable, the same way an elite team trains it.'},
+
+  {t:'part', tag:'Part One', h:'What pressure does to a leader',
+   body:'Twenty years ago I was coaching Great Britain, watching world-class athletes shrink in the moments they had trained their whole lives for. The same thing happens in boardrooms. Pressure narrows attention, speeds the clock, and hands the controls to an older, faster part of the brain.'},
+
+  {t:'point', kicker:'Part One', h:'The cost is quiet',
+   list:['<b>Decisions narrow.</b> You see threats, not options.',
+         '<b>Listening drops.</b> You defend instead of inquire.',
+         '<b>The team mirrors you.</b> A tight leader makes a tight room.']},
+
+  {t:'part', tag:'Part Two', h:'The three voices: the Stag, the Rat, the Wren',
+   body:'From Stories from the Vltava, a simple model for what happens inside you under load. Three voices, one river. Learn to tell them apart and you can choose which one leads.'},
+
+  {t:'point', kicker:'Part Two', h:'Name them and you can lead them',
+   list:['<b>The Stag</b> is you under pressure, trying to hold your ground.',
+         '<b>The Rat</b> is your defence, the protective voice that takes over and speaks first.',
+         '<b>The Wren</b> is the inquiry that returns you to presence, the question that reopens the room.']},
+
+  {t:'point', kicker:'Part Two', h:'The move, in real time',
+   list:['<b>Notice</b> the Rat has the floor. Faster pulse, flatter voice, the urge to win.',
+         '<b>Interrupt</b> with the Wren. One honest question, asked of yourself or the room.',
+         '<b>Return</b> to the Stag. Grounded, slower, present. Now you can actually lead.']},
+
+  {t:'part', tag:'Part Three', h:'From one leader to a whole team',
+   body:'Presence does not stay personal. The way you meet pressure sets the ceiling for how your team meets it. These are the five rules I used to take Great Britain from the second tier to a gold medal, and they transfer straight into an organisation.'},
+
+  {t:'point', kicker:'Part Three', h:'The five rules of a high-performing team',
+   list:['<b>Let the team write its own story.</b> Imposed stories do not hold under pressure.',
+         '<b>Build leaders, not followers.</b> So presence spreads instead of bottlenecking in you.',
+         '<b>Embrace the unknown.</b> Treat failure as information, not a verdict.']},
+
+  {t:'point', kicker:'Part Three', h:'The five rules, continued',
+   list:['<b>Build trust that holds people accountable.</b> Trust is what lets a team challenge each other well.',
+         '<b>Engage purpose.</b> People stay present for work that means something to them.']},
+
+  {t:'point', kicker:'Part Three', h:'A team that gets slower as the stakes rise',
+   body:'A team that can sit in a hard conversation without it turning into a fight. People who raise the risk early instead of hiding it. A leader who gets slower and clearer as the stakes rise, and a room that settles because of it. That is a high-performing team under pressure.'},
+
+  {t:'idea', kicker:'The bigger picture',
+   h:'The human skills AI cannot replace.',
+   body:'As the technical work gets automated, the durable leadership edge is the human part: clarity under load, energy that lasts, and presence that steadies a room. That is not nostalgia. It is the skill set that decides which leaders and teams win the next decade.'},
+
+  {t:'idea', kicker:'Winning without burning out',
+   h:'The 4 Keys',
+   body:'Sustainable performance comes from balance across four areas, not from grinding one of them into the ground.',
+   list:['<b>Business:</b> the game you are playing and how you keep score.',
+         '<b>Body:</b> the energy that everything else runs on.',
+         '<b>Relationships:</b> the people who keep you honest and whole.',
+         '<b>Mindset:</b> the inner work that holds it all together.']},
+
+  {t:'why', kicker:'Why listen to me',
+   h:'From the rink to the boardroom.',
+   list:['Coached Great Britain to a Division One gold medal and promotion into the top eight nations.',
+         'Business psychologist, MSc Organisational Psychology, with three published books and a TED talk.',
+         'Twenty years helping leaders at organisations like Pfizer, Virgin, Nationwide and the BBC lead with presence.']},
+
+  {t:'recap', kicker:'What you leave with',
+   h:'A way to stay yourself under pressure.',
+   list:['The Stag, Rat and Wren, so you can name what fires before it runs the room.',
+         'The one move that returns you to presence in real time.',
+         'The five rules that turn your presence into a team that performs.']},
+
+  {t:'cta', kicker:'Your next step',
+   h:'Bring this to your leadership.',
+   body:'If you want to go deeper on presence under pressure with your team or one to one, the next step is a short conversation with Andrew about where it would land for you.',
+   steps:['Take the one honest question from today into your next high-stakes meeting.',
+          'Share the three voices with your leadership team and watch the room change.',
+          'Reach out to Andrew to talk about working together.'],
+   disclaimer:'This masterclass is educational. It shares frameworks and experience, not a promise of specific outcomes. Results vary by person and context and are not guaranteed.'}
+];
+
+const deck = document.getElementById('deck');
+function esc(x){return x;}
+S.forEach(s=>{
+  const d=document.createElement('section');
+  d.className='slide';
+  let h='';
+  if(s.tag) h+='<span class="tag">'+s.tag+'</span>';
+  if(s.kicker) h+='<div class="kicker">'+s.kicker+'</div>';
+  if(s.t==='title'){ h+='<h1>'+s.h+'</h1>'; if(s.sub) h+='<div class="sub">'+s.sub+'</div>'; }
+  else { h+='<h2>'+s.h+'</h2>'; }
+  if(s.body) h+='<p class="body">'+s.body+'</p>';
+  if(s.list){ h+='<ul>'; s.list.forEach(li=>h+='<li>'+li+'</li>'); h+='</ul>'; }
+  if(s.steps){ h+='<ul class="cta-steps">'; s.steps.forEach(li=>h+='<li>'+li+'</li>'); h+='</ul>'; }
+  if(s.disclaimer) h+='<div class="disclaimer">'+s.disclaimer+'</div>';
+  if(s.t==='title') h+='<div class="foot">Andrew Sillitoe &middot; Business Psychologist</div>';
+  d.innerHTML=h;
+  deck.appendChild(d);
+});
+</script>
+</body>
+</html>
