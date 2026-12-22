@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Part Nobody Trained: a masterclass for dancers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111110;
+  --panel:#1c1b19;
+  --rule:#2a2722;
+  --accent:#b8923f;
+  --ink:#f7f4ec;
+  --dim:#9a9488;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.deck{width:100%}
+.slide{
+  position:relative;min-height:100vh;width:100%;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:9vh 9vw;scroll-snap-align:start;overflow:hidden;
+  border-bottom:1px solid var(--rule);
+}
+.deck{scroll-snap-type:y proximity}
+.slide::before{
+  content:'';position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--accent);opacity:.55;
+}
+.slide.center{text-align:center;align-items:center}
+.slide.center::before{display:none}
+.slide.center::after{
+  content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:1px;height:10vh;background:linear-gradient(to bottom,var(--accent),transparent);opacity:.7;
+}
+.k{font-size:clamp(12px,1.1vw,15px);letter-spacing:.34em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:3.4vh}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(40px,7vw,104px);line-height:1.02;letter-spacing:-.01em}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(32px,4.6vw,66px);line-height:1.08;letter-spacing:-.005em;max-width:17ch}
+.slide.center h2{max-width:20ch}
+em,.i{color:var(--accent);font-style:italic}
+.lead{font-size:clamp(18px,1.7vw,25px);line-height:1.55;color:var(--dim);margin-top:3.2vh;max-width:40ch;font-weight:300}
+.slide.center .lead{margin-left:auto;margin-right:auto}
+.big{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(30px,4.4vw,60px);line-height:1.14;font-weight:500;max-width:22ch}
+.quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(26px,3.6vw,50px);line-height:1.2;max-width:24ch}
+.phase{display:flex;align-items:baseline;gap:2.2vw;margin-bottom:2vh}
+.num{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(40px,6vw,96px);color:var(--accent);line-height:1;font-weight:600}
+ul{list-style:none;margin-top:3vh;max-width:40ch}
+li{font-size:clamp(16px,1.5vw,22px);line-height:1.5;color:var(--ink);padding:1.5vh 0;border-top:1px solid var(--rule);font-weight:300}
+li:first-child{border-top:none}
+li b{font-weight:600;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:4vh;width:100%;max-width:1100px}
+.step{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:3.4vh 2vw}
+.step .sn{font-family:'Cormorant Garamond',serif;color:var(--accent);font-size:clamp(22px,2.4vw,34px);font-weight:600}
+.step h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(22px,2.3vw,32px);margin:1.4vh 0 1vh}
+.step p{color:var(--dim);font-size:clamp(14px,1.2vw,18px);line-height:1.5;font-weight:300}
+.cta-wrap{margin-top:4vh;display:flex;flex-direction:column;align-items:center;gap:2.2vh}
+.btn{display:inline-block;background:var(--accent);color:#14110b;font-weight:600;font-size:clamp(16px,1.5vw,21px);letter-spacing:.02em;padding:1.7vh 3.2vw;border-radius:100px}
+.alt{color:var(--dim);font-size:clamp(14px,1.2vw,18px);font-weight:300}
+.disc{margin-top:5vh;color:var(--dim);font-size:clamp(11px,.95vw,13px);line-height:1.5;max-width:52ch;opacity:.8;font-weight:300}
+.sig{margin-top:3vh;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--ink);font-size:clamp(18px,1.6vw,24px)}
+.prog{position:fixed;left:0;right:0;bottom:0;height:3px;background:transparent;z-index:9}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<div class="prog"><i id="pbar"></i></div>
+<script>
+const S = [
+ {t:'title', center:true, k:'Mindset Coaching for Dancers',
+  h:"The part<br>nobody trained.",
+  lead:"A live class on the mental side of dancing. Dance your best. Feel your best. Both, at the same time."},
+
+ {t:'who', k:'Who this is for',
+  h2:"For the dancer who is doing everything right and still fighting themselves.",
+  lead:"Professional and pre-professional dancers. In the studio, on stage, and across audition season. Beginners welcome, but this is built for people who already take the work seriously."},
+
+ {t:'trap', k:'First session',
+  big:"These are the things dancers say to me, quietly, when no one else is in the room.",
+  quote:"“I nail it every time in rehearsal. Then the curtain goes up and I’m somewhere else.”",
+  lead:"Every one of them thought they were the only one. None of them were. And none of them had to stay there."},
+
+ {t:'reframe', center:true,
+  h2:"You were trained to <em>override</em> yourself. Then we wonder why you break.",
+  lead:"From your first school you learned to push past pain and doubt. Then you walk on stage and are asked to be entirely present and completely free. Nobody showed you how to be both."},
+
+ {t:'problem', k:'Part one · the real problem',
+  h2:"You have trained your body since you were a child.",
+  lead:"Nobody ever trained the part of you that decides how tonight goes. That part has been running on beliefs you inherited at nine and never questioned."},
+
+ {t:'problem2', k:'Part one · the real problem',
+  big:"It is not a talent problem. It is not a discipline problem.",
+  lead:"You already have more discipline than almost anyone alive. The missing piece is the same rigour, pointed at what happens between your ears."},
+
+ {t:'method', center:true, k:'Part two · the method',
+  h:"Uncover.<br>Build.<br>Perform.",
+  lead:"Not motivation. A structure: three phases every dancer goes through with me."},
+
+ {t:'uncover',
+  phase:true, num:"01", pk:"Uncover",
+  h2:"We name what is actually happening.",
+  lead:"The fear at auditions. The pattern before every premiere. The belief you inherited in your first school. It has been invisible to you, and that is exactly why it is still running you."},
+
+ {t:'uncover2', k:'Uncover · how it works',
+  h2:"We make the invisible legible.",
+  bullets:[
+   "<b>An honest read</b> of how your mind behaves around dancing",
+   "<b>Trigger mapping</b> across class, casting and the stage",
+   "<b>The story</b> you tell about your career, said out loud for once"]},
+
+ {t:'build',
+  phase:true, num:"02", pk:"Build",
+  h2:"Then we build the replacement.",
+  lead:"Tools you use on the day, practised until they hold under pressure. Not ideas you agree with. Equipment you reach for in the wings."},
+
+ {t:'build2', k:'Build · what you leave with',
+  h2:"How you warm up your mind, not just your body.",
+  bullets:[
+   "<b>A pre-performance and pre-audition routine</b> that is yours",
+   "<b>Tools for nerves, focus and recovery</b> you can run in two minutes",
+   "<b>A way to take a correction</b> that keeps the information and drops the verdict"]},
+
+ {t:'build3', center:true,
+  quote:"“Take the correction. Keep the information. Drop the verdict you added to it.”",
+  lead:"Most dancers hear one note and carry it for a week. You will learn to keep what is useful and leave the rest on the floor."},
+
+ {t:'perform',
+  phase:true, num:"03", pk:"Perform",
+  h2:"And then you dance.",
+  lead:"Present, free, recognisably yourself. In the audition room, in the premiere, and in the ordinary Tuesday class where nobody is watching."},
+
+ {t:'perform2', k:'Perform · through the season',
+  h2:"The work does not end when the curtain goes up.",
+  bullets:[
+   "<b>Live support through audition season</b>, including the day itself",
+   "<b>We review real performances</b> and real auditions, not hypotheticals",
+   "<b>Maintenance strategies</b> that survive a long, tiring season"]},
+
+ {t:'whatitlooks', k:'Inside a working season',
+  h2:"It fits around class, rehearsal and curtain.",
+  lead:"One 75-minute session roughly every two weeks, plus about ten minutes a day that lives inside your warm-up. Scheduled around class, rehearsal and performance blocks. Almost all of it online, worldwide."},
+
+ {t:'honest', center:true, k:'An honest line',
+  h2:"This is coaching, not therapy.",
+  lead:"Forward-looking performance work: what you want, what is in the way, what you will do differently on Monday. If something belongs with a clinician, I will say so directly and help you find one."},
+
+ {t:'whyme', k:'Why me',
+  h2:"I coach from inside the profession, not from beside it.",
+  lead:"I am Naira Agvanean, a soloist with Dutch National Ballet. I trained under the Russian standard from nine, auditioned about forty times across Europe, and spent years limiting myself to a ceiling that turned out to be fear, not fact. After three years of this work the company promoted me to soloist, at an age when careers are supposed to plateau.",
+  bullets:[
+   "<b>iPEC Certified Professional Coach</b>",
+   "<b>COR.E Performance Dynamics Specialist</b> and Energy Leadership Index Master Practitioner",
+   "<b>Certified NLP Practitioner</b>, still dancing professionally"]},
+
+ {t:'recap', center:true, k:'The whole arc',
+  h2:"Uncover what is running you. Build the tools. Perform as yourself.",
+  lead:"The same seriousness you already bring to your body, applied to the part of you that decides whether tonight goes well."},
+
+ {t:'start', k:'Where to start',
+  h2:"Three ways in.",
+  steps:[
+   {n:"Free",title:"The Mindset Check",p:"Six questions, two minutes, no email. An honest read and the one place I would start with you."},
+   {n:"$19/mo",title:"The Community",p:"Monthly live coaching, a growing library, and dancers everywhere doing the same work."},
+   {n:"1:1",title:"A programme",title2:true,p:"A Transformational Season or Metamorphosis, private and built around your calendar."}]},
+
+ {t:'cta', center:true, k:'Start with twenty minutes',
+  h2:"A dancing career is short. Don’t spend it fighting yourself.",
+  lead:"Tell me where you are, and I will tell you honestly whether this is for you. Nothing is sold on the call, and nothing is booked unless you want it.",
+  btn:"Book an intro call",
+  alt:"Or take the two-minute Mindset Check first.",
+  sig:"Naira Agvanean · Soloist, Dutch National Ballet",
+  disc:"Educational content only. This masterclass teaches a performance-mindset method and is not therapy or medical care. No outcome, placement, casting, or result is guaranteed. Results vary from dancer to dancer."}
+];
+
+const deck = document.getElementById('deck');
+function esc(x){return x==null?'':x;}
+for(const s of S){
+  const el = document.createElement('section');
+  el.className = 'slide' + (s.center ? ' center' : '');
+  let html = '';
+  if(s.k) html += `<div class="k">${esc(s.k)}</div>`;
+  if(s.phase) html += `<div class="phase"><span class="num">${esc(s.num)}</span><h1 style="font-size:clamp(34px,5vw,74px)">${esc(s.pk)}</h1></div>`;
+  if(s.h) html += `<h1>${esc(s.h)}</h1>`;
+  if(s.h2) html += `<h2>${esc(s.h2)}</h2>`;
+  if(s.big) html += `<div class="big">${esc(s.big)}</div>`;
+  if(s.quote) html += `<div class="quote" style="margin-top:3vh">${esc(s.quote)}</div>`;
+  if(s.bullets){ html += '<ul>'; for(const b of s.bullets) html += `<li>${b}</li>`; html += '</ul>'; }
+  if(s.steps){
+    html += '<div class="steps">';
+    for(const st of s.steps) html += `<div class="step"><div class="sn">${esc(st.n)}</div><h3>${esc(st.title)}</h3><p>${esc(st.p)}</p></div>`;
+    html += '</div>';
+  }
+  if(s.lead) html += `<div class="lead">${esc(s.lead)}</div>`;
+  if(s.btn) html += `<div class="cta-wrap"><span class="btn">${esc(s.btn)}</span>${s.alt?`<span class="alt">${esc(s.alt)}</span>`:''}</div>`;
+  if(s.sig) html += `<div class="sig">${esc(s.sig)}</div>`;
+  if(s.disc) html += `<div class="disc">${esc(s.disc)}</div>`;
+  el.innerHTML = html;
+  deck.appendChild(el);
+}
+const pbar = document.getElementById('pbar');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  pbar.style.width = (p*100) + '%';
+}, {passive:true});
+</script>
+</body>
+</html>
