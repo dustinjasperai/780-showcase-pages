@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Career Experiments Method — Bravo Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eff7;
+    --panel:#fbfdff;
+    --ink:#1e2733;
+    --muted:#55606f;
+    --accent:#0051c3;
+    --rule:#d9e1ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;
+  }
+  #stage{
+    width:min(980px,94vw);
+    aspect-ratio:16/10;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    border-radius:14px;
+    box-shadow:0 18px 50px rgba(20,40,80,.10);
+    position:relative;
+    overflow:hidden;
+  }
+  /* blueprint motif */
+  #stage:before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+    background-size:44px 44px;opacity:.25;
+  }
+  .slide{position:absolute;inset:0;padding:56px 64px;display:none;flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .k{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px}
+  .num{position:absolute;top:30px;right:40px;font-family:"IBM Plex Serif",serif;font-size:14px;color:var(--muted)}
+  .brandmark{position:absolute;top:30px;left:40px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:52px;line-height:1.06;letter-spacing:-.01em}
+  h2{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:38px;line-height:1.12;margin-bottom:20px}
+  p{font-size:20px;line-height:1.5;color:var(--muted);max-width:40ch}
+  p.lead{font-size:23px;color:var(--ink);margin-top:20px;max-width:44ch}
+  .big{font-family:"IBM Plex Serif",serif;font-size:72px;font-weight:600;color:var(--accent);line-height:1}
+  ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:14px;max-width:50ch}
+  li{font-size:20px;line-height:1.4;padding-left:42px;position:relative;color:var(--ink)}
+  li .step{position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Serif",serif}
+  li b{font-weight:600}
+  .divider{width:60px;height:4px;background:var(--accent);border-radius:3px;margin:8px 0 26px}
+  .foot{position:absolute;bottom:28px;left:64px;font-size:13px;color:var(--muted)}
+  .cta-box{border:1px solid var(--rule);border-left:5px solid var(--accent);border-radius:10px;padding:22px 26px;margin-top:22px;max-width:52ch;background:#f7faff}
+  .cta-box .site{font-family:"IBM Plex Serif",serif;font-size:22px;color:var(--accent);font-weight:600}
+  .disc{font-size:13px;color:var(--muted);margin-top:22px;max-width:56ch;line-height:1.5}
+  #nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
+  #nav button{font:inherit;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="nav"><button onclick="go(-1)">Prev</button><span id="counter"></span><button onclick="go(1)">Next</button></div>
+<script>
+const S=[
+ {t:'title',k:'A Bravo Coaching Masterclass',h:'The Career Experiments Method',p:'How to find your next career with evidence, not guesswork. A calmer, more systematic way through mid-career change.'},
+ {t:'whofor',k:'Who this is for',h:'You are good at what you do. It just does not fit anymore.',p:'For mid-career professionals who feel the pull toward something different, but cannot see what it is or how to get there without blowing up the career they already built.'},
+ {t:'trap',k:'The trap',h:'"Follow your passion" is terrible advice.',p:'It assumes the answer is already inside you, fully formed, waiting to be felt. So you wait for certainty that never comes, and you stay stuck in the loop.'},
+ {t:'reframe',k:'The reframe',h:'You do not have a motivation problem. You have an evidence problem.',p:'You cannot think your way to clarity about a life you have never lived. You have to go and find out.'},
+ {t:'part',k:'Part One',h:'The Core Problem: the middle place',p:'The hardest part of a career change is not the leap. It is the fog before it, when every option feels equally possible and equally risky.'},
+ {t:'middle',k:'The middle place',h:'When your career no longer quite fits, it is hard to think clearly.',p:'The job still pays. The skills still work. Nothing is obviously wrong. That is exactly why it is so hard to move. You are negotiating with yourself in circles.'},
+ {t:'fourq',k:'Loosen the thinking',h:'Four questions for the middle place',items:['What would you do if you knew you could not fail at it?','What did work feel like the last time it felt right?','Whose career makes you a little envious, and why that one?','What would you try if nobody ever had to know?']},
+ {t:'part',k:'Part Two',h:'The Method: career experiments',p:'Instead of one enormous, terrifying decision, you run a series of small, cheap, real-world tests.'},
+ {t:'what',k:'What it is',h:'A career experiment is a small, real-world test of an assumption.',p:'Not a vision-board. Not another personality quiz. A concrete thing you actually do in the world to see whether a path is what you imagine it to be.'},
+ {t:'why',k:'Why it works',h:'Evidence dissolves anxiety.',p:'Every experiment replaces a story in your head with a fact from the world. Fear shrinks as information grows. You stop guessing and start knowing.'},
+ {t:'design',k:'How to design one',h:'Small. Real. Reversible.',items:['Pick one assumption you keep treating as fact.','Design the smallest real action that would test it.','Set it so a "no" costs you almost nothing.','Run it, then write down what actually happened.']},
+ {t:'writing',k:'The second engine',h:'Writing as a way of thinking',p:'Clarity does not arrive in your head. It arrives on the page. Structured writing turns the circular worry into something you can look at, question, and move.'},
+ {t:'mindset',k:'The stance',h:'The possibility mindset',p:'Opportunity is not a scarce thing you might miss. It is continuously available. Once you believe that, experiments feel like exploring rather than gambling.'},
+ {t:'part',k:'Part Three',h:'How the change actually happens',p:'The method runs across three challenges every mid-career change has to solve.'},
+ {t:'three',k:'The three challenges',h:'Clarity, transition, impact',items:['Clarity: knowing what you actually want next, and why.','Transition: moving across roles or organisations without a free fall.','Impact: landing somewhere you do work that matters and feels like yours.']},
+ {t:'arc',k:'The journey',h:'A structured 10-session arc',p:'From the first honest audit of where you are, through a run of designed experiments, to a decision you can stand behind and a plan to make it real.'},
+ {t:'whome',k:'Why me',h:'Twenty-eight years building bridges. Now I help people rebuild careers.',p:'I am a Chartered Civil Engineer who led infrastructure teams for 28 years before becoming an accredited coach. I changed careers the systematic way. That is the method I teach.'},
+ {t:'recap',k:'The method in one line',h:'Stop deciding. Start testing.',p:'Four questions to loosen the thinking. Small experiments to gather evidence. Writing to see it clearly. A possibility mindset to keep going.'},
+ {t:'first',k:'Your first move',h:'Run one small experiment this week.',p:'Pick the assumption you are most afraid is true. Design the smallest real test of it. The fog starts lifting the moment you act.'},
+ {t:'cta',k:'Work with me',h:'Ready to change careers with a method?',p:'If you want a structured, evidence-led way through your mid-career change, let us talk it through.',site:'bravocoaching.co.uk',action:'Book a free career conversation',disc:'This masterclass is educational. No specific outcome, result, or income is guaranteed. Results vary from person to person depending on circumstances and effort.'}
+];
+const stage=document.getElementById('stage');
+let i=0;
+function render(){
+ stage.innerHTML='';
+ const s=S[i];
+ const el=document.createElement('div');el.className='slide on';
+ el.innerHTML='<div class="brandmark">Bravo Coaching</div><div class="num">'+(i+1)+' / '+S.length+'</div>';
+ let h='';
+ if(s.k) h+='<div class="k">'+s.k+'</div>';
+ if(s.t==='title'){h+='<h1>'+s.h+'</h1><div class="divider"></div>';}
+ else {h+='<h2>'+s.h+'</h2>';}
+ if(s.big) h+='<div class="big">'+s.big+'</div>';
+ if(s.p) h+='<p class="'+(s.t==='title'||s.t==='reframe'?'lead':'')+'">'+s.p+'</p>';
+ if(s.items){h+='<ul>';s.items.forEach((it,n)=>{h+='<li><span class="step">'+(n+1)+'</span>'+it+'</li>';});h+='</ul>';}
+ if(s.site){h+='<div class="cta-box"><div>'+s.action+'</div><div class="site">'+s.site+'</div></div>';}
+ if(s.disc){h+='<div class="disc">'+s.disc+'</div>';}
+ el.innerHTML+=h;
+ stage.appendChild(el);
+ document.getElementById('counter').textContent=(i+1)+' / '+S.length;
+}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+render();
+</script>
+</body>
+</html>
