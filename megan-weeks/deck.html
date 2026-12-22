@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Talented to Booked | Megan Weeks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Palette derived from curatedcollectiveco.com (extract_brand.js):
+     ground cream #faf2e0, ink dark-brown #3e2a19, single accent peach #faa879,
+     cool-gray hairline #dddedf. Light-scheme brand -> light deck. Type: Spectral
+     (serif display, stands in for her Recife) + Inter (grotesque body, Sohne register). */
+  :root{
+    --bg:#faf2e0; --panel:#f3e7cf; --ink:#3e2a19; --ink-soft:#6a5440;
+    --rule:#e3d6bc; --accent:#faa879; --accent-ink:#7a3d1c;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:#2a1d12;font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);
+    -webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;min-height:100vh}
+  #stage{width:min(100vw,1100px);aspect-ratio:16/9;background:var(--bg);position:relative;
+    overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .slide{position:absolute;inset:0;padding:74px 88px;display:none;flex-direction:column}
+  .slide.on{display:flex}
+  .kick{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:26px}
+  .num{position:absolute;top:70px;right:88px;font-family:'Newsreader',serif;font-size:15px;color:var(--ink-soft);letter-spacing:.04em}
+  h1{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:60px;line-height:1.06;letter-spacing:-.01em}
+  h2{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:40px;line-height:1.12;margin-bottom:22px}
+  .lead{font-size:23px;line-height:1.5;color:var(--ink-soft);max-width:78%;margin-top:22px}
+  .big{font-family:'Newsreader',Georgia,serif;font-size:46px;line-height:1.16;font-weight:500;max-width:88%}
+  .big .a{color:var(--accent-ink);font-style:italic}
+  p.body{font-size:22px;line-height:1.55;color:var(--ink-soft);max-width:80%;margin-top:14px}
+  ul{list-style:none;margin-top:18px}
+  li{font-size:22px;line-height:1.4;padding:13px 0 13px 40px;position:relative;border-bottom:1px solid var(--rule);max-width:82%}
+  li:before{content:'';position:absolute;left:0;top:22px;width:16px;height:16px;border-radius:3px;background:var(--accent)}
+  li .s{display:block;font-size:16px;color:var(--ink-soft);margin-top:4px}
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 34px;margin-top:22px;max-width:96%}
+  .step{display:flex;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+  .step b{font-family:'Newsreader',serif;color:var(--accent-ink);font-size:20px;min-width:34px}
+  .step span{font-size:20px}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    border-top:1.5px solid var(--rule);padding-top:20px;font-size:14px;color:var(--ink-soft);letter-spacing:.02em}
+  .foot .brand{font-family:'Newsreader',serif;font-weight:600;color:var(--ink)}
+  .center{justify-content:center}
+  .title h1{font-size:74px}
+  .title .sub{font-size:26px;color:var(--ink-soft);margin-top:24px;max-width:82%;line-height:1.4}
+  .title .by{margin-top:40px;font-size:17px;letter-spacing:.04em;color:var(--ink)}
+  .panel{background:var(--panel);border:1px solid var(--rule);padding:30px 34px;margin-top:22px;max-width:84%}
+  .panel .big{font-size:36px}
+  .disc{font-size:13px;color:var(--ink-soft);margin-top:18px;max-width:86%;line-height:1.5;font-style:italic}
+  .cta-line{font-size:24px;color:var(--ink);margin-top:20px;font-weight:600}
+  .nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;
+    font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:#d9c7ab;z-index:10}
+  .nav button{background:rgba(250,168,121,.18);color:#faa879;border:1px solid rgba(250,168,121,.4);
+    border-radius:100px;padding:7px 16px;cursor:pointer;font-size:13px}
+  @media(max-width:700px){#stage{aspect-ratio:auto;height:100vh}.slide{padding:40px 30px}h1{font-size:38px}.title h1{font-size:44px}.big{font-size:30px}h2{font-size:28px}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="nav"><button id="prev">Prev</button><span id="count"></span><button id="next">Next</button><button id="notes">Notes</button></div>
+<script>
+const S = [
+  {t:'title', kick:'A free live masterclass', h:'From Talented to Booked',
+   sub:'The 7-step system to turn your design skill into a studio that actually pays you.',
+   by:'Megan Weeks  ·  Curated Collective Co.',
+   note:'Welcome them in. This is a live class, built as you go.'},
+
+  {t:'who', kick:'Who this is for', h:'You can design. You just can\'t get paid like it yet.',
+   lead:'This is for the graphic or brand designer who has the talent, maybe even a few clients, but no reliable system bringing the right work in at the right price.',
+   note:'Name the person in the room so they lean in.'},
+
+  {t:'trap', kick:'The trap', big:'You were taught to <span class="a">design.</span> Nobody taught you the <span class="a">business.</span>',
+   body:'So you undercharge, you chase clients, and the months swing between fully booked and dead quiet.',
+   note:'This is the lived experience. Let it land.'},
+
+  {t:'reframe', kick:'The reframe', center:true,
+   big:'More talent won\'t fill an empty calendar. <span class="a">A system will.</span>',
+   note:'The pivot. The problem is not skill. It is the absence of a repeatable business.'},
+
+  {t:'part', kick:'Part one', h:'Why talented designers stay broke',
+   note:'Section marker.'},
+
+  {t:'problem', kick:'The real problem', h:'Skill without a system',
+   li:[['No positioning','so you attract price-shoppers, not the clients you want'],
+       ['Guessed pricing','so you leave money on the table on every project'],
+       ['No client process','so every project feels like starting from scratch'],
+       ['No marketing rhythm','so new work is luck, not a plan']],
+   note:'Four gaps. Each one is a step we fix later.'},
+
+  {t:'cost', kick:'What it costs you', center:true,
+   big:'A designer with no business system doesn\'t have a <span class="a">pricing</span> problem. They have a <span class="a">whole-business</span> problem.',
+   note:'Reframe pricing as the symptom, not the disease.'},
+
+  {t:'part', kick:'Part two', h:'The Creative Business Roadmap',
+   note:'Section marker. The named framework.'},
+
+  {t:'road', kick:'The seven steps', h:'One roadmap, start to booked',
+   steps:[['01','Business foundation and positioning'],['02','Design fundamentals and portfolio'],
+          ['03','Client experience and process'],['04','Offers, pricing and contracts'],
+          ['05','Marketing and the 90-day visibility plan'],['06','A sustainable work routine'],
+          ['07','Growth: raising prices and scaling']],
+   note:'The whole path. Today we go deep on three of these.'},
+
+  {t:'step', kick:'Step one', h:'Foundation and positioning',
+   body:'Before a single logo, you decide who you are for and the one problem you solve best. A clear position is what makes the right client say "that\'s the designer for me."',
+   note:'Positioning first. It makes everything after it easier.'},
+
+  {t:'step', kick:'Step four', h:'Price the outcome, not the hours',
+   body:'A simple 3-part frame: the client\'s outcome, the scope, and your floor. Pair it with a proposal and a contract so you never quote off the top of your head again.',
+   note:'This is the highest-urgency step. Most designers feel underpricing the hardest.'},
+
+  {t:'step', kick:'Step five', h:'The 90-day visibility plan',
+   body:'A repeatable rhythm across email, social and outreach so new clients come from a plan, not from luck. You will know exactly what to post and who to reach out to each week.',
+   note:'Client-getting as a system, not a scramble.'},
+
+  {t:'method', kick:'How we work', center:true,
+   big:'You don\'t just <span class="a">watch</span> this. You <span class="a">build</span> it.',
+   body:'Every step produces a real asset inside a Notion workbook you keep: your positioning statement, your pricing calculator, your client process, your templates.',
+   note:'The build-as-you-learn promise. This is the differentiator.'},
+
+  {t:'part', kick:'Part three', h:'On the other side of the system',
+   note:'Section marker.'},
+
+  {t:'after', kick:'The shift', h:'From hoping to knowing',
+   li:[['You quote with confidence','the number is backed by a frame, not a guess'],
+       ['Clients arrive pre-sold','your positioning does the filtering for you'],
+       ['Work comes from a plan','not from refreshing your inbox'],
+       ['The business runs on rails','so you can actually design again']],
+   note:'Paint the after-state in their language.'},
+
+  {t:'why', kick:'Why learn this from me', h:'I built the business I\'m teaching you',
+   body:'I\'m Megan Weeks. I\'ve been a brand and web designer for over eight years, hit six figures in my second year running my own studio, and have taught the roadmap to more than a thousand designers inside Curated Collective Co.',
+   note:'Credibility, stated plainly. Her documented facts only.'},
+
+  {t:'build', kick:'What you\'ll walk away with', h:'The studio toolkit',
+   li:[['Your positioning statement','written during the class'],
+       ['A pricing frame you can use Monday','the 3-part outcome frame'],
+       ['A client process map','the same one I run in my studio'],
+       ['A 90-day visibility plan','so client work stops being luck']],
+   note:'Concrete take-homes. Build-as-you-learn in action.'},
+
+  {t:'cta', kick:'Your next step', h:'Build the whole business with me',
+   ctaline:'Join the Creative Business Roadmap and build all seven steps, with the templates, the Notion workbook, and the community beside you.',
+   body:'Tier one is self-guided. Tier two adds three months of 1:1 coaching with me. Both are open now.',
+   disc:'This masterclass is educational. It shares the systems and methods I use in my own design studio. It is not a guarantee of income or results; your outcome depends on your own work, market and effort.',
+   note:'Her CTA only. Her offer. Then the educational disclaimer.'}
+];
+
+const stage=document.getElementById('stage');
+let i=0, showNotes=false;
+function esc(s){return s;}
+function render(s,idx){
+  const n=`<div class="num">${String(idx+1).padStart(2,'0')} / ${String(S.length).padStart(2,'0')}</div>`;
+  const foot=`<div class="foot"><span class="brand">Curated Collective Co.</span><span>Megan Weeks</span></div>`;
+  let inner='';
+  if(s.t==='title'){
+    inner=`<div class="slide on title center">${n}<div class="kick">${s.kick}</div><h1>${s.h}</h1><div class="sub">${s.sub}</div><div class="by">${s.by}</div>${foot}</div>`;
+  } else {
+    let main='';
+    if(s.h) main+=`<h1 style="font-size:52px">${s.h}</h1>`;
+    if(s.big) main+=`<div class="big">${s.big}</div>`;
+    if(s.body) main+=`<p class="body">${s.body}</p>`;
+    if(s.lead) main+=`<div class="lead">${s.lead}</div>`;
+    if(s.ctaline) main+=`<div class="cta-line">${s.ctaline}</div>`;
+    if(s.li){main+='<ul>'+s.li.map(x=>`<li>${x[0]}<span class="s">${x[1]}</span></li>`).join('')+'</ul>';}
+    if(s.steps){main+='<div class="steps">'+s.steps.map(x=>`<div class="step"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')+'</div>';}
+    if(s.disc) main+=`<div class="disc">${s.disc}</div>`;
+    const cls='slide on'+(s.center?' center':'');
+    inner=`<div class="${cls}">${n}<div class="kick">${s.kick||''}</div>${main}${foot}</div>`;
+  }
+  stage.innerHTML=inner;
+  if(showNotes){const d=document.createElement('div');d.style.cssText='position:absolute;bottom:0;left:0;right:0;background:rgba(42,29,18,.92);color:#f3e7cf;font-size:13px;padding:12px 24px;font-family:Hanken Grotesk,sans-serif;line-height:1.4';d.textContent='Notes: '+(s.note||'');stage.firstChild.appendChild(d);}
+  document.getElementById('count').textContent=(idx+1)+' / '+S.length;
+}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render(S[i],i);}
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('notes').onclick=()=>{showNotes=!showNotes;render(S[i],i);};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});
+render(S[0],0);
+</script>
+</body>
+</html>
