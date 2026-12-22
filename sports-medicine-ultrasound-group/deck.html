@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Scanning to Injecting — Sports Medicine Ultrasound Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eaf1fb;      /* light ground, tinted from brand pale blues #d8e4f4/#b9cce8 */
+    --panel:#d9e6f6;   /* deeper clinical blue panel, from brand #b9cce8 */
+    --rule:#c3d6ef;    /* pale blue hairline */
+    --ink:#0c2140;     /* brand navy, dominant */
+    --mut:#4a5468;     /* muted ink */
+    --accent:#2f5597;  /* brand mid royal blue, the one accent */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#dfe6f1}
+  body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);padding:26px 0}
+  .deck{max-width:960px;margin:0 auto;padding:0 16px}
+  .slide{
+    position:relative;background:var(--bg);border-radius:14px;
+    aspect-ratio:16/9;margin:0 0 26px;padding:64px 72px;overflow:hidden;
+    box-shadow:0 10px 34px rgba(12,33,64,.10);display:flex;flex-direction:column;
+  }
+  .slide::before{content:'';position:absolute;left:72px;right:72px;top:150px;height:2px;
+    background:linear-gradient(90deg,var(--accent) 0 34%,var(--rule) 34% 100%);opacity:.0}
+  .kick{font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  h1{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:60px;line-height:1.04;letter-spacing:-.015em}
+  h2{font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:42px;line-height:1.08;letter-spacing:-.01em}
+  h1 .a,h2 .a{color:var(--accent)}
+  p{font-size:23px;line-height:1.5;color:var(--mut);max-width:42ch}
+  .big{font-size:30px;line-height:1.4;color:var(--ink);max-width:40ch}
+  .lead{flex:0 0 auto}
+  .body{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+  ul{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:28px}
+  li{display:flex;gap:18px;align-items:flex-start;font-size:23px;line-height:1.42;color:var(--ink);max-width:48ch}
+  li .n{flex:0 0 auto;width:40px;height:40px;border-radius:9px;background:var(--panel);
+    color:var(--accent);font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:20px;
+    display:flex;align-items:center;justify-content:center;border:2px solid var(--rule)}
+  li .n.solid{background:var(--accent);color:#fff;border-color:var(--accent)}
+  li b{color:var(--ink);font-weight:700}
+  li span.t{color:var(--mut);font-size:20px}
+  .plane{display:flex;align-items:center;gap:0;margin-top:40px}
+  .plane .seg{height:3px;border-radius:2px;background:var(--rule);flex:1}
+  .plane .dot{width:16px;height:16px;border-radius:50%;background:var(--accent)}
+  .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+    padding-top:22px;border-top:1.5px solid var(--rule);font-size:15px;color:var(--mut)}
+  .foot .b{font-weight:700;color:var(--ink);letter-spacing:.01em}
+  .darkslide{background:var(--ink)}
+  .darkslide h1,.darkslide h2{color:#fff}
+  .darkslide h1 .a,.darkslide h2 .a{color:#9db8e6}
+  .darkslide p{color:#c3cde0}
+  .darkslide .big{color:#eef3fb}
+  .darkslide .kick{color:#9db8e6}
+  .darkslide .foot{border-top-color:rgba(255,255,255,.16);color:#9db8e6}
+  .darkslide .foot .b{color:#fff}
+  .panel{background:var(--panel);border:1.5px solid var(--rule);border-radius:12px;padding:26px 30px;margin-top:24px;max-width:46ch}
+  .panel .big{margin:0}
+  .cred{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
+  .cred .c{flex:1 1 180px}
+  .cred .c .num{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:46px;color:var(--accent);line-height:1}
+  .cred .c .lab{font-size:18px;color:var(--mut);margin-top:8px;line-height:1.35}
+  .disc{font-size:15px;color:var(--mut);margin-top:18px;max-width:60ch;line-height:1.45}
+  .cta-btn{display:inline-block;margin-top:26px;background:var(--accent);color:#fff;
+    font-weight:700;font-size:22px;padding:16px 34px;border-radius:100px;font-family:'Libre Franklin',sans-serif}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<script>
+const BRAND = "Sports Medicine Ultrasound Group";
+const S = [
+  {t:'title',
+    kick:'A live masterclass for MSK clinicians',
+    h:'From Scanning to <span class="a">Injecting</span>',
+    big:'The competency pathway for ultrasound-guided MSK injections, from reading the scan to a confident, supervised first injection.' },
+
+  {t:'who',
+    kick:'Who this is for',
+    h:'You can scan. The needle is the leap.',
+    p:'For physiotherapists, sports and MSK doctors, podiatrists, sonographers and GPs who can already pick up an image and want to add ultrasound-guided injections to their practice.',
+    panel:'The trap: you learned to scan on a weekend course, and then the images never quite turned into the confidence to put a needle on the target.' },
+
+  {t:'reframe', dark:true,
+    kick:'The uncomfortable truth',
+    h:'A certificate is not the same as <span class="a">competence.</span>',
+    big:'Most clinicians leave a scanning course able to see the structure, and still freeze at the moment of injection. The gap is not knowledge. It is supervised repetition on the needle.' },
+
+  {t:'part',
+    kick:'Part one',
+    h:'Why scanning alone <span class="a">does not transfer</span>' },
+
+  {t:'list',
+    kick:'The core problem',
+    h:'Three things a scan course leaves out',
+    items:[
+      ['1','<b>Needle discipline.</b> Seeing the target and tracking a needle tip to it in real time are different motor skills.'],
+      ['2','<b>What to avoid.</b> Confidence without a clear map of the structures and levels to avoid is dangerous, not useful.'],
+      ['3','<b>Real tissue.</b> Your first guided injection should never be on a live patient who is trusting you to get it right.']
+    ] },
+
+  {t:'big', dark:true,
+    kick:'The cost of the gap',
+    h:'',
+    big:'So the scan skills sit unused. The injections get referred out. And the patient waits, when the clinician in the room already has most of what they need.' },
+
+  {t:'part',
+    kick:'Part two',
+    h:'The <span class="a">competency pathway</span>' },
+
+  {t:'list',
+    kick:'How the pathway is built',
+    h:'Four steps, in order',
+    items:[
+      ['1','<b>Read the sonoanatomy.</b> Standardised scanning protocols so the image is the same every time, not improvised.', true],
+      ['2','<b>Practise on cadaveric tissue first.</b> Real needle guidance on specimens as close as it gets to the real thing.', true],
+      ['3','<b>Learn the safety map.</b> Structures and levels to avoid, sterility, aseptic technique and consent.', true],
+      ['4','<b>Get signed off.</b> Supervised competency in your own clinic with a dedicated clinical supervisor.', true]
+    ] },
+
+  {t:'panelbig',
+    kick:'Step two, up close',
+    h:'Cadaver to clinic',
+    big:'Guiding a needle on cadaveric tissue is where accuracy is actually built. You make the mistakes here, with a tutor beside you, so you do not make them in front of a patient.' },
+
+  {t:'panelbig',
+    kick:'Step four, up close',
+    h:'Signed off, not just certified',
+    big:'The pathway does not end at a course. A clinical supervisor watches you work in your own setting until you are genuinely competent. That is the line between a weekend badge and real practice.' },
+
+  {t:'list',
+    kick:'Where the pathway leads',
+    h:'A ladder, not a single course',
+    items:[
+      ['→','<b>Introduction and Advanced MSK Ultrasound</b> <span class="t">build the scanning foundation.</span>'],
+      ['→','<b>Cadaveric Ultrasound-Guided Injections, Level 1 then Level 2</b> <span class="t">build the needle.</span>'],
+      ['→','<b>Spinal and Foot and Ankle</b> <span class="t">extend into the harder regions.</span>'],
+      ['→','<b>Mentorship and PGCert</b> <span class="t">finish with supervised, accredited competence.</span>']
+    ] },
+
+  {t:'part',
+    kick:'Part three',
+    h:'Seeing it done, and <span class="a">who teaches it</span>' },
+
+  {t:'big',
+    kick:'What confidence looks like',
+    h:'',
+    big:'You pick up the probe, find the target the same way every time, track the needle in real time, and inject. No guessing, no referring it out. The skill you half-learned becomes one you own.' },
+
+  {t:'cred', dark:true,
+    kick:'Why learn it here',
+    h:'Taught by clinicians who <span class="a">scan every day</span>',
+    creds:[
+      ['1,000+','clinicians trained'],
+      ['20','countries'],
+      ['10+','years raising the standard']
+    ],
+    p:'A multi-disciplinary faculty of radiologists, sports and MSK doctors, orthopaedic surgeons, physiotherapists, sonographers, osteopaths, podiatrists and GPs. Trusted by Premier League clubs, England Rugby, NHS trusts and universities.' },
+
+  {t:'big',
+    kick:'The distinctive bit',
+    h:'The only pathway of its kind',
+    big:'The only MSK ultrasound school in the UK delivering a two-day cadaveric guided-injection course, and the only one with a competency-based mentorship led by a dedicated clinical supervisor.' },
+
+  {t:'cta',
+    kick:'Your next step',
+    h:'Start the <span class="a">injection pathway</span>',
+    big:'Begin with the cadaveric Ultrasound-Guided MSK Injections course, then move into the competency mentorship, and scan and inject with confidence.',
+    btn:'Explore the courses at ultrasoundtraining.co.uk',
+    disc:'Educational content only. Ultrasound-guided injection is a clinical skill that must be practised within your professional scope and governance. Outcomes depend on the individual clinician; no specific result is guaranteed.' }
+];
+
+function footHTML(){ return '<div class="foot"><div class="b">'+BRAND+'</div><div>ultrasoundtraining.co.uk</div></div>'; }
+
+function render(){
+  const deck = document.getElementById('deck');
+  S.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'slide' + (s.dark ? ' darkslide' : '');
+    let h = '';
+    if (s.kick) h += '<div class="kick">'+s.kick+'</div>';
+    if (s.t === 'title'){
+      h += '<h1>'+s.h+'</h1><div class="body"><div class="big">'+s.big+'</div></div>';
+      h += '<div class="plane"><div class="dot"></div><div class="seg"></div></div>';
+    } else if (s.t === 'who'){
+      h += '<h2>'+s.h+'</h2><div class="body"><p>'+s.p+'</p><div class="panel"><div class="big">'+s.panel+'</div></div></div>';
+    } else if (s.t === 'reframe' || s.t === 'big'){
+      if (s.h) h += '<h2>'+s.h+'</h2>';
+      h += '<div class="body"><div class="big">'+s.big+'</div></div>';
+    } else if (s.t === 'part'){
+      h += '<h1>'+s.h+'</h1><div class="plane"><div class="dot"></div><div class="seg"></div></div>';
+    } else if (s.t === 'list'){
+      h += '<h2>'+s.h+'</h2><ul>';
+      s.items.forEach(it => { h += '<li><div class="n'+(it[2]?' solid':'')+'">'+it[0]+'</div><div>'+it[1]+'</div></li>'; });
+      h += '</ul>';
+    } else if (s.t === 'panelbig'){
+      h += '<h2>'+s.h+'</h2><div class="panel"><div class="big">'+s.big+'</div></div>';
+    } else if (s.t === 'cred'){
+      h += '<h2>'+s.h+'</h2><div class="cred">';
+      s.creds.forEach(c => { h += '<div class="c"><div class="num">'+c[0]+'</div><div class="lab">'+c[1]+'</div></div>'; });
+      h += '</div><div class="body"><p>'+s.p+'</p></div>';
+    } else if (s.t === 'cta'){
+      h += '<h1>'+s.h+'</h1><div class="body"><div class="big">'+s.big+'</div></div>';
+      h += '<div><span class="cta-btn">'+s.btn+'</span></div><div class="disc">'+s.disc+'</div>';
+    }
+    h += footHTML();
+    el.innerHTML = h;
+    deck.appendChild(el);
+  });
+}
+render();
+</script>
+</body>
+</html>
