@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Coach Your Patients - Oakley Partnership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8f7ec; --panel:#ffffff; --rule:#d8d9cf; --ink:#172130;
+    --muted:#5b6470; --accent:#22a9c4; --accent-deep:#148c95; --pop:#ff914d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:'Mulish',system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden}
+  #deck{width:min(96vw,1040px);aspect-ratio:16/10;position:relative}
+  .slide{position:absolute;inset:0;background:var(--panel);border:1px solid var(--rule);
+    border-radius:18px;padding:64px 68px;display:none;flex-direction:column;justify-content:center;
+    box-shadow:0 20px 60px rgba(23,33,48,.10);overflow:hidden}
+  .slide.on{display:flex}
+  .slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--accent)}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep);
+    font-weight:600;margin-bottom:18px}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.05;
+    font-size:clamp(34px,5.4vw,60px);letter-spacing:-.01em}
+  h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.1;
+    font-size:clamp(28px,4.2vw,44px);letter-spacing:-.01em}
+  p{font-size:clamp(16px,1.9vw,21px);line-height:1.5;color:var(--muted);max-width:46ch;margin-top:18px}
+  .lede{color:var(--ink);font-weight:500}
+  .big{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4.4vw,48px);
+    line-height:1.12;color:var(--ink);font-weight:600;max-width:20ch}
+  ul{margin-top:22px;list-style:none;max-width:48ch}
+  li{position:relative;padding-left:30px;margin:14px 0;font-size:clamp(16px,1.9vw,20px);
+    line-height:1.45;color:var(--ink)}
+  li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent)}
+  li b{font-weight:600}
+  .pillar{font-family:'Playfair Display',serif;font-size:clamp(13px,1.5vw,15px);letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent-deep);font-weight:600}
+  .prow{display:flex;align-items:baseline;gap:22px}
+  .num{font-family:'Playfair Display',serif;font-size:clamp(54px,8vw,92px);color:var(--pop);
+    font-weight:700;line-height:1;opacity:.9}
+  .foot{position:absolute;left:68px;bottom:30px;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .disc{font-size:13px;color:var(--muted);margin-top:26px;max-width:52ch;line-height:1.5}
+  .cta{display:inline-block;margin-top:26px;font-family:'Mulish';font-weight:600;
+    font-size:18px;color:#fff;background:var(--accent);padding:14px 26px;border-radius:999px}
+  .quote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(24px,3.4vw,38px);
+    color:var(--ink);line-height:1.2;max-width:24ch}
+  .nav{position:fixed;bottom:18px;right:22px;font-size:13px;color:var(--muted);font-family:'Mulish'}
+  .nav b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<div class="nav"><b id="cur">1</b> / <span id="tot">1</span> &nbsp; (&larr; &rarr;)</div>
+<script>
+const S=[
+ {t:'title',kicker:'A masterclass for clinicians',h:'How to Coach Your Patients',
+   p:'Transform your communication skills, lift your outcomes, and build a practice that does not depend on you being in every room.',
+   foot:'Oakley Partnership - Rhiannon and Philippa Oakley'},
+ {t:'head',kicker:'Who this is for',
+   h:'Chiropractors, osteopaths and allied-health clinicians who feel the overwhelm.',
+   p:'Solo practitioners through to clinic owners with a team. You are good at the clinical work. You are tired of trading every hour for a fee and watching patients not follow through.'},
+ {t:'big',kicker:'The reframe',
+   big:'Your best clinical skill is the one nobody taught you: how to coach the person in front of you.'},
+ {t:'part',kicker:'Part One',h:'The problem is not your treatment. It is the conversation.'},
+ {t:'head',kicker:'The ceiling',h:'You are brilliant in the room and still stuck.',
+   p:'You trade an hour for a fee, then do it again tomorrow. Great hands, full days, and a diary that empties the moment you stop. The skill was never the limit. The model is.'},
+ {t:'head',kicker:'What patients actually do',h:'Being told is not the same as being changed.',
+   p:'Clinicians tell patients what to do all day. Patients nod, leave, and do something else. Advice given is not adherence earned, and low adherence is slow progress, more re-bookings you have to chase, and outcomes that never quite land.'},
+ {t:'part',kicker:'Part Two',h:'How to coach your patients, in three moves.'},
+ {t:'pillar',num:'01',pillar:'Refine your rapport',h:'People change for someone they trust.',
+   p:'Before any plan works, the patient has to feel heard. Refining your rapport is a deliberate skill, not a personality trait: how you open, how you listen, and how you make a patient feel like a partner in their own care.'},
+ {t:'pillar',num:'02',pillar:'Ask, do not tell',h:'The coaching question does the work.',
+   p:'A told patient complies for a week. A coached patient owns the change. One good question, "what is one change you could make this week?", moves the patient from passenger to driver, and the plan becomes theirs to keep.'},
+ {t:'pillar',num:'03',pillar:'Conflicted to clear',h:'Move the patient from stuck to decided.',
+   p:'Most patients arrive conflicted: they want the outcome and fear the effort. The Conflicted to Clear progression walks them from frustration, through seeing their real options, to a clear next step they actually take.'},
+ {t:'quote',kicker:'What our clinicians say they needed',
+   quote:'Proper coaching, rather than telling people what to do.'},
+ {t:'part',kicker:'Part Three',h:'When a coached patient walks back in.'},
+ {t:'head',kicker:'For the patient',h:'Adherence stops being a battle.',
+   p:'Patients turn up, do the work between visits, and refer the people around them. Better outcomes are not a marketing line here, they are the natural result of a patient who is coached instead of instructed.'},
+ {t:'head',kicker:'For you',h:'You stop trading time for money.',
+   p:'Coaching skills let you teach groups, run programmes, and lead a team that holds the standard without you in every room. The clinic grows without you working more hours. That is how you break free from trading time for money.'},
+ {t:'why',kicker:'Why learn this from us',h:'Experienced clinicians who coach clinicians.',
+   li:['Rhiannon and Philippa Oakley, clinicians, coaches and mentors who have helped hundreds of clinicians worldwide.',
+       'Authors of How to Coach Your Patients and creators of the Refine Your Rapport method.',
+       'Trusted to train clinicians and students with universities and NHS teams across the UK.']},
+ {t:'cta',kicker:'Your next step',h:'Learn to coach every patient in the room.',
+   p:'Join our live group coaching programme and put these three moves to work in your practice.',
+   cta:'Coach with us',
+   disc:'Educational content only. No clinical or business result is guaranteed. Results vary by practitioner, patient and effort.'}
+];
+
+const deck=document.getElementById('deck');
+function esc(x){return (x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function html(s){
+ if(s.t==='title') return `<div class="kicker">${esc(s.kicker)}</div><h1>${esc(s.h)}</h1><p class="lede">${esc(s.p)}</p><div class="foot">${esc(s.foot)}</div>`;
+ if(s.t==='head') return `<div class="kicker">${esc(s.kicker)}</div><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>`;
+ if(s.t==='big') return `<div class="kicker">${esc(s.kicker)}</div><div class="big">${esc(s.big)}</div>`;
+ if(s.t==='part') return `<div class="kicker">${esc(s.kicker)}</div><h1>${esc(s.h)}</h1>`;
+ if(s.t==='pillar') return `<div class="prow"><span class="num">${esc(s.num)}</span><span class="pillar">${esc(s.pillar)}</span></div><h2 style="margin-top:10px">${esc(s.h)}</h2><p>${esc(s.p)}</p>`;
+ if(s.t==='quote') return `<div class="kicker">${esc(s.kicker)}</div><div class="quote">&ldquo;${esc(s.quote)}&rdquo;</div>`;
+ if(s.t==='why') return `<div class="kicker">${esc(s.kicker)}</div><h2>${esc(s.h)}</h2><ul>${s.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ if(s.t==='cta') return `<div class="kicker">${esc(s.kicker)}</div><h2>${esc(s.h)}</h2><p class="lede">${esc(s.p)}</p><a class="cta">${esc(s.cta)}</a><div class="disc">${esc(s.disc)}</div>`;
+ return '';
+}
+S.forEach((s,idx)=>{const d=document.createElement('section');d.className='slide'+(idx===0?' on':'');d.innerHTML=html(s);deck.appendChild(d);});
+let i=0;const slides=document.querySelectorAll('.slide');
+document.getElementById('tot').textContent=slides.length;
+function go(n){slides[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');document.getElementById('cur').textContent=i+1;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(i+1);if(e.key==='ArrowLeft')go(i-1);});
+deck.addEventListener('click',()=>go(i+1));
+</script>
+</body>
+</html>
