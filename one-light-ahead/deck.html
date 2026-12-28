@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Decision Underneath — a Living Unlayered Masterclass with April Ballestero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3efe6;
+    --panel:#fbf9f4;
+    --rule:#1e2a3a;
+    --ink:#071633;
+    --accent:#0b1f4d;
+    --grey:#5b6472;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Lato',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  #stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6vh 6vw}
+  .slide{
+    display:none;width:100%;max-width:1040px;background:var(--panel);
+    border:1px solid #e7e2d8;border-radius:14px;
+    box-shadow:0 18px 60px rgba(7,22,51,.07);
+    padding:72px 72px 64px;position:relative;overflow:hidden;
+  }
+  .slide.on{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .kicker{font-family:'Inter';font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    font-size:12px;color:var(--accent);margin-bottom:22px}
+  .label{font-family:'Inter';font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    font-size:12px;color:var(--grey)}
+  h1{font-family:'Inter';font-weight:800;line-height:1.04;letter-spacing:-.02em;
+    font-size:clamp(34px,5.4vw,62px);color:var(--ink)}
+  h2{font-family:'Inter';font-weight:700;line-height:1.08;letter-spacing:-.01em;
+    font-size:clamp(26px,3.6vw,42px);color:var(--ink)}
+  .sub{font-size:clamp(17px,2vw,22px);color:var(--grey);margin-top:20px;max-width:30ch;line-height:1.4}
+  .pres{margin-top:40px;font-family:'Inter';font-weight:600;font-size:15px;color:var(--accent)}
+  .big{font-family:'Inter';font-weight:700;font-size:clamp(26px,3.6vw,44px);line-height:1.18;
+    color:var(--ink);max-width:22ch}
+  .big .hl{color:var(--accent)}
+  p.body{font-size:clamp(17px,1.9vw,21px);line-height:1.56;color:#2b3444;margin-top:22px;max-width:40ch}
+  ul{list-style:none;margin-top:26px;display:grid;gap:14px;max-width:46ch}
+  li{font-size:clamp(16px,1.8vw,20px);line-height:1.4;color:#2b3444;padding-left:26px;position:relative}
+  li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;
+    background:var(--accent)}
+  .steps{margin-top:30px;display:grid;gap:14px;max-width:52ch}
+  .step{display:flex;gap:18px;align-items:baseline}
+  .step .n{font-family:'Inter';font-weight:800;font-size:18px;color:var(--accent);min-width:92px}
+  .step .d{font-size:clamp(16px,1.8vw,20px);line-height:1.42;color:#2b3444}
+  .cards{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:60ch}
+  .card{background:var(--bg);border:1px solid #e7e2d8;border-radius:10px;padding:18px 20px}
+  .card h3{font-family:'Inter';font-weight:700;font-size:16px;color:var(--ink);margin-bottom:6px}
+  .card p{font-size:15px;line-height:1.4;color:var(--grey)}
+  .chips{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;max-width:54ch}
+  .chip{font-family:'Inter';font-weight:600;font-size:14px;color:var(--ink);
+    background:var(--bg);border:1px solid #d9d2c5;border-radius:999px;padding:9px 16px}
+  .divider{margin-top:28px;height:2px;width:72px;background:var(--accent);border-radius:2px}
+  .disc{margin-top:34px;font-size:13px;line-height:1.5;color:var(--grey);max-width:52ch;font-style:italic}
+  .layers{position:absolute;right:-120px;bottom:-120px;width:360px;height:360px;opacity:.5;pointer-events:none}
+  .layers circle{fill:none;stroke:var(--accent);stroke-width:1}
+  .pagewrap{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:16px;
+    padding:16px;font-family:'Inter';font-size:13px;color:var(--grey)}
+  .nav{cursor:pointer;user-select:none;font-weight:600;color:var(--accent)}
+  .count{letter-spacing:.08em}
+  .big-part{font-family:'Inter';font-weight:800;font-size:clamp(40px,7vw,86px);line-height:1;
+    letter-spacing:-.03em;color:var(--ink);margin-top:14px}
+  @media(max-width:640px){.slide{padding:44px 30px 40px}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="pagewrap">
+  <span class="nav" onclick="go(-1)">&#8592; prev</span>
+  <span class="count" id="count"></span>
+  <span class="nav" onclick="go(1)">next &#8594;</span>
+</div>
+<script>
+const LAYERS = '<svg class="layers" viewBox="0 0 360 360"><circle cx="180" cy="180" r="40"/><circle cx="180" cy="180" r="72"/><circle cx="180" cy="180" r="104"/><circle cx="180" cy="180" r="136"/><circle cx="180" cy="180" r="168"/></svg>';
+const S=[
+ {t:'title', kicker:'A Living Unlayered Masterclass', h:'The Decision Underneath', sub:'Why your hardest leadership problem is not an effort problem.', pres:'with April Ballestero · One Light Academy'},
+ {t:'who', h:'Who this is for', body:['Executives and founders carrying a problem that will not move.','Leadership teams that are busy, aligned on paper, and still stuck.','Leaders who have tried harder and are quietly out of levers.']},
+ {t:'trap', h:'The trap', lead:'You have already tried more.', body:'More meetings. Another framework. A harder push from everyone. The problem is still sitting exactly where it was. So the story becomes a story about effort and will, and it points at the wrong thing.'},
+ {t:'reframe', kicker:'The reframe', big:'The issue may not be effort. It may be <span class="hl">a decision that has not been made.</span>'},
+ {t:'part', label:'Part One', part:'Fruits and roots'},
+ {t:'point', h:'Most systems work the fruits', body:'Performance systems measure actions and behaviors, the visible fruit. So we prune the branches, over and over, and the same fruit keeps growing back in the same place.'},
+ {t:'point', h:'Change lives in the roots', body:'How a leader thinks and what they perceive is the root. Shift the thinking at the root and the behavior changes on its own, because it was never really a behavior problem.'},
+ {t:'onion', h:'Why we call it Living Unlayered', body:'Every leader is layered. Peel back one layer of thinking and another waits underneath. That is not a sign you are failing. That is the work, and it is the same labyrinth every strong leader keeps walking.'},
+ {t:'part', label:'Part Two', part:'Living Unlayered'},
+ {t:'cards', h:'Four ways leaders grip control', sub:'Each one is a reaction to the fear of being out of control. Each has a gift and a cost.', cards:[['The Captain Commander','Takes the hill. Can stop listening.'],['The Visionary','Sees what is next. Can leave the room behind.'],['The Implementer','Makes it real. Can manage the life out of it.'],['The Responder','Absorbs the hit. Can hand away the wheel.']]},
+ {t:'point', h:'From reaction to choice', body:'Name the pattern you default to under pressure and you can step out of it. The archetype is a starting point, never a sentence. Choice begins the moment you can see the reflex.'},
+ {t:'steps', h:'Decide. Align. Build. Execute.', sub:'The path from a stuck issue to a made decision.', steps:[['Decide','Name the real leadership challenge, not the symptom in front of it.'],['Align','Test your assumptions and the way you are communicating the choice.'],['Build','Put the accountability in place so the decision can hold.'],['Execute','Walk out with a 90 day plan that actually moves.']]},
+ {t:'point', h:'Accountability is a gift', body:'Accountability is accounting what is able. It means owning reality without blame, shame, or guilt, and then choosing responsibly what is next. Done that way, it is the opposite of punishment.'},
+ {t:'point', h:'Decisions that drive trust', body:'When a team makes clear, owned decisions out loud, trust compounds. You move past transactional work, past even polite collaboration, into real partnership on the things that matter.'},
+ {t:'part', label:'Part Three', part:'What changes'},
+ {t:'list', h:'What leaders notice first', body:['Decisions get made faster, and they stay made.','Decision fatigue drops because the roots are doing the work.','The team trusts the call, so execution stops stalling.','Momentum returns on the one thing that was stuck.']},
+ {t:'chips', h:'What it is built on', sub:'The six principles underneath every Living Unlayered program.', chips:['Truth','Trust','Human Dignity','Scientific Rigor','Service','Legacy']},
+ {t:'why', h:'Why April', body:'Twenty plus years in leadership development. More than 10,000 coaching hours since 2003 with C-suite executives, founders, and teams. Author of Slaying the Onion. The work is built on science, psychology, and heart, in equal measure.'},
+ {t:'cta', h:'Your next step', body:'If you are standing at a leadership crossroads, this is where we begin: with the decision underneath.', step:'Start with the Decision Lab, or a Living Unlayered conversation about the issue that will not move.', disc:'This masterclass is educational. No specific result is guaranteed. Results vary by leader, team, and context.'}
+];
+const stage=document.getElementById('stage');
+let i=0;
+function render(){
+  const s=S[i];let html='';
+  if(s.t==='title'){
+    html=`<div class="kicker">${s.kicker}</div><h1>${s.h}</h1><div class="sub">${s.sub}</div><div class="pres">${s.pres}</div>`+LAYERS;
+  }else if(s.t==='who'||s.t==='list'){
+    html=`<h2>${s.h}</h2><ul>${s.body.map(b=>`<li>${b}</li>`).join('')}</ul>`;
+  }else if(s.t==='trap'){
+    html=`<h2>${s.h}</h2><p class="body"><strong>${s.lead}</strong></p><p class="body">${s.body}</p>`;
+  }else if(s.t==='reframe'){
+    html=`<div class="kicker">${s.kicker}</div><div class="big">${s.big}</div><div class="divider"></div>`+LAYERS;
+  }else if(s.t==='part'){
+    html=`<div class="label">${s.label}</div><div class="big-part">${s.part}</div>`+LAYERS;
+  }else if(s.t==='point'||s.t==='onion'){
+    html=`<h2>${s.h}</h2><p class="body">${s.body}</p>`+(s.t==='onion'?LAYERS:'');
+  }else if(s.t==='cards'){
+    html=`<h2>${s.h}</h2><div class="sub" style="max-width:48ch">${s.sub}</div><div class="cards">${s.cards.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>`;
+  }else if(s.t==='steps'){
+    html=`<h2>${s.h}</h2><div class="sub" style="max-width:48ch">${s.sub}</div><div class="steps">${s.steps.map(st=>`<div class="step"><div class="n">${st[0]}</div><div class="d">${st[1]}</div></div>`).join('')}</div>`;
+  }else if(s.t==='chips'){
+    html=`<h2>${s.h}</h2><div class="sub" style="max-width:48ch">${s.sub}</div><div class="chips">${s.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`;
+  }else if(s.t==='why'){
+    html=`<h2>${s.h}</h2><p class="body">${s.body}</p><div class="divider"></div>`;
+  }else if(s.t==='cta'){
+    html=`<h2>${s.h}</h2><p class="body">${s.body}</p><p class="body" style="color:var(--accent);font-weight:700">${s.step}</p><div class="disc">${s.disc}</div>`+LAYERS;
+  }
+  stage.innerHTML=`<div class="slide on">${html}</div>`;
+  document.getElementById('count').textContent=(i+1)+' / '+S.length;
+}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});
+render();
+</script>
+</body>
+</html>
