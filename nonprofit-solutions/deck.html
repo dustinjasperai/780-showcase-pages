@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relationship-First Fundraising - a masterclass with Robin Thompson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9f1fa;      /* pale wash of brand blue #1a6bb5 / tint #eff6ff (brand.json) - unique base */
+    --panel:#ffffff;
+    --rule:#d4e2f1;
+    --ink:#292524;     /* brand dominant charcoal, 30 uses (brand.json) */
+    --muted:#5d6b7a;
+    --accent:#1a6bb5;  /* brand blue, 10 uses (brand.json) */
+    --accent-soft:#eff6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;min-height:100vh;
+  }
+  #stage{width:min(960px,94vw);aspect-ratio:16/10;position:relative}
+  .slide{
+    position:absolute;inset:0;background:var(--panel);
+    border:1px solid var(--rule);border-radius:14px;
+    padding:54px 58px;display:none;flex-direction:column;
+    box-shadow:0 18px 50px rgba(26,107,181,.10);overflow:hidden;
+  }
+  .slide.on{display:flex}
+  .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+  h1{font-family:'Playfair Display',serif;font-weight:700;font-size:50px;line-height:1.05;letter-spacing:-.01em}
+  h2{font-family:'Playfair Display',serif;font-weight:600;font-size:36px;line-height:1.12;margin-bottom:12px}
+  p{font-size:18.5px;line-height:1.55;color:var(--ink);max-width:40em}
+  p.lead{font-size:22px;color:var(--muted)}
+  .sub{margin-top:16px;color:var(--muted);font-size:19px;max-width:38em}
+  .big{font-family:'Playfair Display',serif;font-size:38px;line-height:1.15;font-weight:600;max-width:21em}
+  ul{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:13px}
+  li{position:relative;padding-left:28px;font-size:18.5px;line-height:1.5;max-width:40em}
+  li::before{content:"";position:absolute;left:0;top:10px;width:9px;height:9px;border-radius:2px;background:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .card{background:var(--accent-soft);border:1px solid #dce9f7;border-radius:12px;padding:20px}
+  .card h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--accent);margin-bottom:5px}
+  .card p{font-size:15.5px;color:var(--ink)}
+  .spacer{flex:1}
+  .foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:13px}
+  .present{margin-top:26px;font-size:16.5px;color:var(--muted)}
+  .present b{color:var(--ink);font-weight:600}
+  .touchline{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+  .touch{background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--ink)}
+  .touch.ask{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .stat{display:flex;gap:38px;margin-top:24px;flex-wrap:wrap}
+  .stat div{min-width:140px}
+  .stat .n{font-family:'Playfair Display',serif;font-size:38px;color:var(--accent);line-height:1}
+  .stat .l{font-size:13.5px;color:var(--muted);margin-top:6px}
+  .disc{margin-top:16px;font-size:12.5px;color:var(--muted);max-width:44em;line-height:1.5}
+  .cta-box{margin-top:18px;background:var(--accent);color:#fff;border-radius:12px;padding:18px 22px;font-size:19px;max-width:26em}
+  .cta-box b{font-weight:600}
+  .nav{position:fixed;bottom:18px;right:22px;display:flex;gap:8px;z-index:10}
+  .nav button{font-family:'Inter';border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px}
+  .count{position:fixed;bottom:24px;left:22px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="count" id="count"></div>
+<div class="nav"><button onclick="go(-1)">Prev</button><button onclick="go(1)">Next</button></div>
+<script>
+const S = [
+  {t:'title'},
+  {t:'who',k:'Who this is for',h:'If you carry the number, this hour is for you',
+   b:'Executive Directors, Development Directors, and board members at nonprofits that want to raise more, without burning out the people who do the asking.',
+   sub:'One-person shop or multi-million-dollar campaign, the order of operations is the same.'},
+  {t:'trap',k:'The trap',h:'The year-end scramble',
+   li:['Appeals go out in a rush, to a list that barely knows you.',
+       'A handful of loyal donors carry the whole budget, every single year.',
+       'New gifts come in once, then never again.',
+       'The board is willing, but nobody has told them what the job actually is.']},
+  {t:'trap2',k:'Why it keeps happening',h:'Nobody built a system for the quiet months',
+   b:'The scramble is not a discipline problem. It is a structure problem. Without a relationship system, the only tool left is the ask, so the ask gets overused, and the people on the other end feel it.',
+   sub:'You cannot out-email or out-event your way past a weak relationship.'},
+  {t:'quote',k:'The reframe',big:'The biggest mistake fundraisers make is asking for money before they have built the relationship with the person.',
+   sub:'Fix the order, and almost everything else gets easier.'},
+  {t:'problem',k:'Part one - the real problem',h:'Transactional fundraising has a ceiling',
+   b:'When every touch is an ask, donors feel like an ATM and give like one: once, small, and gone. The gift gets treated as the goal. It is not.',
+   sub:'The relationship is the goal. The gift is what a strong relationship produces.'},
+  {t:'shift',k:'Part one - the shift',h:'Chase the relationship, not the gift',
+   b:'The organizations that raise steadily are not the ones with the slickest appeal. They are the ones whose donors feel known, trusted, and thanked long before and long after they give.',
+   sub:'That is a thing you can build on purpose, with a system.'},
+  {t:'framework',k:'Part two - the foundation',h:'The Four Cornerstones',
+   b:'Every gift, every board, and every campaign that lasts stands on the same four things. We build this foundation before we touch tactics.'},
+  {t:'pillars',k:'The Four Cornerstones',h:'The foundation under every gift',
+   grid:[['Awareness','They know who you are and why you exist, long before you ask.'],
+         ['Trust','They have seen you do what you said you would do with their money.'],
+         ['Spirit','They feel the mission, not just the math. Generosity is a muscle.'],
+         ['Accountability','You close the loop and show the result. The next gift depends on it.']]},
+  {t:'system',k:'Part two - the system',h:'The 10-Touch Model',
+   b:'Ten points of contact that build a real connection before a single solicitation. Nine of them are not about money at all.',
+   touch:true},
+  {t:'touches',k:'The 10-Touch Model',h:'What the ten touches actually do',
+   li:['The early touches are about them: a thank-you, a result, a story, an invitation.',
+       'You learn what the donor cares about, in their words, not yours.',
+       'You show the impact of the last gift before you mention the next one.',
+       'By the tenth touch, the ask is not a cold request. It is the obvious next step.']},
+  {t:'theask',k:'The 10-Touch Model',big:'When the ask is touch ten, the yes was already earned in the nine touches before it.',
+   sub:'Show-up rates and gift sizes climb for the same reason: nobody feels ambushed.'},
+  {t:'avatar',k:'Who you are building with',h:'Donor Avatar Development',
+   b:'Stop broadcasting to everyone. Read the donors you already have and build a clear picture of the person most aligned with your mission. Then spend your limited hours on the people most likely to say yes and stay.',
+   sub:'Targeted beats mass, every time, especially when your team is small.'},
+  {t:'board',k:'The multiplier most leaders waste',h:'Your board are fundraisers too',
+   b:'A committed board gives time, treasure, and talent. Members introduce prospects, open doors, advocate, and give first. When the board understands that fundraising is their job too, the whole relationship engine runs faster.',
+   sub:'Most boards are not unwilling. They have just never been told what the role really is.'},
+  {t:'ai',k:'Part three - the amplifier',h:'AI will not replace the relationship',
+   b:'Technology should never replace the human connection at the heart of philanthropy. It should amplify it. Used ethically, AI gives you back the hours spent on drafts, research, and admin.',
+   sub:'So you can spend those hours where the gifts actually come from: in front of people.'},
+  {t:'ethics',k:'Part three - done right',h:'Ethical, practical, and yours',
+   li:['AI drafts; you decide. The human voice stays yours.',
+       'Donor data is handled with care, never outsourced to a black box.',
+       'You use it to prepare for the relationship, not to fake one.',
+       'The test is simple: does this give me more time for people, or less?']},
+  {t:'practice',k:'In practice',h:'A week that finally works',
+   li:['Research and donor notes drafted in minutes, not evenings.',
+       'First-draft thank-yous and updates ready for your human touch.',
+       'More face time with major donors and the board, less time at the keyboard.',
+       'A pipeline you can see, built on relationships instead of guesswork.']},
+  {t:'credibility',k:'Why listen to me',h:'I have carried this number too',
+   stat:[['25+','years in nonprofit fundraising'],['$40M','Eagle Valley Trail campaign led'],['$2.4M','mobilized in six months for a stalled campaign']],
+   present:true},
+  {t:'creds',k:'Background',h:'Where the method comes from',
+   b:'A recreation therapist before I was a fundraiser, I learned to navigate complex human emotions first and the money second. That order never changed.',
+   sub:"Master's in Recreation Therapy. Fundraising Management Certification, Indiana University Lilly Family School of Philanthropy. 25+ years as an Executive Director and VP for Development. Author of Putting the Fun in Fundraising."},
+  {t:'recap',k:'The recap',h:'Build the relationship, then ask',
+   li:['Four Cornerstones: Awareness, Trust, Spirit, Accountability.',
+       'Ten touches before the ask, nine of them not about money.',
+       'Know your donor avatar and put the board to work.',
+       'Let ethical AI give you back the hours for the human part.']},
+  {t:'cta',k:'Where to go from here',h:"Let's find your next gift together",
+   b:'If this is the way you want to raise, the next step is a real conversation about where your organization is and where you want to take it.',
+   cta_label:'Book a free 30-minute strategy call',
+   cta_note:'No pressure. Just a plan for your next campaign.',
+   signoff:'robinthompson.com - Schedule your free strategy call',
+   disc:'Educational only. No specific fundraising result is guaranteed. Results vary by organization, team, and effort.'}
+];
+
+const stage=document.getElementById('stage');
+function slideHTML(s,i){
+  if(s.t==='title'){
+    return `<div class="slide" data-i="${i}">
+      <div class="kicker">A live masterclass</div>
+      <div class="spacer" style="flex:.3"></div>
+      <h1>Relationship-First Fundraising</h1>
+      <p class="lead" style="margin-top:18px">How nonprofits raise more by asking last, not first.</p>
+      <div class="present">with <b>Robin Thompson</b>, nonprofit fundraising consultant, trainer and coach &middot; author of <b>Putting the Fun in Fundraising</b></div>
+      <div class="spacer"></div>
+      <div class="foot"><span>Robin Thompson &middot; Nonprofit Solutions</span><span>Vail, Colorado</span></div>
+    </div>`;
+  }
+  if(s.t==='cta'){
+    return `<div class="slide" data-i="${i}">
+      <div class="kicker">${s.k}</div>
+      <h2>${s.h}</h2>
+      <p>${s.b}</p>
+      <div class="cta-box"><b>${s.cta_label}</b><br>${s.cta_note}</div>
+      <p class="sub">${s.signoff}</p>
+      <div class="spacer"></div>
+      <p class="disc">${s.disc}</p>
+    </div>`;
+  }
+  let body='';
+  if(s.h){body+=`<h2>${s.h}</h2>`;}
+  if(s.big){body+=`<p class="big">${s.big}</p>`;}
+  if(s.b){body+=`<p>${s.b}</p>`;}
+  if(s.li){body+='<ul>'+s.li.map(x=>`<li>${x}</li>`).join('')+'</ul>';}
+  if(s.grid){body+='<div class="grid">'+s.grid.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')+'</div>';}
+  if(s.touch){
+    const t=['Thank you','A result','A story','An invite','A check-in','A share','Their words','A win','A loop closed','The ask'];
+    body+='<div class="touchline">'+t.map((x,n)=>`<span class="touch${n===9?' ask':''}">${n+1}. ${x}</span>`).join('')+'</div>';
+  }
+  if(s.stat){body+='<div class="stat">'+s.stat.map(x=>`<div><div class="n">${x[0]}</div><div class="l">${x[1]}</div></div>`).join('')+'</div>';}
+  if(s.present){body+=`<div class="present">Master's in Recreation Therapy &middot; Fundraising Management Certification, Indiana University Lilly Family School of Philanthropy</div>`;}
+  if(s.sub){body+=`<p class="sub">${s.sub}</p>`;}
+  return `<div class="slide" data-i="${i}">
+    ${s.k?`<div class="kicker">${s.k}</div>`:''}
+    ${body}
+    <div class="spacer"></div>
+    <div class="foot"><span>Relationship-First Fundraising</span><span>Robin Thompson</span></div>
+  </div>`;
+}
+stage.innerHTML=S.map(slideHTML).join('');
+let cur=0;const slides=[...document.querySelectorAll('.slide')];
+function show(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('on',i===cur));document.getElementById('count').textContent=`${cur+1} / ${slides.length}`;}
+function go(d){show(cur+d);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+show(0);
+</script>
+</body>
+</html>
